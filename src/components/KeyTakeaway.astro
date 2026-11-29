@@ -1,0 +1,22 @@
+---
+/**
+ * KeyTakeaway.astro — 结论前置段
+ *
+ * 放在页首（H1 之后、正文之前）：先给结论与决策条件，再展开论证。
+ * 采购方在 AI 摘要里读到的第一段应当是可直接用于决策的那句话，
+ * 而不是页面的自我介绍。
+ */
+interface Props {
+  /** 结论标题，默认 The Short Answer。 */
+  heading?: string;
+  /** 结论正文。 */
+  body: string;
+}
+
+const { heading = 'The Short Answer', body } = Astro.props;
+---
+
+<div class="mt-6 max-w-3xl rounded-lg border-l-4 border-ti-600 bg-white px-5 py-4">
+  <h2 class="text-sm font-bold uppercase tracking-wider text-ti-700">{heading}</h2>
+  <p class="mt-2 text-base leading-relaxed text-ink-800">{body}</p>
+</div>

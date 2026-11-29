@@ -1,0 +1,63 @@
+---
+/**
+ * TopicCluster.astro — cluster navigation block.
+ *
+ * Renders the topical clusters (services / parts / materials / industries /
+ * evidence) as question-led cards. Each card answers one buyer question and
+ * links into the cluster, so the page works as a semantic hub rather than a
+ * flat link list.
+ *
+ * Data comes from src/lib/entities.ts — never hardcoded here.
+ */
+import { TOPIC_CLUSTERS } from '../lib/entities';
+
+interface Props {
+  /** Optional heading above the cluster grid. */
+  heading?: string;
+  /** Intro paragraph under the heading. */
+  intro?: string;
+  /** Cluster ids to render; defaults to all clusters. */
+  ids?: readonly string[];
+}
+
+const { heading, intro, ids } = Astro.props;
+
+const clusters = ids
+  ? TOPIC_CLUSTERS.filter((cluster) => ids.includes(cluster.id))
+  : TOPIC_CLUSTERS;
+---
+
+<section class="container-page py-14">
+  {
+    heading && (
+      <h2 class="text-2xl md:text-3xl">{heading}</h2>
+    )
+  }
+  {
+    intro && (
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">{intro}</p>
+    )
+  }
+  <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    {
+      clusters.map((cluster) => (
+        <article class="card flex flex-col p-6">
+          <h3 class="text-lg leading-snug text-ink-950">{cluster.question}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">{cluster.summary}</p>
+          <ul class="mt-4 flex flex-col gap-2 border-t border-ink-200 pt-4">
+            {cluster.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm font-medium text-ti-700 transition-colors hover:text-ti-600"
+                >
+                  {link.label} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

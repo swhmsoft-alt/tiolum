@@ -8,17 +8,24 @@
  * never drift apart.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import KeyTakeaway from '../components/KeyTakeaway.astro';
 import { CAPABILITIES } from '../lib/capabilities';
 import { PROCESS_STEPS } from '../lib/workflow';
-import { breadcrumbSchema, serviceSchema } from '../lib/schema';
+import { PAGE_FAQS } from '../lib/faqs';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+import IllustrativeImage from '../components/IllustrativeImage.astro';
 
 const title = 'How It Works: Titanium Machining Process';
 const description =
   'The order loop for titanium CNC machining — what you provide, what we do, and the documents you receive at each step from drawing upload to repeat order.';
 
+const faqs = PAGE_FAQS['/how-it-works/'];
+
 const jsonLd = [
   serviceSchema(),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'How It Works', path: '/how-it-works/' }]),
+  faqSchema(faqs),
 ];
 
 const columns = [
@@ -36,11 +43,26 @@ const loopNote =
   <section class="border-b border-ink-200 bg-ink-50">
     <div class="container-page py-14">
       <p class="eyebrow">Process</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">{title}</h1>
+      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
+        From your drawing to a delivered titanium part, one documented step at a time
+      </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
         From drawing to delivered part — what you provide, what we do, and what you receive.
       </p>
+      <KeyTakeaway
+        body={`The loop has eight steps, and each one ends with a document rather than a promise. Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. Supplier manufacturing time is quoted separately per batch size and never merged into that timeline.`}
+      />
     </div>
+  </section>
+
+  <!-- Illustrative rendering -->
+  <section class="container-page pt-14">
+    <IllustrativeImage
+      src="/img/process-loop.jpg"
+      alt="Illustrative rendering of a five-node process loop from drawing to delivery."
+      caption="The loop below, in one picture. Every node ends with a document, so the next node always starts from something checkable."
+      class="max-w-4xl"
+    />
   </section>
 
   <!-- Loop overview -->
@@ -266,6 +288,12 @@ const loopNote =
       </div>
     </div>
   </section>
+
+  <!-- FAQ -->
+  <FaqSection
+    items={faqs}
+    intro="Timing and repeat-order questions — the parts of the loop buyers most often need in writing."
+  />
 
   <!-- Closing CTA -->
   <section class="border-t border-ink-200 bg-ink-950">

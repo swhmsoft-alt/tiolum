@@ -7,9 +7,13 @@
  * must render in full.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import KeyTakeaway from '../components/KeyTakeaway.astro';
 import { CAPABILITIES } from '../lib/capabilities';
 import { INQUIRY_SCREENING_RULES } from '../lib/part-products';
-import { breadcrumbSchema, serviceSchema } from '../lib/schema';
+import { PAGE_FAQS } from '../lib/faqs';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+import IllustrativeImage from '../components/IllustrativeImage.astro';
 
 /**
  * 询盘筛选规则的展示标签。
@@ -26,9 +30,12 @@ const title = 'Machining Capabilities and Scope';
 const description =
   'What we machine in titanium, what we do not, maximum part size, materials, tolerance, finishing and inspection documents — confirmed before quotation.';
 
+const faqs = PAGE_FAQS['/capabilities/'];
+
 const jsonLd = [
   serviceSchema(),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Capabilities', path: '/capabilities/' }]),
+  faqSchema(faqs),
 ];
 ---
 
@@ -37,11 +44,26 @@ const jsonLd = [
   <section class="border-b border-ink-200 bg-ink-50">
     <div class="container-page py-14">
       <p class="eyebrow">Capabilities</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">{title}</h1>
+      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
+        What we machine in titanium, what we decline, and how we confirm fit before quoting
+      </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
         What we machine, what we do not, and how we confirm fit before quoting.
       </p>
+      <KeyTakeaway
+        body={`We machine ${CAPABILITIES.processes.join(' and ')} in ${CAPABILITIES.materials.join(', ')}, at ${CAPABILITIES.tolerance} evaluated per feature, in batches from prototype to medium volume. Anything outside 3/4-axis milling, welding, coating or powder metallurgy is declined at review stage — in writing, with the reason. If your drawing is in this scope, send it and we will confirm fit ${CAPABILITIES.responseTimes[0].time}.`}
+      />
     </div>
+  </section>
+
+  <!-- Illustrative rendering -->
+  <section class="container-page pt-14">
+    <IllustrativeImage
+      src="/img/machining-scope.jpg"
+      alt="Illustrative rendering of a machined titanium bracket with a chamfered flange and countersunk bolt holes."
+      caption="Representative geometry for the scope described on this page. Every real part is machined against your own drawing."
+      class="max-w-3xl"
+    />
   </section>
 
   <!-- Capability overview -->
@@ -434,6 +456,12 @@ const jsonLd = [
       </a>
     </div>
   </section>
+
+  <!-- FAQ -->
+  <FaqSection
+    items={faqs}
+    intro="The three questions that decide whether a drawing is worth sending — answered before you send it."
+  />
 
   <!-- Closing CTA -->
   <section class="border-t border-ink-200 bg-ink-950">

@@ -21,6 +21,7 @@ export function organizationSchema(): Record<string, unknown> {
     name: BRAND.name,
     url: BRAND.url,
     description: BRAND.description,
+    slogan: BRAND.tagline,
     email: BRAND.email,
     address: {
       '@type': 'PostalAddress',
@@ -30,6 +31,7 @@ export function organizationSchema(): Record<string, unknown> {
     },
     areaServed: BRAND.serviceArea,
     knowsAbout: [...CAPABILITIES.keywords],
+    knowsLanguage: ['en'],
     logo: new URL('/favicon.svg', `${BRAND.url}/`).toString(),
     image: new URL('/og-default.png', `${BRAND.url}/`).toString(),
     ...(BRAND.legalName ? { legalName: BRAND.legalName } : {}),
@@ -39,6 +41,49 @@ export function organizationSchema(): Record<string, unknown> {
       contactType: 'sales',
       email: BRAND.email,
       availableLanguage: ['English'],
+    },
+    /**
+     * Offer catalog — the services we actually perform, linked to the pages
+     * that document them. No price, no stock, no SKU: each offer points at the
+     * scope page instead of at a commercial term.
+     */
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Titanium CNC machining services',
+      url: new URL('/titanium-cnc-machining-services/', `${BRAND.url}/`).toString(),
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Titanium CNC machining',
+            serviceType: CAPABILITIES.processes.join(' and '),
+            description: CAPABILITIES.supplyChain,
+            url: new URL('/titanium-cnc-machining-services/', `${BRAND.url}/`).toString(),
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Machining capability review',
+            serviceType: 'Engineering review and manufacturability assessment',
+            description:
+              'Drawing review, tolerance feasibility and finishing route confirmed before any quotation.',
+            url: new URL('/capabilities/', `${BRAND.url}/`).toString(),
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Quality inspection and documentation',
+            serviceType: 'Inspection coordination and quality documentation',
+            description: `${CAPABILITIES.inspection.join(', ')}.`,
+            url: new URL('/quality/', `${BRAND.url}/`).toString(),
+          },
+        },
+      ],
     },
   };
 }

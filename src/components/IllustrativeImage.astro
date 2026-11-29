@@ -1,0 +1,73 @@
+---
+/**
+ * IllustrativeImage.astro — 影像位组件
+ *
+ * 用途：所有 AI 生成的技术渲染示意图统一走这个组件，
+ * 保证页面上一定带有 "Illustrative rendering" 标注，
+ * 不会被误读为工厂实拍或客户零件。
+ *
+ * 规格与授权流程见 docs/影像资产清单.md。
+ */
+interface Props {
+  /** 资源路径，例如 /img/machining-scope.png */
+  src: string;
+  /** 英文 alt，描述画面内容本身。 */
+  alt: string;
+  /** 图注，写清这张图代表什么。 */
+  caption: string;
+  /** 是否为 AI 生成示意（默认 true）。真实授权素材到位后置 false 并移除标注。 */
+  illustrative?: boolean;
+  /** 覆盖高度类名。 */
+  class?: string;
+}
+
+const { src, alt, caption, illustrative = true, class: className = '' } = Astro.props;
+---
+
+<figure class={`illustrative-figure ${className}`}>
+  <img src={src} alt={alt} loading="lazy" decoding="async" class="illustrative-img" />
+  <figcaption class="illustrative-caption">
+    {illustrative && <span class="illustrative-badge">Illustrative rendering</span>}
+    <span>{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .illustrative-figure {
+    margin: 0;
+    border: 1px solid var(--color-ink-200);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--color-ink-50);
+  }
+
+  .illustrative-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .illustrative-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-ink-600);
+    border-top: 1px solid var(--color-ink-200);
+  }
+
+  .illustrative-badge {
+    flex: none;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: var(--color-warn-100);
+    color: var(--color-warn-600);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+</style>

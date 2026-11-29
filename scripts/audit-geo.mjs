@@ -129,6 +129,67 @@ function roleOf(url) {
   if (url === '/rfq/') return 'rfq';
   return 'trust';
 }
+/* ---------- ⑦ 实体一致性 / 证据链完整性（批次 4） ---------- */
+
+/**
+ * 实体一致性 —— 页面表述与站点实体定义（BRAND + ENTITY_ROLE）是否冲突。
+ *
+ * 核心风险：把「供应商网络协调方」写成「自有工厂」。一旦出现，AI 选源时
+ * 得到的实体画像自相矛盾，比缺信息更糟。因此命中即判硬问题。
+ */
+const ENTITY_CONFLICTS = [
+  [/\b(our|we)\s+(own\s+)?(factory|plant|workshop|machining shop)\b/i, '自称拥有自有工厂，与实体定位冲突'],
+  [/\bwe\s+are\s+a\s+(factory|manufacturer|machining\s+shop|producer)\b/i, '自称工厂/制造商，与实体定位冲突'],
+  [/\bin[- ]house\s+(factory|plant|machining|production)\b/i, '表述为自营生产，与实体定位冲突'],
+  [/\bour\s+(own\s+)?machines\b/i, '表述为自有设备，与供应商网络定位冲突'],
+  [/\bwe\s+(own\s+)?our\s+machines\b/i, '表述为自有设备，与供应商网络定位冲突'],
+  [/\bISO\s?9001\b|\bAS9100\b|\bNADCAP\b|\bIATF\s?16949\b|\bISO\s?13485\b/i, '出现未获验证的认证声明'],
+  [/\bTitanium\s+CNC\s+Machining\s+(Co\.|Ltd|Limited|Inc|Inc\.|Corporation)\b/i, '出现与本站品牌不同的实体名'],
+];
+
+/**
+ * 证据链完整性 —— 关键页必须说清「证据 / 交付时机 / 核验方式」三要素。
+ * 只对关键页设门槛，其余页面不检查，避免噪音。
+ */
+const EVIDENCE_ELEMENTS = {
+  evidence: {
+    label: '证据文件',
+    re: /material certificate|dimensional (inspection )?report|first article inspection|\bFAI\b|order acknowledgement|\bNDA\b|engineering review note|inspection plan/i,
+  },
+  timing: {
+    label: '交付时机',
+    re: /shipped with|before quotation|before any quotation|with the order|at enquiry|before production|issued with|before the drawing|on order placement/i,
+  },
+  verification: {
+    label: '核验方式',
+    re: /verif(y|ication)|how to check|check (the|each|it)|compare (it|each|the)|ask for/i,
+  },
+};
+
+/** 需要满足证据链三要素的关键页。 */
+const EVIDENCE_CRITICAL_PAGES = new Set([
+  '/about/',
+  '/capabilities/',
+  '/quality/',
+  '/how-it-works/',
+  '/titanium-cnc-machining-services/',
+]);
+
+function checkEntityConsistency(text) {
+  const issues = [];
+  for (const [re, msg] of ENTITY_CONFLICTS) if (re.test(text)) issues.push(msg);
+  return [...new Set(issues)];
+}
+
+function checkEvidenceChain(text, url) {
+  if (!EVIDENCE_CRITICAL_PAGES.has(url)) return [];
+  const missing = [];
+  for (const { label, re } of Object.values(EVIDENCE_ELEMENTS)) {
+    if (!re.test(text)) missing.push(label);
+  }
+  return missing.length ? [`证据链缺要素：${missing.join(' / ')}`] : [];
+}
+
 /* ---------- 工具 ---------- */
 
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -176,6 +237,7 @@ function collectSitemapPaths() {
 
 function parseJsonLd(html) {
   const types = [];
+  const items = [];
   let valid = 0;
   for (const b of html.split('application/ld+json').slice(1)) {
     const raw = b.replace(/^[^>]*>/, '').split('</script>')[0].trim();
@@ -185,6 +247,7 @@ function parseJsonLd(html) {
       for (const item of Array.isArray(parsed) ? parsed : [parsed]) {
         if (item && item['@type']) {
           types.push(...(Array.isArray(item['@type']) ? item['@type'] : [item['@type']]));
+          items.push(item);
           valid += 1;
         }
       }
@@ -192,7 +255,38 @@ function parseJsonLd(html) {
       /* 无效 JSON-LD 由 valid 计数体现 */
     }
   }
-  return { types, valid };
+  return { types, valid, items };
+}
+
+/**
+ * FAQ 结构化数据与可见内容一致性。
+ *
+ * 搜索引擎要求 FAQPage 的问答必须在页面上真实可见，否则属于「结构化数据滥用」，
+ * 可能导致富摘要被撤，也会被 AI 选源判为不可信。
+ * - 有 FAQPage schema → 每个问题的问句必须在可见正文中出现；
+ * - 每个问题必须有非空答案。
+ */
+function checkFaqConsistency(html, text, items) {
+  const faq = items.find((i) => (Array.isArray(i['@type']) ? i['@type'] : [i['@type']]).includes('FAQPage'));
+  if (!faq) return [];
+  const issues = [];
+  const questions = faq.mainEntity ?? [];
+  if (!questions.length) {
+    issues.push('FAQPage 结构化数据没有任何问题');
+    return issues;
+  }
+  const visible = text.toLowerCase();
+  for (const q of questions) {
+    if (!q.acceptedAnswer?.text?.trim()) {
+      issues.push(`FAQ 问题缺答案：${(q.name ?? '').slice(0, 40)}`);
+      continue;
+    }
+    const name = (q.name ?? '').trim();
+    if (name && !visible.includes(name.toLowerCase())) {
+      issues.push(`FAQ 问题在页面上不可见：${name.slice(0, 40)}`);
+    }
+  }
+  return issues;
 }
 
 function slugTokens(url) {
@@ -272,7 +366,11 @@ function checkPage(file, sitemapPaths) {
   const ogImage = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i)?.[1] ?? '';
   const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
   const h1Count = (html.match(/<h1[\s>]/gi) ?? []).length;
-  const { types, valid } = parseJsonLd(html);
+  /** 取首个 H1 的纯文本（去掉标签、实体与多余空白）。 */
+  const h1Text = decodeEntities(
+    stripTags(html.match(/<h1[\s>][\s\S]*?<\/h1>/i)?.[0] ?? ''),
+  ).trim();
+  const { types, valid, items } = parseJsonLd(html);
   const rfqLinks = (html.match(/href="\/rfq\//g) ?? []).length;
   const words = text ? text.split(/\s+/).length : 0;
 
@@ -346,6 +444,28 @@ function checkPage(file, sitemapPaths) {
   const h1Ok = h1Count === 1;
   if (!h1Ok) issues.push(`H1 数量 = ${h1Count}（应为 1）`);
 
+  /* 批次 2：H1 与 title 互补而非重复 —— meta title 承担关键词，H1 承担价值主张。
+   * H1 只需命中一个站点主题词，不要求覆盖该页 slug 目标词：
+   * slug 目标词是给 meta title 的口径，H1 若照抄就退化成重复标题。 */
+  const h1Tokens = h1Text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const TOPIC_WORDS = [
+    'titanium',
+    'machin',
+    'part',
+    'drawing',
+    'grade',
+    'quality',
+    'inspection',
+    'process',
+    'scope',
+    'supplier',
+    'quotation',
+  ];
+  const h1CoverKw = h1Tokens.some((t) => TOPIC_WORDS.some((w) => t.startsWith(w)));
+  if (!h1CoverKw) issues.push('H1 未命中任何站点主题词');
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (h1Text && norm(h1Text) === norm(title)) issues.push('H1 与 title 完全重复（应互补）');
+
   const s2 = titlePts + descPts + (kwOk ? 5 : 0) + (h1Ok ? 5 : 0);
 
   /* ③ 事实与证据 20（硬门槛） */
@@ -392,6 +512,18 @@ function checkPage(file, sitemapPaths) {
 
   const s6 = (rfqLinks > 0 ? 4 : 0) + (hasCta ? 3 : 0) + (/href="\/capabilities\/"/.test(html) ? 3 : 0);
 
+  /* ⑦ 实体一致性 + 证据链完整性（批次 4）：计入 ⑤ 来源可信度，不新增维度以免改动总分口径 */
+  const entityIssues = checkEntityConsistency(text);
+  for (const msg of entityIssues) issues.push(msg);
+  if (entityIssues.length) hard.push('实体一致性');
+
+  const chainIssues = checkEvidenceChain(text, url);
+  for (const msg of chainIssues) issues.push(msg);
+
+  /* ⑧ FAQ 结构化数据与可见内容一致性：结构化数据与可见问答脱节属于滥用，计入 ⑤ 来源可信度 */
+  const faqIssues = checkFaqConsistency(html, text, items);
+  for (const msg of faqIssues) issues.push(msg);
+
   const score = Math.round((s1 + s2 + s3 + s4 + s5 + s6) * 10) / 10;
 
   return {
@@ -416,6 +548,8 @@ function checkPage(file, sitemapPaths) {
     forbiddenHits: forbidden.hard,
     forbiddenSoft: forbidden.soft,
     missingFacts: missingFacts.map((k) => FACT_LABEL[k]),
+    entityConflicts: entityIssues,
+    evidenceChainGaps: chainIssues,
     hardFailures: [...new Set(hard)],
     scores: { index: s1, relevance: s2, facts: s3, completeness: s4, trust: s5, conversion: s6 },
     score,

@@ -7,13 +7,18 @@
  * submission. No AJAX, no upload progress — the MVP path.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import KeyTakeaway from '../components/KeyTakeaway.astro';
 import { CAPABILITIES } from '../lib/capabilities';
 import { BRAND } from '../lib/brand';
-import { breadcrumbSchema, serviceSchema } from '../lib/schema';
+import { PAGE_FAQS } from '../lib/faqs';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
 
 const title = 'Titanium RFQ: Upload Drawing for Quotation';
 const description =
   'Send a 2D PDF or 3D STEP file for a manufacturability review. We confirm whether it fits 3-axis / 4-axis scope and reply within one business day.';
+
+const faqs = PAGE_FAQS['/rfq/'];
 
 const jsonLd = [
   serviceSchema({
@@ -25,6 +30,7 @@ const jsonLd = [
     { name: 'Home', path: '/' },
     { name: 'Request a Quotation', path: '/rfq/' },
   ]),
+  faqSchema(faqs),
 ];
 
 const FORMSPREE_ACTION = 'https://formspree.io/f/mqpqwypo';
@@ -43,11 +49,16 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
   <section class="border-b border-ink-200 bg-ink-50">
     <div class="container-page py-14">
       <p class="eyebrow">Request for Quotation</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">{title}</h1>
+      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
+        Send a drawing and get a manufacturability decision, not an auto-generated price
+      </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
         Send a 2D PDF or 3D STEP file. We review it internally before any supplier sees it, confirm whether it
         fits 3-axis / 4-axis scope, and reply within one business day.
       </p>
+      <KeyTakeaway
+        body={`Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. We review the drawing internally first — no supplier sees it before a mutual NDA is in place, and if it falls outside 3/4-axis scope we say so instead of quoting it.`}
+      />
     </div>
   </section>
 
@@ -288,4 +299,10 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
       </aside>
     </div>
   </section>
+
+  <!-- FAQ -->
+  <FaqSection
+    items={faqs}
+    intro="What we need from you, and how fast you will hear back."
+  />
 </BaseLayout>
