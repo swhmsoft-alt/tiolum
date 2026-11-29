@@ -1,22 +1,18 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+## 开发
+后台启动开发服务器：
 
 ```
 astro dev --background
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+用 `astro dev stop` / `astro dev status` / `astro dev logs` 管理后台服务。
+验收命令：`npm run build`（成功即终止，不做二次验证）。
 
-## Documentation
+## 规则索引
+- 项目规约（技术栈 / 目录 / 命令 / 约定）：`.clinerules/10-project.md`
+- 会话与交接纪律（`/newtask` 用法）：`.clinerules/20-session.md`
+- 当前进度与待办：`docs/HANDOFF.md`
+- 深入架构细节（按需读）：`docs/ARCHITECTURE.md`
 
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
