@@ -111,6 +111,64 @@ const workflow = [
     </div>
   </section>
 
+  <!-- Measurement boundary -->
+  <section class="border-t border-ink-200 bg-ink-50">
+    <div class="container-page py-14">
+      <h2 class="text-2xl">What We Measure Here, and What We Arrange Externally</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+        Two-dimensional measurements, thread checks and hardness confirmation happen inside the machining route.
+        Three-dimensional geometric tolerances are a different measurement class and are arranged with an external
+        inspection partner. We tell you which applies to your drawing at enquiry stage, not after production.
+      </p>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <div class="card p-6">
+          <h3 class="text-lg text-ink-950">Measured within the route</h3>
+          <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+            {
+              CAPABILITIES.inspectionBoundary.inHouse.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                    ✓
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-lg text-ink-950">Arranged with external inspection</h3>
+          <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+            {
+              CAPABILITIES.inspectionBoundary.outsourced.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warn-50 text-[11px] font-bold text-warn-600">
+                    ✕
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <p class="mt-6 text-sm leading-relaxed text-ink-600">{CAPABILITIES.inspectionBoundary.note}</p>
+
+      <h3 class="mt-10 text-lg">Welded parts and post-weld inspection</h3>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+        Where a part is welded rather than machined, the welded features are re-inspected dimensionally after the
+        weld, and the distortion and corrective-machining route are agreed with you before production.
+      </p>
+      <ul class="mt-5 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+        {
+          CAPABILITIES.weldingBoundary.obligations.map((item) => (
+            <li class="border-l-2 border-ink-200 pl-3">{item}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <!-- Dual-source quality logic -->
   <section class="container-page py-14">
     <h2 class="text-2xl">Why Dual-Source Quoting Protects You</h2>

@@ -145,6 +145,81 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
             </div>
           </div>
 
+          <!-- 技术分流字段 —— 帮助工程评审在收到图纸前就定位技术要点 -->
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label class={labelClass} for="drawingRevision">Drawing revision</label>
+              <input
+                class={inputClass}
+                id="drawingRevision"
+                name="drawingRevision"
+                type="text"
+                placeholder="e.g. Rev C, or the drawing number"
+              />
+              <p class={hintClass}>State the revision you want quoted against.</p>
+            </div>
+            <div>
+              <label class={labelClass} for="criticalFeatures">Critical features</label>
+              <input
+                class={inputClass}
+                id="criticalFeatures"
+                name="criticalFeatures"
+                type="text"
+                placeholder="e.g. mounting face flatness, hole pattern position"
+              />
+              <p class={hintClass}>
+                The features that must not drift — we focus the engineering review on these.
+              </p>
+            </div>
+            <div>
+              <label class={labelClass} for="toleranceClass">Tolerance class</label>
+              <select class={inputClass} id="toleranceClass" name="toleranceClass">
+                <option>General machining tolerance ({CAPABILITIES.tolerance})</option>
+                <option>Tight tolerance — to be confirmed per feature</option>
+                <option>Not sure — please advise</option>
+              </select>
+              <p class={hintClass}>
+                Tight tolerances are evaluated feature by feature, and some need external measurement.
+              </p>
+            </div>
+            <div>
+              <label class={labelClass} for="heatTreatment">Heat treatment</label>
+              <select class={inputClass} id="heatTreatment" name="heatTreatment">
+                <option>Not required</option>
+                <option>Stress relief — review required</option>
+                <option>Solution treatment and ageing — review required</option>
+                <option>Not sure — please advise</option>
+              </select>
+              <p class={hintClass}>
+                Heat treatment changes the machining route and the distortion risk, so it is confirmed before quotation.
+              </p>
+            </div>
+            <div>
+              <label class={labelClass} for="inspectionReport">Inspection report required</label>
+              <select class={inputClass} id="inspectionReport" name="inspectionReport">
+                <option>Standard set — FAI and dimensional report</option>
+                <option>Material certificate 3.1 only</option>
+                <option>Full dimensional report on every feature callout</option>
+                <option>Three-dimensional geometric tolerance report — external inspection</option>
+                <option>Not sure — please advise</option>
+              </select>
+              <p class={hintClass}>
+                Three-dimensional geometric tolerances are arranged with an external inspection partner.
+              </p>
+            </div>
+            <div>
+              <label class={labelClass} for="tradeTerms">Trade terms</label>
+              <select class={inputClass} id="tradeTerms" name="tradeTerms">
+                <option>Not decided — please advise</option>
+                <option>EXW</option>
+                <option>FOB</option>
+                <option>CIF</option>
+                <option>DDP</option>
+              </select>
+              <p class={hintClass}>Incoterms affect the quotation structure; we confirm it in writing.</p>
+            </div>
+          </div>
+
           <div class="flex items-start gap-3">
             <input
               class="mt-0.5 h-4 w-4 rounded border-ink-300 text-ti-700 focus:ring-ti-500"

@@ -41,6 +41,40 @@ export interface IndustryProfile {
 
 export const INDUSTRY_PROFILES: IndustryProfile[] = [
   {
+    slug: 'bicycle-frame-building',
+    name: 'Bicycle Frame Building',
+    title: 'Titanium Parts for Bicycle Frame Builders',
+    shortDescription:
+      'Brake tabs, caliper adapters and dropouts machined to drawing for custom frame builders and small bicycle brands.',
+    serviceContext:
+      'A frame part fails at the interface, not in the bulk metal. The brake tab carries the caliper load through a bolted joint on a thin, exposed, salted frame, and the dropout has to hold the axle while staying light enough to be worth specifying in the first place.',
+    failureModes: [
+      'A caliper that does not sit square because the mounting face lost flatness during machining',
+      'Brake pad rub or rotor misalignment when the tab thickness drifts outside the clearance band',
+      'Stress cracking at a sharp internal corner where the tab meets the frame interface',
+      'A dropped part that no longer fits because the interface drawing was interpreted differently by the previous supplier',
+    ],
+    priorityGradeSlugs: ['grade-5-ti-6al-4v', 'grade-2'],
+    relatedFamilySlugs: ['brake-frame-parts', 'mounting-structural-components'],
+    relatedProductSlugs: [
+      'titanium-post-mount-160-brake-tab',
+      'titanium-brake-caliper-adapters',
+      'titanium-flat-mount-dropout-plate',
+    ],
+    inspectionFocus: [
+      'Hole-pattern position relative to the datum features called out on the drawing',
+      'Flatness of the caliper mounting face and its parallelism to the frame-side face',
+      'Plate thickness in the caliper region, where pad clearance depends on it',
+      'Corner radii and edge condition on the finished profile',
+    ],
+    finishingNotes: [
+      'As-machined or bead-blasted surfaces are common for frame hardware',
+      'Passivation where the drawing specifies a corrosion-resistant finish for an exposed frame',
+      'Anodizing is proposed only where a qualified supplier supports it for the grade',
+    ],
+    caseStudySlugs: [],
+  },
+  {
     slug: 'chemical-processing',
     name: 'Chemical Processing',
     title: 'Titanium Parts for Chemical Processing Equipment',

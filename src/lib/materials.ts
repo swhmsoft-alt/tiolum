@@ -87,6 +87,7 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       'blocks-housings-manifolds',
       'flanges-plates-interfaces',
       'mounting-structural-components',
+      'brake-frame-parts',
     ],
     relatedProductSlugs: [
       'titanium-blind-flanges',
@@ -136,6 +137,7 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       'tooling-fixtures-end-effectors',
       'custom-mechanical-components',
       'flanges-plates-interfaces',
+      'brake-frame-parts',
     ],
     relatedProductSlugs: [
       'titanium-mounting-brackets',
@@ -144,6 +146,7 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       'titanium-fixture-locating-blocks',
       'titanium-mounting-flanges',
       'titanium-connector-housings',
+      'titanium-post-mount-160-brake-tab',
     ],
   },
   {

@@ -194,6 +194,147 @@ const jsonLd = [
     <p class="mt-6 text-sm leading-relaxed text-ink-600">
       If your part is not listed here but you are unsure, send the drawing — we will tell you honestly.
     </p>
+
+    <!-- 焊接边界 -->
+    <h3 class="mt-12 text-lg">Welding scope</h3>
+    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+      Welding is available in our supplier network as an optional step, not as a catalogue service. What is accepted
+      and what is not is stated here rather than discovered after quotation.
+    </p>
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="card border-l-4 border-l-warn-500 p-6">
+        <h4 class="text-base font-semibold text-ink-950">Not accepted</h4>
+        <ul class="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+          {
+            CAPABILITIES.weldingBoundary.notAccepted.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warn-50 text-[11px] font-bold text-warn-600">
+                  ✕
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="card border-l-4 border-l-ti-500 p-6">
+        <h4 class="text-base font-semibold text-ink-950">Accepted with written confirmation</h4>
+        <ul class="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+          {
+            CAPABILITIES.weldingBoundary.conditionallyAccepted.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <ul class="mt-5 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+      {
+        CAPABILITIES.weldingBoundary.obligations.map((item) => (
+          <li class="border-l-2 border-ink-200 pl-3">{item}</li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 设备链 -->
+  <section class="border-t border-ink-200 bg-ink-50">
+    <div class="container-page py-14">
+      <h2 class="text-2xl">Equipment Chain</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+        What runs each step of the route, and what each machine is actually there for. Equipment types and their
+        application are stated; machine counts and process parameters are confirmed per order rather than published
+        unverified.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-6">
+        {
+          CAPABILITIES.equipmentChain.map((stage) => (
+            <div class="card p-6">
+              <h3 class="text-lg text-ink-950">{stage.stage}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-600">{stage.purpose}</p>
+              <div class="mt-5 grid gap-4 md:grid-cols-2">
+                {stage.equipment.map((item) => (
+                  <div class="rounded border border-ink-200 p-4">
+                    <h4 class="text-sm font-semibold text-ink-950">{item.type}</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-600">{item.application}</p>
+                    <p class="mt-2 border-l-2 border-ti-400 pl-3 text-sm leading-relaxed text-ink-700">
+                      {item.scopeNote}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <h3 class="mt-10 text-lg">Parameters confirmed per order</h3>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">{CAPABILITIES.pendingParameterNote}</p>
+      <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+        {
+          CAPABILITIES.pendingParameters.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-700">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                ✓
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 检测边界 -->
+  <section class="container-page py-14">
+    <h2 class="text-2xl">Inspection Boundary</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+      What is measured within the machining route, and what has to be arranged with an external inspection partner.
+      Stating this at enquiry stage avoids a surprise in the inspection plan.
+    </p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="card p-6">
+        <h3 class="text-lg text-ink-950">Checked within the route</h3>
+        <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+          {
+            CAPABILITIES.inspectionBoundary.inHouse.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="card p-6">
+        <h3 class="text-lg text-ink-950">Arranged with external inspection</h3>
+        <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+          {
+            CAPABILITIES.inspectionBoundary.outsourced.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warn-50 text-[11px] font-bold text-warn-600">
+                  ✕
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <p class="mt-6 text-sm leading-relaxed text-ink-600">{CAPABILITIES.inspectionBoundary.note}</p>
+
+    <a href="/quality/" class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4">
+      How inspection is carried out →
+    </a>
   </section>
 
   <!-- Supply chain -->

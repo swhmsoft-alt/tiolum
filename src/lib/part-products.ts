@@ -116,6 +116,15 @@ export interface PartProduct {
  */
 export const PART_PRODUCT_FAMILIES: PartProductFamily[] = [
   {
+    slug: 'brake-frame-parts',
+    name: 'Brake & Frame Parts',
+    nameZh: '刹车与车架零件',
+    description:
+      'Brake tabs, caliper adapters and dropouts — plate and prismatic frame interfaces where the hole pattern, the mating face and the standard interface decide the part.',
+    defaultAttribute: 'standard-interface-custom',
+    type: 'mixed',
+  },
+  {
     slug: 'mounting-structural-components',
     name: 'Mounting & Structural Components',
     nameZh: '安装与结构件',
@@ -1101,6 +1110,186 @@ export const PART_PRODUCTS: PartProduct[] = [
       'Blocks, lugs and pin holes are standard milling features.',
     riskNote:
       'Pin-hole position relative to the mating faces governs assembly fit and must be agreed before production.',
+  },
+
+  /* ---------- 聚焦类目：Titanium Brake & Frame Parts ----------
+   * 全部保持 review_required：在取得供应商书面报价前，
+   * 不宣称任何一条已 qualified。 */
+
+  {
+    slug: 'titanium-post-mount-160-brake-tab',
+    nameEn: 'Titanium Post Mount 160 Brake Tab',
+    nameZh: '钛合金 Post Mount 160 刹车安装片',
+    familySlug: 'brake-frame-parts',
+    attribute: 'standard-interface-custom',
+    reviewStatus: 'review_required',
+    priority: 'P1',
+    seoAction: 'product-page',
+    geometryFeatures: [
+      'Plate body with a stepped or radiused transition between the frame interface and the caliper interface',
+      'Bolt hole pattern drilled and tapped or counterbored exactly as the drawing states',
+      'Machined flat mounting face for the caliper, with the parallel face finished in the same setup',
+      'Relieved corners and radiused edges where the drawing calls them out to control stress concentration',
+    ],
+    buyers: [
+      'Custom frame builders',
+      'Small bicycle brands',
+      'Bicycle component brands',
+      'Frame repair workshops',
+    ],
+    purchasePath: 'new-development',
+    longTailKeywords: [
+      'Custom Titanium Post Mount 160 Brake Tab',
+      'Titanium Brake Tab CNC Machined',
+      'Grade 5 Titanium Post Mount Brake Tab to Drawing',
+    ],
+    typicalDrawings: [
+      'Two-dimensional outline of the tab with the mounting-hole positions dimensioned from a stated datum',
+      'Post mount interface dimensions and the caliper bolt circle taken from the drawing, not from a catalogue',
+      'Thickness, flatness callout on the caliper face and a chamfer or radius on every exposed edge',
+      'Material grade and surface treatment stated on the drawing, with the tapped hole sizes listed',
+    ],
+    applications: [
+      'Post mount disc brake caliper mounting on a titanium or aluminium frame',
+      'Frame development prototypes where the brake interface is still being validated',
+      'Interface redesign when the caliper standard or rotor position changes',
+      'Replacement tabs for a damaged or worn frame interface',
+    ],
+    toleranceFocus: [
+      'Flatness and parallelism of the caliper mounting face against the frame-side datum',
+      'Position of the caliper bolt hole pattern relative to the interface centre',
+      'Thickness of the plate in the caliper region, where pad clearance depends on it',
+      'Corner radii and edge breaks that the drawing specifies to control stress concentration',
+    ],
+    inspectionFocus: [
+      'Hole position and diameter across the pattern, reported per feature against the drawing datums',
+      'Flatness of the caliper face and its parallelism to the frame-side face',
+      'Tap condition or thread pitch diameter on the specified threaded holes',
+      'Overall thickness and edge condition on the finished profile',
+    ],
+    materialForms: [
+      'Grade 5 (Ti-6Al-4V) plate, cut to the drawing thickness',
+      'Bead-blasted or as-machined surface, passivated where the drawing requires it',
+    ],
+    processNote:
+      'Plate geometry with a hole pattern and two machined faces — inside 3-axis / 4-axis milling scope. Where the drawing calls for a welded boss rather than a machined one, the welding route and the post-weld re-inspection are confirmed in writing before production.',
+    riskNote:
+      'The interface has to match the caliper and the frame exactly, so the drawing and the mating standard are reviewed before quotation. Weld-built variants are only taken after the supplier confirms the welding route in writing.',
+  },
+  {
+    slug: 'titanium-iso-mitered-brake-tab',
+    nameEn: 'Titanium ISO Mitered Brake Tab',
+    nameZh: '钛合金 ISO 斜接刹车安装片',
+    familySlug: 'brake-frame-parts',
+    attribute: 'standard-interface-custom',
+    reviewStatus: 'review_required',
+    priority: 'P1',
+    seoAction: 'family-page',
+    geometryFeatures: [
+      'Mitered plate body with two planes meeting at an angle',
+      'ISO brake-mount interface with the standard hole pattern',
+      'Machined seat face for the caliper body',
+    ],
+    buyers: ['Custom frame builders', 'Bicycle component brands'],
+    purchasePath: 'new-development',
+    longTailKeywords: ['Titanium ISO Mitered Brake Tab', 'ISO Brake Tab Machined to Drawing'],
+    processNote:
+      'Two planar faces at an angle with a hole pattern — 3-axis milling in two setups, or a single setup on a 4-axis table.',
+    riskNote:
+      'The miter angle and the flatness of the seat face decide whether the caliper sits square; both are read from the drawing.',
+  },
+  {
+    slug: 'titanium-flat-mount-brake-boss',
+    nameEn: 'Titanium Flat-Mount Brake Boss',
+    nameZh: '钛合金 Flat-Mount 刹车凸台',
+    familySlug: 'brake-frame-parts',
+    attribute: 'standard-interface-custom',
+    reviewStatus: 'review_required',
+    priority: 'P2',
+    seoAction: 'family-page',
+    geometryFeatures: [
+      'Boss body carrying the flat-mount interface hole pattern',
+      'Machined seat and register faces for the caliper',
+      'Fillet at the boss-to-tube transition',
+    ],
+    buyers: ['Custom frame builders', 'Frame repair workshops'],
+    purchasePath: 'new-development',
+    longTailKeywords: ['Titanium Flat-Mount Brake Boss', 'Flat Mount Brake Boss to Drawing'],
+    processNote:
+      'A boss on a tube interface with a standard hole pattern — prismatic geometry within 3/4-axis milling scope.',
+    riskNote:
+      'The register face and the fillet at the tube transition decide the fit; both are confirmed against the drawing and the mating tube.',
+  },
+  {
+    slug: 'titanium-brake-caliper-adapters',
+    nameEn: 'Titanium Brake Caliper Adapters',
+    nameZh: '钛合金刹车卡钳转接件',
+    familySlug: 'brake-frame-parts',
+    attribute: 'custom-to-drawing',
+    reviewStatus: 'review_required',
+    priority: 'P1',
+    seoAction: 'family-page',
+    geometryFeatures: [
+      'Adapter plate bridging a frame interface and a caliper interface',
+      'Two hole groups with different spacing and different centre heights',
+      'Stepped or relieved underside to clear the frame and the rotor',
+    ],
+    buyers: [
+      'Custom frame builders',
+      'Bicycle brands with in-house hardware',
+      'Frame repair workshops',
+    ],
+    purchasePath: 'new-development',
+    longTailKeywords: ['Titanium Brake Caliper Adapters', 'Custom Titanium Caliper Adapter Plate'],
+    processNote:
+      'A flat plate with two hole systems — 3-axis milling in two setups, with the underside relief machined before the holes are finished.',
+    riskNote:
+      'Both interfaces must be verified against the caliper body and the frame, and the rotor clearance confirmed before production.',
+  },
+
+  {
+    slug: 'titanium-flat-mount-dropout-plate',
+    nameEn: 'Titanium Flat-Mount Dropout Plate',
+    nameZh: '钛合金 Flat-Mount 尾钩片',
+    familySlug: 'brake-frame-parts',
+    attribute: 'standard-interface-custom',
+    reviewStatus: 'review_required',
+    priority: 'P2',
+    seoAction: 'family-page',
+    geometryFeatures: [
+      'Dropout plate with the flat-mount axle interface',
+      'Thin section with a machined slot or bore',
+      'Chainstay clearance relief around the opening',
+    ],
+    buyers: ['Custom frame builders', 'Bicycle component brands'],
+    purchasePath: 'new-development',
+    longTailKeywords: ['Titanium Flat-Mount Dropout Plate', 'Titanium Dropout Plate to Drawing'],
+    processNote:
+      'Thin plate with a slot and a hole pattern — within milling scope, but distortion during machining has to be reviewed.',
+    riskNote:
+      'Thin sections in titanium move after material removal; the drawing thickness and the supported area are reviewed before production.',
+  },
+  {
+    slug: 'titanium-sliding-dropout-plate',
+    nameEn: 'Titanium Sliding Dropout Plate',
+    nameZh: '钛合金滑动尾钩片',
+    familySlug: 'brake-frame-parts',
+    attribute: 'custom-to-drawing',
+    reviewStatus: 'review_required',
+    priority: 'P3',
+    seoAction: 'family-page',
+    geometryFeatures: [
+      'Dropout body with a sliding adjustment slot',
+      'Adjustment screw interface and a lock-off feature',
+      'Thin plate section with a machined opening',
+    ],
+    buyers: ['Custom frame builders', 'Bicycle component brands'],
+    purchasePath: 'new-development',
+    longTailKeywords: ['Titanium Sliding Dropout Plate', 'Sliding Dropout Machined to Drawing'],
+    processNote:
+      'A thin plate with an open slot and a threaded feature — milling scope, with the slot distortion reviewed against the drawing.',
+    riskNote:
+      'The adjustment slot has to stay within its position tolerance after heat treatment or cleaning; the drawing callout decides whether this part is acceptable for your use.',
   },
 ];
 

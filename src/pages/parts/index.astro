@@ -19,9 +19,10 @@ import {
   isProductPage,
 } from '../../lib/part-products';
 import { breadcrumbSchema } from '../../lib/schema';
+import { FOCUS, FOCUS_FAMILY_PATH, HERO_PRODUCT_PATH } from '../../lib/focus';
 
 const title = 'Titanium Parts: Machining Scope and Use Cases';
-const description = `Five titanium part families machined to drawing within 3-axis / 4-axis scope. Materials, finishing, batch sizes and inspection documents.`;
+const description = `Six titanium part families machined to drawing within 3-axis / 4-axis scope, led by brake and frame parts. Materials, finishing and inspection.`;
 
 /** 已独立建页的产品（建站处理方式为 product-page）。 */
 const PRODUCT_PAGES = getSeoCandidates().filter(isProductPage);
@@ -34,6 +35,11 @@ const jsonLd = [
 ];
 
 const industries = [
+  {
+    name: 'Bicycle frame building',
+    need: 'Brake tabs, caliper adapters and dropouts that bolt square and hold their interface in service.',
+    families: ['brake-frame-parts', 'mounting-structural-components'],
+  },
   {
     name: 'Chemical processing',
     need: 'Wetted connection hardware, housings and manifold parts that survive aggressive media.',
@@ -92,9 +98,80 @@ const familyName = (slug: string) =>
     </div>
   </section>
 
-  <!-- Part families -->
+  <!-- 聚焦类目 -->
   <section class="container-page py-14">
-    <h2 class="text-2xl">Part Families</h2>
+    <p class="eyebrow">Current Focus</p>
+    <h2 class="mt-3 max-w-3xl text-2xl md:text-3xl">{FOCUS.familyName}</h2>
+    <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">{FOCUS.familyLead}</p>
+
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      <div class="card p-6">
+        <h3 class="text-lg text-ink-950">Who buys it</h3>
+        <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+          {
+            FOCUS.audience.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="card p-6">
+        <h3 class="text-lg text-ink-950">How it gets bought</h3>
+        <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+          {
+            FOCUS.purchaseScenarios.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="card p-6">
+        <h3 class="text-lg text-ink-950">Why Grade 5</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-600">{FOCUS.gradeRationale}</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-600">{FOCUS.whyDrawingBased}</p>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-lg border-l-4 border-ti-500 bg-ti-50 px-6 py-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-ti-700">Hero Product</p>
+      <h3 class="mt-2 text-xl text-ink-950">Titanium Post Mount 160 Brake Tab</h3>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-700">{FOCUS.heroLead}</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href={HERO_PRODUCT_PATH}
+          class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
+        >
+          View the hero product →
+        </a>
+        <a
+          href={FOCUS_FAMILY_PATH}
+          class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
+        >
+          Open the focus family →
+        </a>
+      </div>
+    </div>
+
+    <p class="mt-6 text-sm leading-relaxed text-ink-500">
+      The remaining families below are the demand radar: real orders from the same buyers, reviewed against the
+      drawing in the same way.
+    </p>
+  </section>
+
+  <!-- Part families -->
+  <section class="border-t border-ink-200 bg-ink-50">
+    <div class="container-page py-14">
+      <h2 class="text-2xl">Part Families</h2>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
       These are machining families, not product catalogue entries. Every part in them is produced against your
       drawing — there is no off-the-shelf stock list behind this page.
@@ -144,6 +221,7 @@ const familyName = (slug: string) =>
           );
         })
       }
+    </div>
     </div>
   </section>
 

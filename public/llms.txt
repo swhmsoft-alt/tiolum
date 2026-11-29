@@ -11,12 +11,21 @@
 
 ## Part Families
 
+- [Brake & Frame Parts](https://titaniumcncmachining.com/parts/brake-frame-parts/): Our current focus category — brake tabs, caliper adapters and dropouts for custom frame builders and small bicycle brands.
+- [Titanium Post Mount 160 Brake Tab](https://titaniumcncmachining.com/parts/brake-frame-parts/titanium-post-mount-160-brake-tab/): The hero product — a post mount brake interface machined to your drawing, with hole position, mounting-face flatness and thickness reported per feature.
 - [Flanges, Plates & Interfaces](https://titaniumcncmachining.com/parts/flanges-plates-interfaces/): Machined titanium flanges, plates and interface parts produced to drawing.
 - [Mounting & Structural Components](https://titaniumcncmachining.com/parts/mounting-structural-components/): Titanium mounting brackets, adapter plates and structural parts made to drawing.
 - [Blocks, Housings & Manifolds](https://titaniumcncmachining.com/parts/blocks-housings-manifolds/): Machined titanium blocks, sensor housings and manifold bodies.
 - [Tooling, Fixtures & End Effectors](https://titaniumcncmachining.com/parts/tooling-fixtures-end-effectors/): Titanium locating blocks and robot mounting bases for tooling and automation.
 - [Custom Mechanical Components](https://titaniumcncmachining.com/parts/custom-mechanical-components/): Remaining custom-machined titanium parts, each reviewed against its drawing.
 - [All Parts](https://titaniumcncmachining.com/parts/): Index of every part family and product page.
+
+## Scope and Boundaries
+
+- Machining scope is 3-axis and 4-axis milling. Parts whose main process is turning (lathe) are referred to a partner shop rather than quoted in-house.
+- In-house inspection covers 2D dimensions, profile, thread pitch diameter and hardness. 3D form-and-position tolerances are measured by an external CMM partner and reported as a separate document.
+- Welding of frames, baskets and sub-assemblies is not accepted. Post-weld machined parts are only taken after the welding supplier confirms capability in writing and a post-weld inspection step is agreed.
+- All part pages on this site are illustrative product types reviewed against your drawing. No stock, price, SKU, inventory or certification claim is published.
 
 ## Materials
 
@@ -29,6 +38,7 @@
 ## Industries
 
 - [Industry Applications](https://titaniumcncmachining.com/industries/): Which failure mode each service environment produces, and the grade and part family that answer it.
+- [Bicycle Frame Building](https://titaniumcncmachining.com/industries/bicycle-frame-building/): Brake tabs, caliper adapters and dropouts for custom frame builders and small bicycle brands.
 - [Chemical Processing](https://titaniumcncmachining.com/industries/chemical-processing/): Wetted flanges, manifold blocks, housings and covers for chemical process skids and pipework.
 - [Electroplating Equipment](https://titaniumcncmachining.com/industries/electroplating/): Immersed racks, carriers, brackets and covers for plating lines and anodising baths.
 - [Industrial Automation and Robotics](https://titaniumcncmachining.com/industries/industrial-automation/): Lightweight robot bases, gripper hardware, locating blocks and brackets for automation cells.

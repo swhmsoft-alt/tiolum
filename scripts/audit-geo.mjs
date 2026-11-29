@@ -212,6 +212,8 @@ const TARGET_KEYWORDS = {
   '/parts/': ['part', 'titanium', 'machin'],
   '/case-studies/': ['case', 'stud'],
   '/': ['titanium', 'cnc', 'machin'],
+  // 通用按图加工入口：slug 推导的关键词与该页的实际定位不符，改用人工映射。
+  '/titanium-cnc-machining-services/': ['custom', 'grade', 'titanium', 'parts', 'drawing'],
 };
 
 /**

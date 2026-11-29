@@ -22,10 +22,11 @@ import {
   serviceSchema,
   webSiteSchema,
 } from '../lib/schema';
+import { FOCUS, FOCUS_FAMILY_PATH, HERO_PRODUCT_PATH } from '../lib/focus';
 
 const title = 'Titanium CNC Machining and Custom Parts';
 const description =
-  'Titanium CNC machining from Baoji: 3-axis / 4-axis services, ±0.05 mm tolerance, small to medium batches, plus custom machined parts in five families.';
+  'Titanium CNC machining from Baoji: 3-axis / 4-axis services, ±0.05 mm tolerance, small to medium batches, led by custom titanium brake and frame parts.';
 
 // 首页无多级面包屑层级，但补单层级 Home 的 BreadcrumbList：
 // 满足结构化数据检查口径，且对搜索引擎而言是合法的面包屑声明。
@@ -59,8 +60,10 @@ const dualPillars = [
     key: 'parts',
     eyebrow: 'Pillar B — Machined Parts',
     heading: 'Custom Titanium CNC Machined Parts',
-    lead: `Five part families, four titanium grades, three industries — all produced to your drawing.`,
+    lead: `One focus family, one hero product, and five more families as the demand radar — all produced to your drawing.`,
     points: [
+      'Brake and frame parts — our current focus category',
+      'Titanium Post Mount 160 Brake Tab — the hero product',
       'Mounting and structural components',
       'Blocks, housings and manifolds',
       'Flanges, plates and interfaces',
@@ -69,6 +72,7 @@ const dualPillars = [
     ],
     links: [
       { label: 'All part families', href: '/parts/' },
+      { label: 'Focus family: brake and frame parts', href: FOCUS_FAMILY_PATH },
       { label: 'Choose a titanium grade', href: '/materials/' },
       { label: 'Parts by industry', href: '/industries/' },
       { label: 'Worked examples', href: '/case-studies/' },
@@ -152,7 +156,7 @@ const jsonLd = [
   serviceSchema({
     name: 'Titanium CNC machining services and custom titanium machined parts',
     serviceType: 'Titanium CNC machining services',
-    description: `${CAPABILITIES.processes.join(' / ')} titanium machining coordinated from Baoji, China, with drawing-based custom titanium parts across five part families.`,
+    description: `${CAPABILITIES.processes.join(' / ')} titanium machining coordinated from Baoji, China, with drawing-based custom titanium parts across six part families, led by brake and frame parts.`,
     offerCatalog: {
       name: 'Titanium CNC machining catalogue',
       description:
@@ -165,7 +169,7 @@ const jsonLd = [
         {
           name: 'Custom titanium machined parts',
           description:
-            'Drawing-based titanium parts in five families: mounting and structural components, blocks, housings and manifolds, flanges, plates and interfaces, tooling and end effectors, and custom OEM mechanical components.',
+            'Drawing-based titanium parts in six families: brake and frame parts, mounting and structural components, blocks, housings and manifolds, flanges, plates and interfaces, tooling and end effectors, and custom OEM mechanical components.',
         },
       ],
     },
@@ -211,6 +215,49 @@ const jsonLd = [
         >
           Machined Parts
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b. Focus banner -->
+  <section class="border-b border-ink-200 bg-ink-50">
+    <div class="container-page py-12">
+      <div class="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <div>
+          <p class="eyebrow">What We Focus On First</p>
+          <h2 class="mt-3 max-w-2xl text-2xl md:text-3xl">{FOCUS.familyName}</h2>
+          <p class="mt-3 max-w-2xl leading-relaxed text-ink-600">{FOCUS.familyLead}</p>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-600">{FOCUS.gradeRationale}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={HERO_PRODUCT_PATH}
+              class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
+            >
+              Titanium Post Mount 160 Brake Tab →
+            </a>
+            <a
+              href={FOCUS_FAMILY_PATH}
+              class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
+            >
+              Focus family details →
+            </a>
+          </div>
+        </div>
+        <div class="card p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">Who buys this</p>
+          <ul class="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+            {
+              FOCUS.audience.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
+                    ✓
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -377,7 +424,7 @@ const jsonLd = [
     <div class="container-page py-14">
       <h2 class="text-2xl">Parts by Industry</h2>
       <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        The same process scope, applied to three service environments. Each one has its own failure modes, and they
+        The same process scope, applied to four service environments. Each one has its own failure modes, and they
         decide which grade and which part family belong in the drawing.
       </p>
 

@@ -55,6 +55,43 @@ const FAMILY_COPY: Record<
     | 'finishingNote'
   >
 > = {
+  'brake-frame-parts': {
+    title: 'Titanium Brake & Frame Parts',
+    typicalFeatures: [
+      'Brake tabs with a post mount, ISO or flat-mount interface and a machined caliper face',
+      'Caliper adapters bridging a frame interface and a caliper interface with two different hole groups',
+      'Dropout plates with a machined axle interface, adjustment slot and chainstay clearance relief',
+      'Plate bodies with radiused transitions, relieved corners and machined flatness callouts on the mounting face',
+    ],
+    referenceStructure: [
+      'Post mount brake tab with a stepped transition and a machined caliper face',
+      'Mitered ISO brake tab with two planes meeting at an angle',
+      'Caliper adapter plate with two hole groups at different heights',
+      'Flat-mount dropout plate with a thin section and a machined slot',
+    ],
+    industryScenarios: [
+      'Custom frame builders developing a new titanium or aluminium frame',
+      'Small bicycle brands specifying their own brake and dropout hardware',
+      'Interface redesign when the caliper standard or the rotor position changes',
+      'Frame repair and rebuild workshops replacing a damaged or worn interface part',
+    ],
+    repeatScenarios: [
+      'Small-batch OEM supply of the same tab per frame across a model year',
+      'Prototype follow-on batches once the brake interface is validated',
+      'Replacement orders against the archived drawing after the original supplier has dropped the part',
+    ],
+    inspectionFocus: [
+      'Hole-pattern position relative to the datum features called out on the drawing',
+      'Flatness of the caliper mounting face and its parallelism to the frame-side face',
+      'Tap condition or thread pitch diameter on the specified threaded holes',
+      'Thickness and edge condition on the finished profile',
+    ],
+    toleranceNote:
+      'The interface has to match the mating caliper and the frame, so hole position, mounting-face flatness and plate thickness carry the tightest callouts; everything is confirmed per feature against your drawing.',
+    finishingNote:
+      'As-machined or bead-blasted surfaces are common for frame hardware; passivation is added where the drawing specifies a corrosion-resistant finish.',
+  },
+
   'mounting-structural-components': {
     title: 'Titanium Mounting & Structural Components',
     typicalFeatures: [

@@ -1,4 +1,11 @@
 import { PART_FAMILIES } from './parts';
+import {
+  INSPECTION_BOUNDARY,
+  PENDING_PARAMETER_NOTE,
+  PENDING_PARAMETERS,
+  PROCESS_CHAIN,
+  WELDING_BOUNDARY,
+} from './equipment';
 
 /**
  * Capability data — the single source of truth for every capability number.
@@ -106,6 +113,23 @@ export const CAPABILITIES = {
     'English engineering review',
     'Mutual NDA before supplier contact',
   ] as const,
+
+  /**
+   * 设备链 —— 能力页展示"用什么设备做哪道工序"。
+   * 只呈现设备类型与用途；参数一律待确认（见 pendingParameters）。
+   */
+  equipmentChain: PROCESS_CHAIN,
+
+  /** 检测边界 —— 站内可检 vs 需三坐标外协。 */
+  inspectionBoundary: INSPECTION_BOUNDARY,
+
+  /** 焊接边界 —— 明确不承接与有条件承接。 */
+  weldingBoundary: WELDING_BOUNDARY,
+
+  /** 尚待按铭牌与实测确认的参数，站点不给出数字。 */
+  pendingParameters: PENDING_PARAMETERS,
+
+  pendingParameterNote: PENDING_PARAMETER_NOTE,
 
   /** Primary keyword patterns, per the domain decision document. */
   keywords: [

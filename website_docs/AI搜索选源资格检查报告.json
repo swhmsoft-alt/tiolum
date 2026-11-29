@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T17:44:00.475Z",
+  "generatedAt": "2026-11-29T03:49:20.163Z",
   "site": "https://titaniumcncmachining.com",
-  "pagesChecked": 41,
+  "pagesChecked": 44,
   "nonIndexPages": [
     "/404.html",
     "/thank-you/"
@@ -36,7 +36,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 317,
+      "words": 333,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -84,7 +84,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1074,
+      "words": 1876,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -131,7 +131,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 675,
+      "words": 691,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -179,7 +179,7 @@
         "Article"
       ],
       "rfqLinks": 3,
-      "words": 809,
+      "words": 825,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -227,7 +227,7 @@
         "Article"
       ],
       "rfqLinks": 3,
-      "words": 847,
+      "words": 863,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -275,7 +275,7 @@
         "Article"
       ],
       "rfqLinks": 3,
-      "words": 819,
+      "words": 835,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -323,7 +323,7 @@
         "Article"
       ],
       "rfqLinks": 3,
-      "words": 824,
+      "words": 840,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -371,7 +371,7 @@
         "Article"
       ],
       "rfqLinks": 3,
-      "words": 803,
+      "words": 819,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -419,7 +419,7 @@
         "Article"
       ],
       "rfqLinks": 3,
-      "words": 812,
+      "words": 828,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -468,7 +468,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 276,
+      "words": 292,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -516,7 +516,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1630,
+      "words": 1646,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -553,7 +553,7 @@
       "role": "home",
       "title": "Titanium CNC Machining and Custom Parts | Titolum",
       "titleLen": 49,
-      "descLen": 150,
+      "descLen": 151,
       "canonical": "https://titaniumcncmachining.com/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -568,7 +568,56 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 1334,
+      "words": 1519,
+      "ogImage": "https://titaniumcncmachining.com/og-default.png",
+      "ogImageExists": true,
+      "facts": {
+        "toleranceNum": true,
+        "materialName": true,
+        "materialGrade": true,
+        "batch": true,
+        "leadTime": true,
+        "inspection": true,
+        "responseTime": true,
+        "supplierNetwork": true,
+        "sizeLimit": true,
+        "scopeBoundary": true
+      },
+      "forbiddenHits": [],
+      "forbiddenSoft": [],
+      "missingFacts": [],
+      "hardFailures": [],
+      "scores": {
+        "index": 20,
+        "relevance": 20,
+        "facts": 20,
+        "completeness": 15,
+        "trust": 15,
+        "conversion": 10
+      },
+      "score": 100,
+      "issues": []
+    },
+    {
+      "url": "/industries/bicycle-frame-building/",
+      "redirect": false,
+      "nonIndex": false,
+      "role": "industry",
+      "title": "Titanium Parts for Bicycle Frame Builders | Titolum",
+      "titleLen": 51,
+      "descLen": 113,
+      "canonical": "https://titaniumcncmachining.com/industries/bicycle-frame-building/",
+      "canonicalOk": true,
+      "inSitemap": true,
+      "noindex": false,
+      "h1Count": 1,
+      "jsonLdTypes": [
+        "CollectionPage",
+        "Service",
+        "BreadcrumbList"
+      ],
+      "rfqLinks": 4,
+      "words": 822,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -617,7 +666,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 916,
+      "words": 932,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -666,7 +715,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 949,
+      "words": 965,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -703,7 +752,7 @@
       "role": "industries-hub",
       "title": "Titanium Parts by Industry: Machined to Drawing | Titolum",
       "titleLen": 57,
-      "descLen": 134,
+      "descLen": 138,
       "canonical": "https://titaniumcncmachining.com/industries/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -715,7 +764,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 985,
+      "words": 1209,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -764,7 +813,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 906,
+      "words": 922,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -813,7 +862,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 737,
+      "words": 786,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -862,7 +911,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 797,
+      "words": 853,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -911,7 +960,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 718,
+      "words": 734,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -960,7 +1009,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 728,
+      "words": 744,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1009,7 +1058,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 1010,
+      "words": 1034,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1057,7 +1106,7 @@
         "Service"
       ],
       "rfqLinks": 3,
-      "words": 1164,
+      "words": 1209,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1104,7 +1153,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1183,
+      "words": 1221,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1151,7 +1200,102 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1186,
+      "words": 1224,
+      "ogImage": "https://titaniumcncmachining.com/og-default.png",
+      "ogImageExists": true,
+      "facts": {
+        "toleranceNum": true,
+        "materialName": true,
+        "materialGrade": true,
+        "batch": true,
+        "leadTime": true,
+        "inspection": true,
+        "responseTime": true,
+        "supplierNetwork": true,
+        "sizeLimit": true,
+        "scopeBoundary": false
+      },
+      "forbiddenHits": [],
+      "forbiddenSoft": [],
+      "missingFacts": [],
+      "hardFailures": [],
+      "scores": {
+        "index": 20,
+        "relevance": 20,
+        "facts": 20,
+        "completeness": 15,
+        "trust": 15,
+        "conversion": 10
+      },
+      "score": 100,
+      "issues": []
+    },
+    {
+      "url": "/parts/brake-frame-parts/",
+      "redirect": false,
+      "nonIndex": false,
+      "role": "family",
+      "title": "Brake & Frame Parts — Machined to Drawing | Titolum",
+      "titleLen": 51,
+      "descLen": 134,
+      "canonical": "https://titaniumcncmachining.com/parts/brake-frame-parts/",
+      "canonicalOk": true,
+      "inSitemap": true,
+      "noindex": false,
+      "h1Count": 1,
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "Service"
+      ],
+      "rfqLinks": 4,
+      "words": 1577,
+      "ogImage": "https://titaniumcncmachining.com/og-default.png",
+      "ogImageExists": true,
+      "facts": {
+        "toleranceNum": true,
+        "materialName": true,
+        "materialGrade": true,
+        "batch": true,
+        "leadTime": true,
+        "inspection": true,
+        "responseTime": true,
+        "supplierNetwork": true,
+        "sizeLimit": true,
+        "scopeBoundary": false
+      },
+      "forbiddenHits": [],
+      "forbiddenSoft": [],
+      "missingFacts": [],
+      "hardFailures": [],
+      "scores": {
+        "index": 20,
+        "relevance": 20,
+        "facts": 20,
+        "completeness": 15,
+        "trust": 15,
+        "conversion": 10
+      },
+      "score": 100,
+      "issues": []
+    },
+    {
+      "url": "/parts/brake-frame-parts/titanium-post-mount-160-brake-tab/",
+      "redirect": false,
+      "nonIndex": false,
+      "role": "product",
+      "title": "Titanium Post Mount 160 Brake Tab — Machined | Titolum",
+      "titleLen": 54,
+      "descLen": 139,
+      "canonical": "https://titaniumcncmachining.com/parts/brake-frame-parts/titanium-post-mount-160-brake-tab/",
+      "canonicalOk": true,
+      "inSitemap": true,
+      "noindex": false,
+      "h1Count": 1,
+      "jsonLdTypes": [
+        "BreadcrumbList"
+      ],
+      "rfqLinks": 4,
+      "words": 1611,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1199,7 +1343,7 @@
         "Service"
       ],
       "rfqLinks": 3,
-      "words": 1163,
+      "words": 1208,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1246,7 +1390,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1195,
+      "words": 1233,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1294,7 +1438,7 @@
         "Service"
       ],
       "rfqLinks": 3,
-      "words": 1168,
+      "words": 1213,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1341,7 +1485,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1203,
+      "words": 1241,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1388,7 +1532,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1207,
+      "words": 1245,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1435,7 +1579,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1175,
+      "words": 1213,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1482,7 +1626,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1182,
+      "words": 1220,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1519,7 +1663,7 @@
       "role": "parts-hub",
       "title": "Titanium Parts: Machining Scope and Use Cases | Titolum",
       "titleLen": 55,
-      "descLen": 137,
+      "descLen": 143,
       "canonical": "https://titaniumcncmachining.com/parts/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1529,7 +1673,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 1335,
+      "words": 1729,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1577,7 +1721,7 @@
         "Service"
       ],
       "rfqLinks": 3,
-      "words": 1182,
+      "words": 1231,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1624,7 +1768,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1191,
+      "words": 1229,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1671,7 +1815,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1199,
+      "words": 1237,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1719,7 +1863,7 @@
         "Service"
       ],
       "rfqLinks": 3,
-      "words": 1135,
+      "words": 1180,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1754,8 +1898,8 @@
       "redirect": false,
       "nonIndex": false,
       "role": "product",
-      "title": "Titanium Fixture Locating Blocks — Custom Machined | Titolum",
-      "titleLen": 60,
+      "title": "Titanium Fixture Locating Blocks — Machined | Titolum",
+      "titleLen": 53,
       "descLen": 138,
       "canonical": "https://titaniumcncmachining.com/parts/tooling-fixtures-end-effectors/titanium-fixture-locating-blocks/",
       "canonicalOk": true,
@@ -1766,7 +1910,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1181,
+      "words": 1218,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1813,7 +1957,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 1191,
+      "words": 1229,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1861,7 +2005,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 3,
-      "words": 456,
+      "words": 684,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1909,7 +2053,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 2,
-      "words": 366,
+      "words": 545,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1918,7 +2062,7 @@
         "materialGrade": true,
         "batch": false,
         "leadTime": false,
-        "inspection": false,
+        "inspection": true,
         "responseTime": true,
         "supplierNetwork": true,
         "sizeLimit": true,
@@ -1944,9 +2088,9 @@
       "redirect": false,
       "nonIndex": false,
       "role": "service",
-      "title": "Titanium CNC Machining Services | Titolum",
-      "titleLen": 41,
-      "descLen": 140,
+      "title": "Custom Grade 5 Titanium Parts Made to Drawing | Titolum",
+      "titleLen": 55,
+      "descLen": 146,
       "canonical": "https://titaniumcncmachining.com/titanium-cnc-machining-services/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1958,7 +2102,7 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 1577,
+      "words": 1708,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
