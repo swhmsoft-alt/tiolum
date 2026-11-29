@@ -16,7 +16,13 @@
 ## 已改文件坐标表
 | 路径 | 行 | 改动 |
 |---|---|---|
-| — | — | — |
+| `.clinerules/10-project.md` | 全文件 | 新增：项目规约 |
+| `.clinerules/20-session.md` | 全文件 | 新增：/newtask 纪律与交接协议 |
+| `docs/HANDOFF.md` | 全文件 | 新增：交接状态文件 |
+| `docs/ARCHITECTURE.md` | 全文件 | 新增：按需架构文档 |
+| `AGENTS.md` | 1-18 | 重写为指针页（原 22 行含 Astro 文档链接） |
+| `CLAUDE.md` | 1-3 | 重写为指向 AGENTS.md |
+| git | commit `6b91a48` | 已推送到 origin/main |
 
 ## 待办
 - [ ] （按优先级，最多 5 条）
