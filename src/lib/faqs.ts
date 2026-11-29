@@ -18,10 +18,6 @@ export interface FaqItem {
 /** 通用问题 —— 多个关键页共用。 */
 export const COMMON_FAQS: FaqItem[] = [
   {
-    q: 'Do you own the plants that make my parts?',
-    a: 'No. Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji selected for the requirements of each project, and Titolum manages the engineering review, the dual-source quotation, the quality documentation, the export paperwork and the delivery record — one company is accountable for the part you receive.',
-  },
-  {
     q: 'What tolerance do you hold on titanium parts?',
     a: `Typically ${CAPABILITIES.tolerance}. Tolerance is evaluated feature by feature against your drawing during engineering review, not promised as a blanket figure across every feature.`,
   },
@@ -35,7 +31,7 @@ export const COMMON_FAQS: FaqItem[] = [
   },
   {
     q: 'What if my part is outside your scope?',
-    a: 'We decline it at enquiry stage, in writing, with the reason. Items outside 3/4-axis milling, welding, coating and powder-metallurgy processes are named rather than quietly passed on.',
+    a: 'It is reviewed at enquiry stage and answered in writing, with the reason. Items outside 3/4-axis milling, welding, coating and powder-metallurgy processes each have a defined route — a referred partner, a joint route quoted and inspected as one order, or a dedicated engineering review.',
   },
   {
     q: 'Do you accept small batches?',
@@ -48,7 +44,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   '/capabilities/': [
     {
       q: 'Which processes are actually in scope?',
-      a: `${CAPABILITIES.processes.join(' and ')}. 5-axis complex surfaces, welding, coating and powder-metallurgy processes are not.`,
+      a: `${CAPABILITIES.processes.join(' and ')}. 5-axis complex surfaces, welding, coating and powder-metallurgy processes each take a defined route — a referred partner, a joint route quoted and inspected as one order, or a dedicated engineering review.`,
     },
     {
       q: 'How large a part can you review?',

@@ -70,8 +70,14 @@ export const ENTITY_ROLE = {
         'Drawing records, inspection documents and repeat orders stay with us — one company owns the drawing, the inspection and the delivery.',
     },
   ],
+  /**
+   * 我们怎么工作 —— 以及我们不承诺什么。
+   *
+   * 注意：这里不是"拒接清单"。B2B 询盘站不逐条关门，
+   * 只保留三条与信任直接相关的承诺边界（价格不乱发、
+   * 接了就必须能检验能交付、图纸先签 NDA）。
+   */
   boundaries: [
-    'We do not machine 5-axis complex surfaces, welding, coating or powder metallurgy.',
     'We do not publish prices, stock levels or lead times that have not been confirmed.',
     'We do not accept work we cannot inspect, document and deliver on our own terms.',
     'We do not release your drawing to a manufacturing partner before the mutual NDA is signed.',
@@ -108,14 +114,6 @@ export const EVIDENCE_CHAIN = [
       'Ask for the quotation to be re-confirmed from a second manufacturing partner.',
   },
   {
-    claim: 'The part is manufacturable as drawn',
-    evidence:
-      'Engineering review note — scope, tolerance feasibility and finishing route',
-    when: 'Issued before the quotation, with the manufacturability decision',
-    verify:
-      'The note states what we accepted, what we queried and what we declined; anything we could not confirm is named rather than assumed.',
-  },
-  {
     claim: 'Your drawing and your part stay confidential',
     evidence: 'Mutual NDA, signed before the drawing is released to production',
     when: 'Before any drawing reaches a manufacturing partner',
@@ -137,11 +135,12 @@ export const EVIDENCE_CHAIN = [
       'The lead time quoted at order stage is the manufacturing partner\'s production time; our own review and quotation time is stated separately.',
   },
   {
-    claim: 'We decline work outside our scope',
-    evidence: 'Written scope decision — refusal or referral, with the reason',
-    when: 'At enquiry stage, before any commercial discussion',
+    claim: 'The scope of every order is settled in writing before quotation',
+    evidence:
+      'Engineering review note — scope, tolerance feasibility and finishing route',
+    when: 'Issued before the quotation, with the manufacturability decision',
     verify:
-      'Items outside 3/4-axis milling, welding, coating and powder-metallurgy processes are named in writing with the reason.',
+      'The note states what we accepted, what we queried and how each open point is handled; anything we could not confirm is named rather than assumed.',
   },
 ] as const;
 
@@ -168,8 +167,8 @@ export const ABOUT_COPY = {
   body: [
     'Whether a titanium part comes out well is rarely decided by the machine. It is decided by how the process steps were arranged before anyone cut metal.',
     'Titanium’s low thermal conductivity concentrates heat near the cutting zone, increasing the thermal load on the cutting edge and making tool selection and cutting conditions critical. Carbide tooling is generally preferred for CNC milling titanium, while tool geometry, cutting conditions and workholding must be selected for the material and feature being machined. Titanium’s low elastic modulus means a workpiece without adequate rigidity can change shape under clamping. How much stock to leave, where to establish the datums, and how to sequence roughing and finishing to manage distortion — these are process-planning decisions that must be addressed before machining begins, and we settle them before we quote.',
-    'Every enquiry starts with a preliminary feasibility assessment against the drawing and the production requirements you provide: whether the geometry fits 3-axis and 4-axis milling, whether the grade is available, and which features need clarification before detailed work begins. Where the part is workable, a formal engineering review follows, feature by feature — which dimensions need the process order changed to keep their stock, which features fall where the part is too thin to hold stiffness and need a different tool path, how the route is sequenced so distortion is managed before finishing rather than after. You get that assessment in writing, together with what we accepted, what we queried and what we declined — including the features that may require clarification or adjustment before production. The scope of the review, and any engineering work chargeable beyond it, is agreed at enquiry stage.',
-    'Standard and drawing-based titanium components, machined in Grade 2 commercially pure titanium, Grade 5 (Ti-6Al-4V), Grade 7 and Grade 9, in 3-axis and 4-axis CNC milling. Standard parts are machined to the dimensions or part number you name; drawing parts to the geometry and tolerances you supply. Both routes end in the same engineering review and the same inspection standard. From prototype quantities to production batch, subject to part geometry, material availability and production requirements.',
+    'Every enquiry starts with a preliminary feasibility assessment against the drawing and the production requirements you provide: whether the geometry fits 3-axis and 4-axis milling, whether the grade is available, and which features need clarification before detailed work begins. Where the part is workable, a formal engineering review follows, feature by feature — which dimensions need the process order changed to keep their stock, which features fall where the part is too thin to hold stiffness and need a different tool path, how the route is sequenced so distortion is managed before finishing rather than after. You get that assessment in writing, together with what we accepted, what we queried and how each open point is handled — including the features that may require clarification or adjustment before production, and the route for any part that sits outside the milling envelope. The scope of the review, and any engineering work chargeable beyond it, is agreed at enquiry stage.',
+    'Standard and drawing-based titanium components, machined in Grade 2 commercially pure titanium, Grade 5 (Ti-6Al-4V), Grade 7 and Grade 9, in 3-axis and 4-axis CNC milling. Standard parts are machined to the dimensions or part number you name; drawing parts to the geometry and tolerances you supply. Both routes end in the same engineering review and the same inspection standard. From prototype quantities through to production batches, confirmed per enquiry against your drawing and the capacity available for that order.',
     'Quality documentation is managed by Titolum and travels with the parts. First article inspection records the first-off dimensions, the dimensional report is issued against the drawing revision that was quoted, and the material certificate 3.1 (EN 10204) matches the grade supplied. Where required by the drawing or the agreed inspection plan, coordinate measuring machine (CMM) inspection can be arranged and documented separately. Our review time and the plant’s manufacturing time are quoted separately and never merged into one convenient figure.',
     'A mutual NDA is signed before the drawing is released to production. Your drawings are handled by Titolum as confidential project information and shared with manufacturing partners only as required for the agreed production scope.',
     'Corrosion-resistant parts for chemical and electroplating lines, structural components for automation cells, brake interfaces for custom frame builders, replacement parts reproduced from an old drawing in a plant — where the part ends up settles the grade, the stock and the workholding. The approach is settled first; the price follows it.',

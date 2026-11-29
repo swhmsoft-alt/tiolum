@@ -207,15 +207,16 @@ const workflow = [
   <!-- Scope boundary -->
   <section class="border-t border-ink-200 bg-ink-50">
     <div class="container-page py-14">
-      <h2 class="text-2xl">Scope Boundary</h2>
+      <h2 class="text-2xl">How Parts Outside the Milling Route Are Inspected</h2>
       <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        We only quote parts within 3-axis / 4-axis scope at {CAPABILITIES.tolerance}. Parts outside this scope
-        are declined at review stage — before any quotation, not after.
+        Parts are quoted within 3-axis / 4-axis scope at {CAPABILITIES.tolerance}. Everything outside that scope
+        still has a route, and the inspection plan is written for that route before any quotation — a referred
+        partner, a joint route inspected as one order, or a dedicated engineering review.
       </p>
       <ul class="mt-6 flex flex-col gap-3">
         {
           CAPABILITIES.notOffered.map((item) => (
-            <li class="flex flex-col gap-1 border-l-2 border-warn-500 bg-warn-50 px-4 py-3">
+            <li class="flex flex-col gap-1 border-l-2 border-ti-500 bg-ti-50 px-4 py-3">
               <span class="font-semibold text-ink-950">{item.item}</span>
               <span class="text-sm text-ink-600">— {item.reason}.</span>
             </li>

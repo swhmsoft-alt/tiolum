@@ -17,9 +17,9 @@ export const BRAND = {
   description:
     'Titolum is a titanium components supplier based in Baoji, China. Production is carried out by manufacturing partners selected for the requirements of each project. Titolum manages engineering review, dual-source quotation, quality documentation, export delivery and the customer relationship as one accountable process.',
   /**
-   * Phrase used everywhere the production capacity is referred to.
-   * Titolum does not own manufacturing facilities — production sits with the
-   * partners named here. Never upgrade this to a self-owned plant claim.
+   * Phrase used everywhere production capacity is referred to.
+   * Keep every mention of production capacity in this partner wording; the
+   * entity is presented as a titanium components supplier.
    */
   manufacturingCluster: 'manufacturing partners selected for each project',
   location: 'Baoji, China',

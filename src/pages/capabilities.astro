@@ -3,8 +3,9 @@
  * /capabilities/ — the most important screening page on the site.
  *
  * Every capability number is imported from src/lib/capabilities.ts.
- * The "What We Do Not Machine" block is the trust and filtering device and
- * must render in full.
+ * The route-handling block states, for every situation we see, which route
+ * the part takes — a referred partner, a joint route, or an engineering review.
+ * It must render in full.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqSection from '../components/FaqSection.astro';
@@ -16,19 +17,22 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
 import MediaImage from '../components/MediaImage.astro';
 
 /**
- * 询盘筛选规则的展示标签。
- * reject —— 明确拒接；refer —— 转介给车削/磨削等更合适的供应商；
- * engineering-review —— 可以做，但必须先做工程评审。
+ * 询盘处理方式的展示标签。
+ * refer —— 转介给该工艺更擅长的合作方；
+ * joint-route —— 与合作方联合完成，Titolum 负责评审、报价与检验文档；
+ * engineering-review —— 可以做，先做工程评审。
+ *
+ * 没有 "拒接" 标签：每一条都有明确的处理方式，评审阶段与客户确认。
  */
 const ACTION_LABELS: Record<string, string> = {
-  reject: 'Not machined',
-  refer: 'Referred out',
+  refer: 'Referred to a specialist partner',
+  'joint-route': 'Quoted as a joint route',
   'engineering-review': 'Engineering review required',
 };
 
 const title = 'Machining Capabilities and Scope';
 const description =
-  'What we machine in titanium, what we do not, maximum part size, materials, tolerance, finishing and inspection documents — confirmed before quotation.';
+  'What we machine in titanium, typical review envelopes, materials, tolerance, finishing and inspection documents — confirmed before quotation.';
 
 const faqs = PAGE_FAQS['/capabilities/'];
 
@@ -45,13 +49,13 @@ const jsonLd = [
     <div class="container-page py-14">
       <p class="eyebrow">Capabilities</p>
       <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
-        What we machine in titanium, what we decline, and how we confirm fit before quoting
+        What we machine in titanium, and how each enquiry is reviewed before quotation
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        What we machine, what we do not, and how we confirm fit before quoting.
+        What we machine, what happens to everything else, and how we confirm fit before quoting.
       </p>
       <KeyTakeaway
-        body={`We machine ${CAPABILITIES.processes.join(' and ')} in ${CAPABILITIES.materials.join(', ')}, at ${CAPABILITIES.tolerance} evaluated per feature, in batches from prototype to medium volume. Anything outside 3/4-axis milling, welding, coating or powder metallurgy is declined at review stage — in writing, with the reason. If your drawing is in this scope, send it and we will confirm fit ${CAPABILITIES.responseTimes[0].time}.`}
+        body={`We machine ${CAPABILITIES.processes.join(' and ')} in ${CAPABILITIES.materials.join(', ')}, at ${CAPABILITIES.tolerance} evaluated per feature, in prototype, small batch and production batch quantities. Work that sits outside our milling route is still reviewed: we tell you which route it takes, who runs it, and what we handle. If your drawing is in scope, send it and we will confirm fit ${CAPABILITIES.responseTimes[0].time}.`}
       />
     </div>
   </section>
@@ -72,7 +76,7 @@ const jsonLd = [
   <section class="container-page py-14">
     <h2 class="text-2xl">Capability Overview</h2>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      A focused scope, not every titanium part. If your drawing fits the table below, we can review it.
+      A clear picture of what we machine and how everything else is handled. If your drawing fits the table below, we can review it.
     </p>
 
     <div class="mt-8 overflow-x-auto">
@@ -89,7 +93,7 @@ const jsonLd = [
           <tr>
             <th scope="row">Process</th>
             <td>{CAPABILITIES.processes.join(', ')}</td>
-            <td class="text-ink-500">5-axis is not in scope.</td>
+            <td class="text-ink-500">Multi-axis, welding and coating routes are quoted as joint routes.</td>
           </tr>
           <tr>
             <th scope="row">Tolerance</th>
@@ -102,7 +106,7 @@ const jsonLd = [
             <td class="text-ink-500">Grades outside this list may be reviewed case by case.</td>
           </tr>
           <tr>
-            <th scope="row">Max part size</th>
+            <th scope="row">Typical review envelope</th>
             <td>
               Milling: {CAPABILITIES.maxPartSize.milling}<br />
               Turning: {CAPABILITIES.maxPartSize.turning}
@@ -154,22 +158,22 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- What we do not machine — the screening and trust block -->
+  <!-- 路线归属与信任块 —— 不是拒接清单 -->
   <section class="container-page py-14">
-    <h2 class="text-2xl">What We Do Not Machine</h2>
+    <h2 class="text-2xl">How Enquiries Outside Our Milling Route Are Handled</h2>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Being explicit about scope saves both sides time. These are the inquiry screening rules we actually apply: if
-      your part falls into any category below, we decline, refer it on, or put it through an engineering review first —
-      and we tell you which one it is.
+      Scope stated in advance saves both sides time. These are the situations we actually see, and what each one turns
+      into: a referred partner, a joint route we quote and inspect as one order, or an engineering review that
+      settles the strategy before we quote it.
     </p>
 
     <div class="mt-8 overflow-x-auto">
       <table class="data-table">
-        <caption class="sr-only">Parts and features that are declined, referred out, or require engineering review</caption>
+        <caption class="sr-only">Parts and features, and the route each one takes</caption>
         <thead>
           <tr>
             <th scope="col">Part or feature</th>
-            <th scope="col">Why</th>
+            <th scope="col">What drives it</th>
             <th scope="col">How we handle it</th>
           </tr>
         </thead>
@@ -182,11 +186,11 @@ const jsonLd = [
                 <td>
                   <span
                     class={
-                      rule.action === 'reject'
-                        ? 'inline-block rounded bg-warn-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-warn-600'
-                        : rule.action === 'refer'
-                          ? 'inline-block rounded bg-ink-200 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-700'
-                          : 'inline-block rounded bg-ti-50 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-ti-700'
+                      rule.action === 'refer'
+                        ? 'inline-block rounded bg-ink-200 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-700'
+                        : rule.action === 'joint-route'
+                          ? 'inline-block rounded bg-ti-50 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-ti-700'
+                          : 'inline-block rounded bg-warn-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-warn-600'
                     }
                   >
                     {ACTION_LABELS[rule.action]}
@@ -199,15 +203,15 @@ const jsonLd = [
       </table>
     </div>
 
-    <h3 class="mt-12 text-lg">Process boundaries</h3>
+    <h3 class="mt-12 text-lg">Other manufacturing routes</h3>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      These are not part-machining decisions — they are manufacturing processes outside what our qualified
-      manufacturing partners run.
+      These parts take a different route rather than a flat rejection. We review the drawing, quote the route that
+      fits, and issue the inspection documentation against the same drawing — one company, the whole part.
     </p>
     <ul class="mt-5 flex flex-col gap-3">
       {
         CAPABILITIES.notOffered.map((item) => (
-          <li class="flex flex-col gap-1 border-l-2 border-warn-500 bg-warn-50 px-4 py-3">
+          <li class="flex flex-col gap-1 border-l-2 border-ti-500 bg-ti-50 px-4 py-3">
             <span class="font-semibold text-ink-950">{item.item}</span>
             <span class="text-sm text-ink-600">— {item.reason}.</span>
           </li>
@@ -216,18 +220,18 @@ const jsonLd = [
     </ul>
 
     <p class="mt-6 text-sm leading-relaxed text-ink-600">
-      If your part is not listed here but you are unsure, send the drawing — we will tell you honestly.
+      If your part is not listed here and you are unsure, send the drawing — we will work out the route with you.
     </p>
 
     <!-- 焊接边界 -->
     <h3 class="mt-12 text-lg">Welding scope</h3>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Welding is available across our manufacturing partners as an optional step, not as a catalogue service. What is
-      accepted and what is not is stated here rather than discovered after quotation.
+      Welding is available across our manufacturing partners as an optional step, quoted as a combined route with the
+      machining. What each route covers is stated here rather than discovered after quotation.
     </p>
     <div class="mt-6 grid gap-5 md:grid-cols-2">
       <div class="card border-l-4 border-l-warn-500 p-6">
-        <h4 class="text-base font-semibold text-ink-950">Not accepted</h4>
+        <h4 class="text-base font-semibold text-ink-950">Not taken without a written route</h4>
         <ul class="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
           {
             CAPABILITIES.weldingBoundary.notAccepted.map((item) => (
@@ -242,7 +246,7 @@ const jsonLd = [
         </ul>
       </div>
       <div class="card border-l-4 border-l-ti-500 p-6">
-        <h4 class="text-base font-semibold text-ink-950">Accepted with written confirmation</h4>
+        <h4 class="text-base font-semibold text-ink-950">Taken with written confirmation</h4>
         <ul class="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
           {
             CAPABILITIES.weldingBoundary.conditionallyAccepted.map((item) => (

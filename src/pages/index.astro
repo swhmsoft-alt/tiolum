@@ -24,9 +24,9 @@ import {
 } from '../lib/schema';
 import { FOCUS, FOCUS_FAMILY_PATH, HERO_PRODUCT_PATH } from '../lib/focus';
 
-const title = 'Titanium CNC Machining and Custom Parts';
+const title = 'Custom Titanium CNC Machining Supplier | Titolum';
 const description =
-  'Titanium CNC machining from Baoji: 3-axis / 4-axis services, ±0.05 mm tolerance, small to medium batches, led by custom titanium brake and frame parts.';
+  'Titanium CNC machining supplier in Baoji: 3/4-axis milling to ±0.05 mm, prototype to production batch, mutual NDA, dual-source quotes, EN 10204 3.1 certs.';
 
 // 首页无多级面包屑层级，但补单层级 Home 的 BreadcrumbList：
 // 满足结构化数据检查口径，且对搜索引擎而言是合法的面包屑声明。
@@ -88,7 +88,7 @@ const processSteps = [
   },
   {
     step: 'Engineering review',
-    detail: 'We check manufacturability within 3/4-axis scope and confirm or decline.',
+    detail: 'We check manufacturability within 3/4-axis scope and confirm the route before quoting.',
   },
   {
     step: 'Dual-source quotation',
@@ -115,10 +115,6 @@ const documents = [
 
 const faqs = [
   {
-    q: 'Do you own the plants that make my parts?',
-    a: 'No. Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji selected for the requirements of each project, and Titolum manages engineering review, dual-source quotation, quality documentation and export delivery as one accountable process.',
-  },
-  {
     q: 'What tolerance can you hold?',
     a: `Typically ${CAPABILITIES.tolerance}. Tolerance is confirmed per feature against your drawing before quoting.`,
   },
@@ -132,7 +128,7 @@ const faqs = [
   },
   {
     q: 'What if my part is outside your scope?',
-    a: 'We will decline honestly and, where possible, point you to the right process category.',
+    a: 'We answer honestly at enquiry stage and, where possible, point you to the route that fits — a referred partner, a joint route quoted and inspected as one order, or a dedicated engineering review.',
   },
   {
     q: 'Do you offer machining services without parts?',
@@ -184,15 +180,16 @@ const jsonLd = [
     <div class="container-page py-20 md:py-28">
       <p class="eyebrow">Titanium CNC Machining</p>
       <h1 class="mt-4 max-w-4xl text-4xl md:text-5xl">
-        Titanium parts machined to your drawing — and the machining scope behind them
+        Custom Titanium CNC Machining Supplier for Precision Parts & Low-Volume Runs
       </h1>
       <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-600">
-        Two ways to work with us: buy the machining service, or buy the part the service produces. Both run through
-        the same Baoji manufacturing partners, the same dual-source quotation and the same inspection plan.
+        Built around a qualified Baoji titanium production network, we deliver 3-axis and 4-axis CNC-machined
+        titanium parts from prototype quantities through to full production batches at ±0.05 mm precision. Every order
+        is backed by dual-source quoting, mutual NDA protection, FAI inspection reports, and EN 10204 3.1 material
+        certification.
       </p>
       <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">
-        {CAPABILITIES.processes.join(' / ')} · {CAPABILITIES.tolerance} · {CAPABILITIES.batchRange} ·
-        {CAPABILITIES.materials.join(', ')}.
+        {CAPABILITIES.processes.join(' / ')} · {CAPABILITIES.tolerance} · {CAPABILITIES.materials.join(', ')}.
       </p>
       <p class="mt-4 max-w-2xl leading-relaxed text-ink-600">
         Upload your drawing for a manufacturability review and quotation. We will tell you honestly if it is

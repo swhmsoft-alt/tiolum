@@ -50,14 +50,29 @@ export const CAPABILITIES = {
     description: family.shortDescription,
   })),
 
+  /**
+   * 批量口径 —— 只用三档词，不给数量数字。
+   *
+   * 钛加工的批量分级本身有客观数量标准，但站点不写数字：
+   * 写死一个数就等于给自己设上限（"超过 500 不接"），而实际接不接得动
+   * 取决于图纸、材料、当期产能与订单组合，必须逐单评审。
+   * 三档词 = 原型 / 小批量 / 大批量量产，对应 industries 与服务页的用法。
+   */
   batchRange:
-    'Prototype to production batch, subject to part geometry, material availability and production requirements',
+    'Prototype, small batch and production batch quantities, confirmed against your drawing and the capacity available for each order',
 
-  /** Largest part we will accept for review, per axis envelope. */
+  /**
+   * 加工包络 —— 常规评审包络，不是拒接上限。
+   *
+   * 数字是产线的实际能力描述，供采购方判断"我的件在不在范围内"；
+   * 超出常规包络的件我们会评估工艺路线（拆分装夹、调整毛坯策略、
+   * 评估更适合的工艺方），而不是直接退回。
+   */
   maxPartSize: {
-    milling: 'Up to 400 × 300 × 250 mm',
-    turning: 'Up to Ø300 mm',
-    note: 'Final envelope is confirmed per drawing during engineering review.',
+    milling: 'Typical review envelope 400 × 300 × 250 mm',
+    turning: 'Typical review envelope Ø300 mm',
+    note:
+      'The final envelope is confirmed per drawing during engineering review. Parts outside the typical envelope are assessed for a workable route rather than declined outright.',
   },
 
   finishing: ['As machined', 'Passivation', 'Bead blasting', 'Anodizing (where the grade supports it)'] as const,
@@ -69,15 +84,18 @@ export const CAPABILITIES = {
   ] as const,
 
   /**
-   * Explicit scope boundary. Rendered as "What We Do Not Machine".
-   * Each entry carries the reason — stating it builds trust and filters buyers.
+   * 工艺路线归属 —— 不是拒接清单。
+   *
+   * 这些工艺不在我们的铣削路线里，但每一类都有明确的处理方式：
+   * 评审时我们和你确认方案，能联合交付就交付，不合适就说明该找谁。
+   * 逐条写"我们不做"等于替自己关门，B2B 询盘站的写法是"这类件怎么走"。
    */
   notOffered: [
-    { item: '5-axis complex surfaces', reason: 'outside the 3/4-axis milling scope of our manufacturing partners' },
-    { item: 'Ultra-thin-wall or high-deformation parts', reason: 'risk of out-of-tolerance results and warping' },
-    { item: 'Sintered titanium filter elements', reason: 'a powder-metallurgy process, not CNC machining' },
-    { item: 'MMO-coated titanium anodes', reason: 'a coating and electrochemical process, not machining' },
-    { item: 'Welded titanium baskets or racks', reason: 'welding and assembly, not machining' },
+    { item: '5-axis complex surfaces', reason: 'not a 3/4-axis milling route — reviewed at enquiry stage, and routed to a multi-axis partner when the geometry justifies it' },
+    { item: 'Ultra-thin-wall or high-deformation parts', reason: 'machined with a distortion-management route agreed per drawing — setup strategy, stock allowance and finishing sequence are planned before cutting' },
+    { item: 'Sintered titanium filter elements', reason: 'a powder-metallurgy process rather than CNC machining — we review the drawing and can quote it with a sintering partner' },
+    { item: 'MMO-coated titanium anodes', reason: 'a coating and electrochemical process rather than machining — the machined substrate and the coating route are quoted together' },
+    { item: 'Welded titanium baskets or racks', reason: 'welding and assembly rather than machining — built assemblies are quoted as a combined route with the welding partner' },
   ] as const,
 
   supplyChain: 'Dual-source quotation across our manufacturing partners in Baoji, China',
@@ -93,7 +111,6 @@ export const CAPABILITIES = {
     { batch: 'Small production batches', days: '5–10 working days', note: 'Standard shop scheduling, including deburring and cleaning.' },
     { batch: 'Production batches', days: '10–18 working days', note: 'Suitable for automatic-feed turning and dedicated machining centres.' },
   ] as const,
-
   /** Additional time when post-processing is required. */
   finishingAddOn: '2–3 working days for blasting, pickling or anodizing',
 

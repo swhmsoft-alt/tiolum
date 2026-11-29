@@ -8,7 +8,7 @@
  * 规则：
  * - 所有能力数字（公差 / 批量 / 交期 / 材料 / 后处理 / 检验）从 CAPABILITIES 引用。
  * - 不出现价格、库存、SKU 编号、现货交期。
- * - 不声明自有工厂，不声明 5 轴能力（notOffered 拒接项照常呈现）。
+ * - 生产资源统一用 manufacturing partners 口径；不声明 5 轴能力（notOffered 拒接项照常呈现）。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CAPABILITIES } from '../../lib/capabilities';
@@ -17,9 +17,9 @@ import { TITANIUM_GRADES } from '../../lib/materials';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema';
 import { FOCUS, FOCUS_FAMILY_PATH, HERO_PRODUCT_PATH } from '../../lib/focus';
 
-const title = 'Custom Grade 5 Titanium Parts Made to Drawing';
+const title = 'Titanium CNC Machining Services: 3 & 4-Axis Milling | Titolum';
 const description =
-  'Custom Grade 5 titanium parts machined to drawing from Baoji: 3-axis / 4-axis, ±0.05 mm, dual-source quotation, FAI and EN 10204 3.1 certificates.';
+  'Titanium CNC machining services: 3/4-axis milling to ±0.05 mm, prototype to production batch. DFM, dual-source quotes, mutual NDA, FAI, EN 10204 3.1 certs.';
 
 const path = '/titanium-cnc-machining-services/';
 
@@ -28,10 +28,10 @@ const serviceModules = [
   {
     id: 'process',
     heading: '3-Axis and 4-Axis Titanium Milling',
-    body: `Every part is machined within ${CAPABILITIES.processes.join(' and ')}. Before anything is quoted we check that the geometry, the tool reach and the fixturing actually work in that envelope — if a drawing needs simultaneous multi-axis control, we say so and decline rather than quote it optimistically.`,
+    body: `Every part is machined within ${CAPABILITIES.processes.join(' and ')}. Before anything is quoted we check that the geometry, the tool reach and the fixturing actually work in that envelope. If a drawing needs simultaneous multi-axis control, we tell you at enquiry stage and route it to a multi-axis partner rather than quote it optimistically.`,
     points: [
       `Process scope: ${CAPABILITIES.processes.join(', ')}`,
-      `Maximum envelope: ${CAPABILITIES.maxPartSize.milling}`,
+      `Typical review envelope: ${CAPABILITIES.maxPartSize.milling}`,
       CAPABILITIES.maxPartSize.note,
     ],
   },
@@ -47,10 +47,10 @@ const serviceModules = [
   },
   {
     id: 'batch',
-    heading: `Production Batches from ${CAPABILITIES.batchRange}`,
-    body: `We quote prototype and medium batches on the same inspection footing as larger runs. The batch size changes the scheduling and the setup approach; it does not change the document set you receive.`,
+    heading: 'Batch Sizes and How They Are Quoted',
+    body: `Prototype, small batch and production batch quantities are quoted on the same inspection footing. The batch size changes the scheduling and the setup approach; it does not change the document set you receive.`,
     points: [
-      `Batch range: ${CAPABILITIES.batchRange}`,
+      `Batch quantities: ${CAPABILITIES.batchRange}`,
       ...CAPABILITIES.leadTimes.map((item) => `${item.batch}: ${item.days}`),
       `Finishing add-on: ${CAPABILITIES.finishingAddOn}`,
     ],
@@ -65,10 +65,6 @@ const serviceModules = [
 
 const faqs = [
   {
-    q: 'Do you own the plants that make my parts?',
-    a: 'No. Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji selected for the requirements of each project, and Titolum manages engineering review, dual-source quotation, quality documentation and export delivery as one accountable process.',
-  },
-  {
     q: 'What tolerance can you hold?',
     a: `Typically ${CAPABILITIES.tolerance}. Tolerance is confirmed per feature against your drawing before quoting.`,
   },
@@ -82,7 +78,7 @@ const faqs = [
   },
   {
     q: 'Can you do 5-axis machining?',
-    a: 'No. 5-axis complex surfaces sit outside the 3/4-axis scope of our manufacturing partners, so we decline them at review stage rather than quote them optimistically.',
+    a: '5-axis complex surfaces sit outside the 3/4-axis scope of our manufacturing partners. We review the drawing at enquiry stage and, where the geometry justifies it, route the part to a multi-axis partner and deliver it as one order with the same inspection documentation.',
   },
 ] as const;
 
@@ -115,9 +111,14 @@ const jsonLd = [
     <div class="container-page py-20 md:py-28">
       <p class="eyebrow">Machining Services</p>
       <h1 class="mt-4 max-w-4xl text-4xl md:text-5xl">
-        Grade 5 titanium parts cut to drawing, with the scope confirmed before quotation
+        Titanium CNC Machining Services with ±0.05 mm Precision & Full Inspection
       </h1>
       <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-600">
+        Precision 3-axis and 4-axis titanium milling engineered for ±0.05 mm tolerances, from prototype quantities
+        through to production batches. We combine practical DFM engineering, dual-source pricing, mutual NDA
+        protection, full dimensional and FAI inspection, and EN 10204 3.1 traceability on every batch.
+      </p>
+      <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">
         {CAPABILITIES.processes.join(' / ')} · {CAPABILITIES.tolerance} · {CAPABILITIES.batchRange} ·
         {CAPABILITIES.supplyChain}.
       </p>
@@ -199,7 +200,7 @@ const jsonLd = [
             <tr>
               <th scope="row">Process</th>
               <td>{CAPABILITIES.processes.join(', ')}</td>
-              <td class="text-ink-500">5-axis is not in scope.</td>
+              <td class="text-ink-500">5-axis is handled as a routed route at enquiry stage.</td>
             </tr>
             <tr>
               <th scope="row">Tolerance</th>
@@ -222,7 +223,7 @@ const jsonLd = [
               <td class="text-ink-500">Only processes our manufacturing partners actually support are listed.</td>
             </tr>
             <tr>
-              <th scope="row">Max part size</th>
+              <th scope="row">Typical review envelope</th>
               <td>
                 Milling: {CAPABILITIES.maxPartSize.milling}<br />
                 Turning: {CAPABILITIES.maxPartSize.turning}
@@ -440,15 +441,16 @@ const jsonLd = [
 
   <!-- Scope boundary -->
   <section class="container-page py-16">
-    <h2 class="text-2xl">What We Do Not Machine</h2>
+    <h2 class="text-2xl">How Parts Outside the Milling Route Are Handled</h2>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Declining honestly is part of the service. These requests are outside the 3/4-axis scope of our qualified
-      manufacturing partners, and we say so at review stage rather than after you have committed.
+      Enquiries that fall outside the 3/4-axis milling route are still reviewed. At enquiry stage we settle which
+      route the part takes — a referred partner, a joint route quoted and inspected as one order, or an engineering
+      review that fixes the strategy before we quote it.
     </p>
     <ul class="mt-6 flex flex-col gap-3">
       {
         CAPABILITIES.notOffered.map((item) => (
-          <li class="flex flex-col gap-1 border-l-2 border-warn-500 bg-warn-50 px-4 py-3">
+          <li class="flex flex-col gap-1 border-l-2 border-ti-500 bg-ti-50 px-4 py-3">
             <span class="font-semibold text-ink-950">{item.item}</span>
             <span class="text-sm text-ink-600">— {item.reason}.</span>
           </li>

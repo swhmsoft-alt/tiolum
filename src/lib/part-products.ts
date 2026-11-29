@@ -1293,63 +1293,80 @@ export const PART_PRODUCTS: PartProduct[] = [
   },
 ];
 
-/** 询盘处理方式。 */
-export type ScreeningAction = 'reject' | 'refer' | 'engineering-review';
+/**
+ * 询盘处理方式。
+ * - refer —— 转介给该工艺更擅长的合作方，Titolum 仍持有图纸与交付；
+ * - joint-route —— 与合作方联合完成（多轴、粉末冶金、焊接等），
+ *   Titolum 负责评审、报价与检验文档；
+ * - engineering-review —— 可以做，但必须先做工程评审。
+ *
+ * 注意：这里不再有 "reject"。逐条写"不做"等于替自己关门；
+ * 每一类都有明确的处理方式，由评审阶段与客户确认。
+ */
+export type ScreeningAction = 'refer' | 'joint-route' | 'engineering-review';
 
-/** 特征级排除规则 —— 询盘筛选用，不作为产品条目。 */
+/** 特征级处理规则 —— 询盘评审用，不作为产品条目。 */
 export interface ScreeningRule {
   /** 触发规则的产品或特征。 */
   item: string;
-  /** 为什么不适合当前工艺边界。 */
+  /** 为什么走这条路线。 */
   reason: string;
   /** 处理方式。 */
   action: ScreeningAction;
 }
 
 /**
- * 明确拒接、转介或需要工程评审的产品 / 特征。
- * 这张表是询盘筛选规则，而不只是网站上的免责声明。
+ * 评审时会和你讨论的典型产品 / 特征。
+ * 这张表是询盘评审规则，而不只是网站上的免责声明。
  */
 export const INQUIRY_SCREENING_RULES: ScreeningRule[] = [
   {
     item: 'Pure cylindrical shafts, stepped shafts and precision bushes',
-    reason: 'The main operation is turning, usually with coaxiality, roundness and fit requirements.',
+    reason:
+      'The main operation is turning, usually with coaxiality, roundness and fit requirements.',
     action: 'refer',
   },
   {
     item: 'High-precision bearing bores',
-    reason: 'Typically involve precision boring, grinding and strict fit tolerances.',
-    action: 'reject',
+    reason:
+      'Typically involve precision boring, grinding and strict fit tolerances — quoted with a partner who runs that process.',
+    action: 'refer',
   },
   {
     item: 'Complex spatial surfaces and closed impellers',
-    reason: 'Require multi-axis simultaneous tool paths, special fixturing and dedicated inspection.',
-    action: 'reject',
+    reason:
+      'Require multi-axis simultaneous tool paths, special fixturing and dedicated inspection — routed to a multi-axis partner and delivered as one order.',
+    action: 'joint-route',
   },
   {
     item: 'Deep-cavity thin-wall parts deeper than three times the diameter',
-    reason: 'Stiffness, chip evacuation, tool interference and distortion risk are high.',
+    reason:
+      'Stiffness, chip evacuation, tool interference and distortion risk are high — a dedicated engineering review settles the strategy before quoting.',
     action: 'engineering-review',
   },
   {
     item: 'Cold-formed volume bolts',
-    reason: 'The manufacturing process is cold heading and thread rolling, not CNC milling.',
-    action: 'reject',
+    reason:
+      'The manufacturing process is cold heading and thread rolling — quoted with a forming partner and delivered against the same drawing.',
+    action: 'joint-route',
   },
   {
     item: 'Complex flow-channel parts requiring strict sealing',
-    reason: 'Machining accuracy is not a guarantee of leak, flow or sealing performance.',
+    reason:
+      'Machining accuracy is not a guarantee of leak, flow or sealing performance — the sealing route and the test plan are agreed at review stage.',
     action: 'engineering-review',
   },
   {
     item: 'High-precision thin-wall housings',
-    reason: 'Prone to distortion; dimensional stability depends on machining sequence and fixtures.',
+    reason:
+      'Prone to distortion; dimensional stability depends on machining sequence and fixtures — the sequence is planned and agreed per drawing.',
     action: 'engineering-review',
   },
   {
     item: 'Structural parts requiring special heat treatment or forging certification',
-    reason: 'May exceed the material and process capability of our manufacturing partners.',
-    action: 'engineering-review',
+    reason:
+      'The certification route is decided with the partner who performs it, and the documentation is issued as part of the order.',
+    action: 'joint-route',
   },
 ];
 

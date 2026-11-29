@@ -1,23 +1,47 @@
 # AI 搜索选源资格检查报告
 
-- 生成时间：2026-11-29T13:24:33.964Z
+- 生成时间：2026-11-29T18:57:36.400Z
 - 检查范围：dist/ 共 44 个可索引页面
-- 非索引页（noindex，不计分）：/404.html、/thank-you/
+- 404 页（noindex，不计分）：/404.html
+- 提交成功页（noindex，不计分）：/thank-you/
+- 其他 noindex 页（不计分）：无
 - 跳转占位页：11 个
 - 依据：website_docs/工业 B2B 商业页面 AI 搜索选源资格检查标准.md
 
 ## 总览
 
-- 硬门槛不通过页面：**0**（索引资格 / 事实与证据 任一不过即算不通过）
+- 硬门槛不通过页面：**0**（三项硬门槛：① 索引资格 / ③ 事实与证据 / ⑦ 实体一致性，任一不过即算不通过）
 
 | 维度 | 满分 | 全站均分 |
 |---|---:|---:|
 | 1-indexability | 20 | 20 |
-| 2-query-relevance | 20 | 19.8 |
+| 2-query-relevance | 20 | 19.7 |
 | 3-facts-evidence | 20 | 20 |
 | 4-completeness | 15 | 15 |
 | 5-source-trust | 15 | 15 |
 | 6-conversion | 10 | 10 |
+
+## 高频问题 Top 10
+
+| 排名 | 问题类型 | 出现页数 |
+|---:|---|---:|
+| 1 | description 字符数超出上限 | 2 |
+| 2 | 出现 price 措辞（需确认不含金额） | 1 |
+
+## 最低分页面 Top 10
+
+| 页面 URL | 角色 | 总分 | 问题数 |
+|---|---|---:|---:|
+| /about/ | trust | 95 | 2 |
+| /contact/ | trust | 95 | 1 |
+| /titanium-cnc-machining-services/ | service | 98 | 0 |
+| / | home | 100 | 0 |
+| /capabilities/ | service | 100 | 0 |
+| /case-studies/ | case-hub | 100 | 0 |
+| /case-studies/titanium-brackets-electroplating/ | case | 100 | 0 |
+| /case-studies/titanium-flanges-chemical-processing/ | case | 100 | 0 |
+| /case-studies/titanium-housings-chemical-processing/ | case | 100 | 0 |
+| /case-studies/titanium-oem-components-equipment-builder/ | case | 100 | 0 |
 
 ## 逐页结果
 
@@ -66,7 +90,7 @@
 | /parts/tooling-fixtures-end-effectors/titanium-robot-mounting-bases/ | product | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
 | /quality/ | service | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
 | /rfq/ | rfq | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
-| /titanium-cnc-machining-services/ | service | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
+| /titanium-cnc-machining-services/ | service | 20 | 18 | 20 | 15 | 15 | 10 | 98 | 通过 |
 
 ## 问题明细
 
