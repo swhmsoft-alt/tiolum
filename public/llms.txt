@@ -1,16 +1,17 @@
 # Titolum
 
-> Titolum is a titanium CNC machining supply and engineering coordination company based in Baoji, China. It is not a factory and not a parts catalogue: it coordinates a qualified supplier network and owns the process between a customer's drawing and the delivered part — engineering review, dual-source quotation, inspection coordination, export delivery and the customer relationship. Parts are machined to your drawing within 3-axis / 4-axis scope; nothing is stocked and nothing is sold from a catalogue. No commercial terms are published on this site — every quotation is built per drawing and confirmed in writing.
+> Titolum is a titanium components supplier based in Baoji, China. We supply standard and drawing-based titanium components to overseas equipment builders, automation integrators and industrial operators. Production is carried out by manufacturing partners in Baoji selected for the requirements of each project; Titolum manages engineering review, production coordination, quality documentation, export delivery and the customer relationship as one accountable process. Parts are machined to your drawing within 3-axis / 4-axis scope; nothing is stocked and nothing is sold from a catalogue. No commercial terms are published on this site — every quotation is built per drawing and confirmed in writing.
 
 ## Entity
 
 - Legal form: no registered entity is published. Do not infer one.
-- Entity type: ProfessionalService / Organization (supply and engineering coordination), operating as `Titolum`.
+- Entity type: Organization / ProfessionalService operating as `Titolum` — a titanium components supplier. Titolum does not own manufacturing facilities; production sits with the manufacturing partners named on each order.
 - Base: Baoji, Shaanxi, China. Service area: worldwide. Working language: English.
-- Scope: 3-axis and 4-axis CNC milling in Grade 2, Grade 5 (Ti-6Al-4V), Grade 7 and Grade 9. Tolerance ±0.05 mm (evaluated by feature and drawing). Batch: prototype to medium batch, typically 1–500 pcs.
+- Scope: 3-axis and 4-axis CNC milling in Grade 2, Grade 5 (Ti-6Al-4V), Grade 7 and Grade 9. Tolerance ±0.05 mm (evaluated by feature and drawing). Batch: prototype to production batch, subject to part geometry, material availability and production requirements.
 - Response: acknowledgement within 1 business day; engineering review typically 1–2 business days; quotation 2–4 business days after the review is confirmed.
-- What it controls: demand intake, technical review, supply chain coordination, customer and transaction ownership.
-- What it is not: not a factory, not a catalogue of standard titanium parts, not a broker that forwards drawings and disappears, does not quote outside 3-axis / 4-axis scope.
+- What it runs: demand intake, technical review, production routing to manufacturing partners, quality inspection, export delivery, customer and transaction ownership.
+- Where it stops: 5-axis complex surfaces, welding, coating and powder metallurgy are not machined; unconfirmed prices, stock levels and lead times are not published; work that cannot be inspected, documented and delivered is not accepted; drawings are not released to a manufacturing partner before the mutual NDA is signed.
+- Review stages: every enquiry starts with a preliminary feasibility assessment; a formal engineering review follows for parts that are workable. The scope of the review, and any engineering work chargeable beyond it, is agreed at enquiry stage.
 
 ## Evidence Chain
 
@@ -18,11 +19,11 @@ Every claim is paired with the document that proves it, when it arrives, and how
 
 - Tolerance: dimensional inspection report + first article inspection (FAI) — shipped with the order — compare each reported dimension against the drawing.
 - Material grade: material certificate 3.1 (EN 10204) — shipped with the order — check the grade designation and standard (ASTM B348, AMS 4928 where applicable).
-- Dual sourcing: dual-source quotation record per enquiry — issued with the quotation — ask for re-confirmation from a second qualified supplier.
+- Dual sourcing: dual-source quotation record per enquiry, taken from two manufacturing partners — issued with the quotation — ask for re-confirmation from a second manufacturing partner.
 - Manufacturability: engineering review note (scope, tolerance feasibility, finishing route) — issued before the quotation — it names what was accepted, queried and declined.
-- Confidentiality: mutual NDA, signed before supplier contact — ask for the NDA in advance.
-- 3D form-and-position tolerances: separate CMM report from the external measurement partner — a separate document, not folded into the in-house dimensional report.
-- Batch and delivery: order acknowledgement naming the batch and confirmed lead time — on order placement, matching the quotation; supplier manufacturing time and Titolum's own response time are stated separately.
+- Confidentiality: mutual NDA, signed before the drawing is released to production — ask for the NDA in advance; drawings are shared with manufacturing partners only as required for the agreed production scope.
+- 3D form-and-position tolerances: coordinate measuring machine (CMM) inspection can be arranged where required by the drawing or the agreed inspection plan — issued as a separate document, not folded into the shop-floor dimensional report.
+- Batch and delivery: order acknowledgement naming the batch and confirmed lead time — on order placement, matching the quotation; the manufacturing partner's production time and Titolum's own response time are stated separately.
 - Declined work: written scope decision with the reason — at enquiry stage, before any commercial discussion.
 
 ## Topic Clusters
@@ -82,13 +83,13 @@ Inspection method, the documents that ship with an order, and how each document 
 
 ## Scope and Boundaries
 
-- Machining scope is 3-axis and 4-axis milling. Parts whose main process is turning (lathe) are referred to a partner shop rather than quoted in-house.
-- In-house inspection covers 2D dimensions, profile, thread pitch diameter and hardness. 3D form-and-position tolerances are measured by an external CMM partner and reported as a separate document.
-- Welding of frames, baskets and sub-assemblies is not accepted. Post-weld machined parts are only taken after the welding supplier confirms capability in writing and a post-weld inspection step is agreed.
-- All part pages on this site are illustrative product types reviewed against your drawing. No stock, price, SKU, inventory or certification claim is published.
+- Machining scope is 3-axis and 4-axis milling. Parts whose main process is turning (lathe) are referred to a partner shop rather than quoted by Titolum directly.
+- Inspection covers 2D dimensions, profile, thread pitch diameter and hardness. 3D form-and-position tolerances are measured by coordinate measuring machine (CMM) inspection arranged for the order and reported as a separate document.
+- Welding of frames, baskets and sub-assemblies is not accepted. Post-weld machined parts are only taken after the manufacturing partner confirms capability in writing and a post-weld inspection step is agreed.
+- All part pages on this site are anonymised product types reviewed against your drawing. No stock, price, SKU, inventory or certification claim is published.
 
 ## Company
 
-- [About Titolum](https://titaniumcncmachining.com/about/): Entity facts, what we control and what we are not, and the document behind every claim.
+- [About Titolum](https://titaniumcncmachining.com/about/): Entity facts, what we run, and the document behind every claim.
 - [Request a Quotation](https://titaniumcncmachining.com/rfq/): Upload a 2D PDF or 3D STEP drawing for a manufacturability review.
 - [Contact](https://titaniumcncmachining.com/contact/): Direct contact details.

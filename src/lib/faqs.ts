@@ -7,7 +7,7 @@ import { CAPABILITIES } from './capabilities';
  * - 只回答采购决策真正会问的问题，不做关键词填充。
  * - 答案中的数字一律引用 CAPABILITIES，不在此处写死。
  * - 不出现价格、库存、SKU、现货交期。
- * - 每条答案都必须自洽：不能与 ENTITY_ROLE 的「我们不是工厂」矛盾。
+ * - 每条答案都必须自洽：与 ENTITY_ROLE 的「钛合金零部件供应商 / 制造合作伙伴」口径一致。
  */
 
 export interface FaqItem {
@@ -18,16 +18,16 @@ export interface FaqItem {
 /** 通用问题 —— 多个关键页共用。 */
 export const COMMON_FAQS: FaqItem[] = [
   {
-    q: 'Are you a factory?',
-    a: 'No. We are the coordinating party between your drawing and a qualified network of titanium CNC machining suppliers in Baoji, China. We own the engineering review, the dual-source quotation, the inspection plan and the delivery record.',
+    q: 'Do you own the plants that make my parts?',
+    a: 'No. Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji selected for the requirements of each project, and Titolum manages the engineering review, the dual-source quotation, the quality documentation, the export paperwork and the delivery record — one company is accountable for the part you receive.',
   },
   {
     q: 'What tolerance do you hold on titanium parts?',
     a: `Typically ${CAPABILITIES.tolerance}. Tolerance is evaluated feature by feature against your drawing during engineering review, not promised as a blanket figure across every feature.`,
   },
   {
-    q: 'What happens to my drawing before a supplier sees it?',
-    a: 'It is reviewed internally first. We confirm whether the geometry fits 3-axis and 4-axis scope, and only after a mutual NDA is signed does supplier contact happen.',
+    q: 'What happens to my drawing before it reaches a manufacturing partner?',
+    a: 'It is reviewed internally first. We confirm whether the geometry fits 3-axis and 4-axis scope, and only after a mutual NDA is signed is the drawing shared with the partner, and only as far as the agreed production scope requires.',
   },
   {
     q: 'What documents ship with the order?',
@@ -73,14 +73,14 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
       a: 'Yes — a material certificate 3.1 (EN 10204) with every delivered batch, stating the grade and standard so it can be checked against what you specified.',
     },
     {
-      q: 'Are form and position tolerances measured in house?',
-      a: 'Where such tolerances appear on the drawing, they are measured by an external measurement partner and issued as a separate CMM report with the partner named, rather than folded into the in-house dimensional report.',
+      q: 'Are form and position tolerances measured?',
+      a: 'Where such tolerances appear on the drawing or the agreed inspection plan, coordinate measuring machine (CMM) inspection can be arranged and is issued as a separate document, rather than folded into the shop-floor dimensional report.',
     },
   ],
   '/how-it-works/': [
     {
       q: 'How long does the whole loop take?',
-      a: `Our own steps take ${CAPABILITIES.responseTimes[0].time} to acknowledge, ${CAPABILITIES.responseTimes[1].time} for engineering review and ${CAPABILITIES.responseTimes[2].time} for the quotation. The supplier manufacturing time is quoted separately per batch size, and the two are never merged into one promise.`,
+      a: `Our own steps take ${CAPABILITIES.responseTimes[0].time} to acknowledge, ${CAPABILITIES.responseTimes[1].time} for engineering review and ${CAPABILITIES.responseTimes[2].time} for the quotation. The manufacturing time at the partner is quoted separately per batch size, and the two are never merged into one promise.`,
     },
     {
       q: 'Can I get repeat orders from the same drawing?',

@@ -1,0 +1,22 @@
+
+> titolum-site@0.1.0 check:media
+> node scripts/check-media.mjs
+
+assets=0 issues=17
+- media.ts 鏈В鏋愬埌浠讳綍璧勪骇
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/clamped-workpiece.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/clamped-workpiece.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/cmm-inspection.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/cmm-inspection.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/dual-source-review.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/dual-source-review.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/grade-samples.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/grade-samples.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/machining-floor.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/machining-floor.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/material-certificate.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/material-certificate.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/packing-and-shipping.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/packing-and-shipping.webp
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/surface-finish.jpg
+- 鏈櫥璁扮殑瀛ゅ効鍥撅細public/img/surface-finish.webp

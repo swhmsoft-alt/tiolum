@@ -50,7 +50,8 @@ export const CAPABILITIES = {
     description: family.shortDescription,
   })),
 
-  batchRange: 'Prototype to medium batch (typically 1–500 pcs)',
+  batchRange:
+    'Prototype to production batch, subject to part geometry, material availability and production requirements',
 
   /** Largest part we will accept for review, per axis envelope. */
   maxPartSize: {
@@ -59,7 +60,7 @@ export const CAPABILITIES = {
     note: 'Final envelope is confirmed per drawing during engineering review.',
   },
 
-  finishing: ['As machined', 'Passivation', 'Bead blasting', 'Anodizing (if supplier-supported)'] as const,
+  finishing: ['As machined', 'Passivation', 'Bead blasting', 'Anodizing (where the grade supports it)'] as const,
 
   inspection: [
     'First article inspection (FAI)',
@@ -72,32 +73,35 @@ export const CAPABILITIES = {
    * Each entry carries the reason — stating it builds trust and filters buyers.
    */
   notOffered: [
-    { item: '5-axis complex surfaces', reason: 'outside the 3/4-axis scope of our qualified suppliers' },
+    { item: '5-axis complex surfaces', reason: 'outside the 3/4-axis milling scope of our manufacturing partners' },
     { item: 'Ultra-thin-wall or high-deformation parts', reason: 'risk of out-of-tolerance results and warping' },
     { item: 'Sintered titanium filter elements', reason: 'a powder-metallurgy process, not CNC machining' },
     { item: 'MMO-coated titanium anodes', reason: 'a coating and electrochemical process, not machining' },
     { item: 'Welded titanium baskets or racks', reason: 'welding and assembly, not machining' },
   ] as const,
 
-  supplyChain: 'Dual-source quotation from qualified suppliers in Baoji, China',
+  supplyChain: 'Dual-source quotation across our manufacturing partners in Baoji, China',
 
   /**
-   * Manufacturing lead time at the supplier, by batch size.
+   * Manufacturing lead time at the manufacturing partner, by batch size band.
    * This is NOT our response time — see RESPONSE_TIMES below.
+   * The bands are indicative; the actual quantity is confirmed per order
+   * after engineering review, together with the plant's own scheduling.
    */
   leadTimes: [
-    { batch: '1–20 pcs', days: '3–5 working days', note: 'Local stock cutting; setup and tolerance trimming dominate.' },
-    { batch: '20–200 pcs', days: '5–10 working days', note: 'Standard shop scheduling, including deburring and cleaning.' },
-    { batch: '500+ pcs', days: '10–18 working days', note: 'Suitable for automatic-feed turning and dedicated machining centres.' },
+    { batch: 'Prototype quantities', days: '3–5 working days', note: 'Local stock cutting; setup and tolerance trimming dominate.' },
+    { batch: 'Small production batches', days: '5–10 working days', note: 'Standard shop scheduling, including deburring and cleaning.' },
+    { batch: 'Production batches', days: '10–18 working days', note: 'Suitable for automatic-feed turning and dedicated machining centres.' },
   ] as const,
 
   /** Additional time when post-processing is required. */
   finishingAddOn: '2–3 working days for blasting, pickling or anodizing',
 
   /**
-   * Our own response commitments as the coordinating party.
-   * Kept strictly separate from CAPABILITIES.leadTimes, which are supplier
-   * manufacturing times. Never merge these two into a single promise.
+   * Our own response commitments as the supplier.
+   * Kept strictly separate from CAPABILITIES.leadTimes, which are the
+   * manufacturing partner's production times. Never merge these two into a
+   * single promise.
    */
   responseTimes: [
     { step: 'Acknowledgement', time: 'within 1 business day' },
@@ -111,7 +115,7 @@ export const CAPABILITIES = {
     'Dual-source quotation',
     'FAI and dimensional report',
     'English engineering review',
-    'Mutual NDA before supplier contact',
+    'Mutual NDA before your drawing is released',
   ] as const,
 
   /**

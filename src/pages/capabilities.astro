@@ -13,7 +13,7 @@ import { CAPABILITIES } from '../lib/capabilities';
 import { INQUIRY_SCREENING_RULES } from '../lib/part-products';
 import { PAGE_FAQS } from '../lib/faqs';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
-import IllustrativeImage from '../components/IllustrativeImage.astro';
+import MediaImage from '../components/MediaImage.astro';
 
 /**
  * 询盘筛选规则的展示标签。
@@ -56,12 +56,14 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- Illustrative rendering -->
-  <section class="container-page pt-14">
-    <IllustrativeImage
-      src="/img/machining-scope.jpg"
-      alt="Illustrative rendering of a machined titanium bracket with a chamfered flange and countersunk bolt holes."
-      caption="Representative geometry for the scope described on this page. Every real part is machined against your own drawing."
+  <!-- 影像位 -->
+  <section class="container-page pt-14 grid gap-8 md:grid-cols-2">
+    <MediaImage
+      asset="machining-floor"
+      class="max-w-3xl"
+    />
+    <MediaImage
+      asset="clamped-workpiece"
       class="max-w-3xl"
     />
   </section>
@@ -115,7 +117,7 @@ const jsonLd = [
           <tr>
             <th scope="row">Finishing</th>
             <td>{CAPABILITIES.finishing.join(', ')}</td>
-            <td class="text-ink-500">Only processes our qualified suppliers actually support are listed.</td>
+            <td class="text-ink-500">Only processes our manufacturing partners actually support are listed.</td>
           </tr>
           <tr>
             <th scope="row">Inspection</th>
@@ -199,8 +201,8 @@ const jsonLd = [
 
     <h3 class="mt-12 text-lg">Process boundaries</h3>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      These are not part-machining decisions — they are manufacturing processes outside what our qualified suppliers
-      run.
+      These are not part-machining decisions — they are manufacturing processes outside what our qualified
+      manufacturing partners run.
     </p>
     <ul class="mt-5 flex flex-col gap-3">
       {
@@ -220,8 +222,8 @@ const jsonLd = [
     <!-- 焊接边界 -->
     <h3 class="mt-12 text-lg">Welding scope</h3>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Welding is available in our supplier network as an optional step, not as a catalogue service. What is accepted
-      and what is not is stated here rather than discovered after quotation.
+      Welding is available across our manufacturing partners as an optional step, not as a catalogue service. What is
+      accepted and what is not is stated here rather than discovered after quotation.
     </p>
     <div class="mt-6 grid gap-5 md:grid-cols-2">
       <div class="card border-l-4 border-l-warn-500 p-6">
@@ -364,14 +366,14 @@ const jsonLd = [
     <div class="container-page py-14">
       <h2 class="text-2xl">How We Organize Supply</h2>
       <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        Every quotation is built from at least two qualified suppliers in Baoji, China. Comparing two
-        independent quotes controls commercial risk and creates quality redundancy. Supplier identities are never
+        Every quotation is built from at least two manufacturing partners in Baoji, China. Comparing two
+        independent quotes controls commercial risk and creates quality redundancy. Partner identities are never
         disclosed; the customer relationship, drawing record and inspection documents stay with us.
       </p>
     </div>
   </section>
 
-  <!-- Lead time split: our response vs supplier manufacturing -->
+  <!-- Lead time split: our response vs plant manufacturing -->
   <section class="container-page py-14">
     <h2 class="text-2xl">Lead Time</h2>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
@@ -402,10 +404,10 @@ const jsonLd = [
       </table>
     </div>
 
-    <h3 class="mt-10 text-lg">Manufacturing time at the supplier</h3>
+    <h3 class="mt-10 text-lg">Manufacturing time at the manufacturing partner</h3>
     <div class="mt-4 overflow-x-auto">
       <table class="data-table">
-        <caption class="sr-only">Supplier manufacturing lead times by batch size</caption>
+        <caption class="sr-only">Manufacturing partner lead times by batch size band</caption>
         <thead>
           <tr>
             <th scope="col">Batch size</th>

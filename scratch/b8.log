@@ -1,0 +1,79 @@
+
+> titolum-site@0.1.0 build
+> astro build
+
+[2m21:06:40[22m [34m[types][39m Generated [2m470ms[22m
+[2m21:06:40[22m [34m[build][39m output: [34m"static"[39m
+[2m21:06:40[22m [34m[build][39m mode: [34m"static"[39m
+[2m21:06:40[22m [34m[build][39m directory: [34mC:\Users\User\Desktop\tiolum\dist\[39m
+[2m21:06:40[22m [34m[build][39m Collecting build info...
+[2m21:06:40[22m [34m[build][39m [32m✓ Completed in 721ms.[39m
+[2m21:06:41[22m [34m[build][39m Building static entrypoints...
+[2m21:06:43[22m [34m[vite][39m [32m✓ built in 2.71s[39m
+[2m21:06:44[22m [34m[vite][39m [32m✓ built in 146ms[39m
+[2m21:06:44[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m21:06:44[22m   [34m├─[39m [2m/404.html[22m [2m(+100ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/about/index.html[22m [2m(+120ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/capabilities/index.html[22m [2m(+79ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/titanium-flanges-chemical-processing/index.html[22m [2m(+83ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/titanium-brackets-electroplating/index.html[22m [2m(+15ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/titanium-housings-chemical-processing/index.html[22m [2m(+16ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/titanium-shafts-bushings-electroplating/index.html[22m [2m(+15ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/titanium-replacement-parts-plant-maintenance/index.html[22m [2m(+15ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/titanium-oem-components-equipment-builder/index.html[22m [2m(+24ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/case-studies/index.html[22m [2m(+35ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/contact/index.html[22m [2m(+30ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/how-it-works/index.html[22m [2m(+17ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/industries/bicycle-frame-building/index.html[22m [2m(+13ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/industries/chemical-processing/index.html[22m [2m(+6ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/industries/electroplating/index.html[22m [2m(+27ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/industries/industrial-automation/index.html[22m [2m(+8ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/industries/index.html[22m [2m(+17ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/materials/grade-2/index.html[22m [2m(+14ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/materials/grade-5-ti-6al-4v/index.html[22m [2m(+9ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/materials/grade-7/index.html[22m [2m(+8ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/materials/grade-9/index.html[22m [2m(+8ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/materials/index.html[22m [2m(+14ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/products/titanium-adapter-plates/index.html[22m [2m(+6ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/products/titanium-blind-flanges/index.html[22m [2m(+4ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/products/titanium-manifold-blocks/index.html[22m [2m(+12ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/products/titanium-mounting-brackets/index.html[22m [2m(+4ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/products/titanium-sensor-housings/index.html[22m [2m(+9ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/titanium-brackets/index.html[22m [2m(+4ms)[22m 
+[2m21:06:44[22m   [34m├─[39m [2m/parts/titanium-flanges/index.html[22m [2m(+25ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/titanium-housings/index.html[22m [2m(+5ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/titanium-oem-components/index.html[22m [2m(+4ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/titanium-replacement-parts/index.html[22m [2m(+6ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/titanium-shafts-bushings/index.html[22m [2m(+4ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/mounting-structural-components/titanium-mounting-brackets/index.html[22m [2m(+15ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/mounting-structural-components/titanium-adapter-plates/index.html[22m [2m(+7ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/blocks-housings-manifolds/titanium-sensor-housings/index.html[22m [2m(+16ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/blocks-housings-manifolds/titanium-manifold-blocks/index.html[22m [2m(+13ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/flanges-plates-interfaces/titanium-interface-plates/index.html[22m [2m(+7ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/tooling-fixtures-end-effectors/titanium-fixture-locating-blocks/index.html[22m [2m(+10ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/custom-mechanical-components/titanium-connector-housings/index.html[22m [2m(+11ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/flanges-plates-interfaces/titanium-blind-flanges/index.html[22m [2m(+36ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/flanges-plates-interfaces/titanium-mounting-flanges/index.html[22m [2m(+33ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/flanges-plates-interfaces/titanium-adapter-flanges/index.html[22m [2m(+8ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/tooling-fixtures-end-effectors/titanium-robot-mounting-bases/index.html[22m [2m(+17ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/brake-frame-parts/titanium-post-mount-160-brake-tab/index.html[22m [2m(+33ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/brake-frame-parts/index.html[22m [2m(+24ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/mounting-structural-components/index.html[22m [2m(+13ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/blocks-housings-manifolds/index.html[22m [2m(+7ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/flanges-plates-interfaces/index.html[22m [2m(+5ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/tooling-fixtures-end-effectors/index.html[22m [2m(+11ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/custom-mechanical-components/index.html[22m [2m(+5ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/parts/index.html[22m [2m(+17ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/quality/index.html[22m [2m(+16ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/rfq/index.html[22m [2m(+30ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/thank-you/index.html[22m [2m(+11ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/titanium-cnc-machining-services/index.html[22m [2m(+15ms)[22m 
+[2m21:06:45[22m   [34m├─[39m [2m/index.html[22m [2m(+20ms)[22m 
+[2m21:06:45[22m [32m✓ Completed in 1.28s.
+[39m
+[2m21:06:45[22m [34m[build][39m [32m✓ Completed in 4.47s.[39m
+[2m21:06:45[22m [34m[@astrojs/sitemap][39m `sitemap-index.xml` created at `dist`
+[2m21:06:45[22m [34m[build][39m 46 page(s) built in [1m5.59s[22m
+[2m21:06:45[22m [34m[build][39m [1mComplete![22m

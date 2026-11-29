@@ -1,0 +1,169 @@
+src\components\Footer.astro:107: We coordinate qualified suppliers; we do not own machining equipment.
+src\lib\brand.ts:16: tagline: 'Drawing-based titanium CNC machining supply and engineering coordination',
+src\lib\brand.ts:18: 'Titolum coordinates a qualified network of titanium CNC machining suppliers in Baoji, China, and manages engineering review, dual-source quotation, quality inspection, export delivery and customer relationships.',
+src\lib\brand.ts:20: supplierNetwork: 'qualified supplier network',
+src\lib\capabilities.ts:62: finishing: ['As machined', 'Passivation', 'Bead blasting', 'Anodizing (if supplier-supported)'] as const,
+src\lib\capabilities.ts:75: { item: '5-axis complex surfaces', reason: 'outside the 3/4-axis scope of our qualified suppliers' },
+src\lib\capabilities.ts:82: supplyChain: 'Dual-source quotation from qualified suppliers in Baoji, China',
+src\lib\capabilities.ts:85: * Manufacturing lead time at the supplier, by batch size.
+src\lib\capabilities.ts:98: * Our own response commitments as the coordinating party.
+src\lib\capabilities.ts:99: * Kept strictly separate from CAPABILITIES.leadTimes, which are supplier
+src\lib\capabilities.ts:114: 'Mutual NDA before supplier contact',
+src\lib\caseStudies.ts:2: * Case study data — 匿名案例（Illustrative examples）。
+src\lib\caseStudies.ts:6: * - 未成交前 illustrative 必须为 true，页面上必须显示 "Illustrative example" 标签。
+src\lib\caseStudies.ts:41: illustrative: true;
+src\lib\caseStudies.ts:77: illustrative: true,
+src\lib\caseStudies.ts:105: illustrative: true,
+src\lib\caseStudies.ts:132: 'Serial equipment programmes shipping the same enclosure with every unit, and replacement covers for housings whose original supplier has ceased production.',
+src\lib\caseStudies.ts:133: illustrative: true,
+src\lib\caseStudies.ts:144: 'Every unit of the equipment programme ships with the same housing, so repeat orders are placed against the archived drawing and the released inspection record. Where a cover is needed for a unit whose original supplier has stopped, the replacement is produced from the archived drawing and any difference against the original part is listed explicitly.',
+src\lib\caseStudies.ts:161: illustrative: true,
+src\lib\caseStudies.ts:189: illustrative: true,
+src\lib\caseStudies.ts:217: illustrative: true,
+src\lib\entities.ts:19: value: 'Titanium CNC machining supply and engineering coordination',
+src\lib\entities.ts:20: note: 'We coordinate the process between your drawing and the delivered part; we do not own machining equipment.',
+src\lib\entities.ts:25: note: 'Our suppliers and the inspection chain sit in the same titanium machining cluster.',
+src\lib\entities.ts:64: title: 'Supply chain coordination',
+src\lib\entities.ts:65: detail: 'At least two qualified suppliers per quotation.',
+src\lib\entities.ts:74: 'We are not a factory.',
+src\lib\entities.ts:75: 'We are not a catalog of standard titanium parts.',
+src\lib\entities.ts:76: 'We are not a broker who forwards drawings and disappears.',
+src\lib\entities.ts:104: claim: 'The quotation comes from more than one supplier',
+src\lib\entities.ts:108: 'Ask for the quotation to be re-confirmed from a second qualified supplier in the network.',
+src\lib\entities.ts:119: claim: 'Supplier identities stay confidential',
+src\lib\entities.ts:120: evidence: 'Mutual NDA, signed before supplier contact',
+src\lib\entities.ts:121: when: 'Before any drawing reaches the supplier network',
+src\lib\entities.ts:129: 'The report is a separate document with the measurement partner named — it is not folded into the in-house dimensional report.',
+src\lib\entities.ts:136: 'The lead time quoted at order stage is the supplier manufacturing time; our own review and quotation time is stated separately.',
+src\lib\equipment.ts:89: 'Welding is not a catalogue service. Welded baskets and welded rack assemblies are not accepted; post-weld formed single parts and small sub-assemblies are considered only after written supplier confirmation.',
+src\lib\equipment.ts:134: 'Complex profile and form measurements that require a coordinate measuring machine',
+src\lib\equipment.ts:137: 'If your drawing calls for three-dimensional geometric tolerances, say so at enquiry stage so that coordinate measuring and external inspection can be arranged before quotation.',
+src\lib\equipment.ts:149: 'Post-weld formed single parts and small sub-assemblies, such as brake tabs and dropouts, where the supplier confirms the welding route in writing before production',
+src\lib\equipment.ts:163: 'Machine counts in the supplier network',
+src\lib\equipment.ts:170: 'Certification status of the suppliers used for each order',
+src\lib\equipment.ts:174: 'These parameters are confirmed per order against the machine data of the supplier actually running the job. We do not publish figures that have not been verified.';
+src\lib\faqs.ts:22: a: 'No. We are the coordinating party between your drawing and a qualified network of titanium CNC machining suppliers in Baoji, China. We own the engineering review, the dual-source quotation, the inspection plan and the delivery record.',
+src\lib\faqs.ts:29: q: 'What happens to my drawing before a supplier sees it?',
+src\lib\faqs.ts:30: a: 'It is reviewed internally first. We confirm whether the geometry fits 3-axis and 4-axis scope, and only after a mutual NDA is signed does supplier contact happen.',
+src\lib\faqs.ts:77: a: 'Where such tolerances appear on the drawing, they are measured by an external measurement partner and issued as a separate CMM report with the partner named, rather than folded into the in-house dimensional report.',
+src\lib\faqs.ts:83: a: `Our own steps take ${CAPABILITIES.responseTimes[0].time} to acknowledge, ${CAPABILITIES.responseTimes[1].time} for engineering review and ${CAPABILITIES.responseTimes[2].time} for the quotation. The supplier manufacturing time is quoted separately per batch size, and the two are never merged into one promise.`,
+src\lib\focus.ts:48: 'Every one of these parts is defined by a hole pattern, a mating face and a standard interface, so the drawing — not a catalogue — decides the dimensions, the tolerance and the inspection plan.',
+src\lib\focus.ts:54: 'Post mount interface machined to the drawing, not to a supplier catalogue',
+src\lib\industries.ts:55: 'A dropped part that no longer fits because the interface drawing was interpreted differently by the previous supplier',
+src\lib\industries.ts:73: 'Anodizing is proposed only where a qualified supplier supports it for the grade',
+src\lib\industries.ts:153: 'Anodizing is proposed only where a qualified supplier supports it for the grade',
+src\lib\materials.ts:84: 'Anodizing is proposed only where a qualified supplier supports it for this grade',
+src\lib\materials.ts:133: 'Anodizing is proposed only where a qualified supplier supports it for this grade',
+src\lib\materials.ts:233: 'Anodizing is proposed only where a qualified supplier supports it for this grade',
+src\lib\part-products.ts:228: 'Flat and prismatic geometry suits 3-axis milling; multi-face patterns are handled by 4-axis indexing or repeat fixturing. Hole tapping and counterboring are in-house operations.',
+src\lib\part-products.ts:563: 'Fit of the connector-specific features, since these are matched to a supplier series rather than free design',
+src\lib\part-products.ts:576: 'Housings are available from titanium machining suppliers; thin walls and precision interfaces need review.',
+src\lib\part-products.ts:594: buyers: ['Pipe equipment suppliers', 'Project procurement', 'Maintenance and repair buyers'],
+src\lib\part-products.ts:799: 'The shaft body is normally turned; milling is only one operation in the route. Without accepting turning coordination this is not a milling product.',
+src\lib\part-products.ts:1177: 'The interface has to match the caliper and the frame exactly, so the drawing and the mating standard are reviewed before quotation. Weld-built variants are only taken after the supplier confirms the welding route in writing.',
+src\lib\part-products.ts:1239: 'Bicycle brands with in-house hardware',
+src\lib\part-products.ts:1351: reason: 'May exceed the material and process capability of the current supplier network.',
+src\lib\part-products.ts:1494: 'Is there annual demand, repeat batches, and any supplier qualification requirement?',
+src\lib\parts.ts:81: 'Replacement orders against the archived drawing after the original supplier has dropped the part',
+src\lib\parts.ts:153: 'Replacement covers for housings whose original supplier has ceased production',
+src\lib\parts.ts:164: 'Passivation is standard for wetted surfaces; anodizing is only proposed where a qualified supplier supports it.',
+src\lib\schema.ts:7: * The entity describes itself as a coordinating service, never as a
+src\lib\schema.ts:81: serviceType: 'Inspection coordination and quality documentation',
+src\lib\workflow.ts:47: 'NDA handling, if you requested one: the mutual NDA is sent before any supplier sees the file',
+src\lib\workflow.ts:77: stage: 'Supplier matching',
+src\lib\workflow.ts:78: purpose: 'The approved drawing is routed to suppliers that can actually make it well.',
+src\lib\workflow.ts:84: 'Match the drawing to qualified suppliers with titanium milling experience on comparable parts',
+src\lib\workflow.ts:85: 'Check each supplier\'s inspection capability, material stock and current load against the requirement',
+src\lib\workflow.ts:103: 'Request quotes independently from two qualified suppliers for the same drawing revision',
+src\lib\workflow.ts:105: 'Flag any supplier that cannot meet the inspection requirement instead of quietly dropping it',
+src\lib\workflow.ts:125: 'Place the order with the selected supplier and reserve the production slot',
+src\lib\workflow.ts:144: 'Coordinate production with the supplier and track it against the schedule',
+src\lib\workflow.ts:161: purpose: 'The parts leave Baoji with the paperwork a customs broker needs.',
+src\pages\about.astro:9: * The meta title carries the query terms ("about / supplier / network"); the
+src\pages\about.astro:19: const title = 'About Our Titanium Supplier Network';
+src\pages\about.astro:21: 'Who we are: a titanium CNC machining supply and engineering coordination company in Baoji — entity facts, scope, and the document behind every claim.';
+src\pages\about.astro:37: We are not a factory. We are the audited process between your drawing and the delivered titanium part.
+src\pages\about.astro:40: {BRAND.name} coordinates titanium CNC machining supply from {BRAND.location}. Every claim below
+src\pages\about.astro:70: We coordinate a qualified network of titanium CNC machining suppliers in {BRAND.location}. We
+src\pages\about.astro:71: control engineering review, dual-source quotation, inspection coordination, export delivery, and
+src\pages\about.astro:159: Tell us what you need machined. We will confirm scope, then quote from two qualified suppliers.
+src\pages\capabilities.astro:124: <td class="text-ink-500">Only processes our qualified suppliers actually support are listed.</td>
+src\pages\capabilities.astro:208: These are not part-machining decisions — they are manufacturing processes outside what our qualified suppliers
+src\pages\capabilities.astro:229: Welding is available in our supplier network as an optional step, not as a catalogue service. What is accepted
+src\pages\capabilities.astro:373: Every quotation is built from at least two qualified suppliers in Baoji, China. Comparing two
+src\pages\capabilities.astro:374: independent quotes controls commercial risk and creates quality redundancy. Supplier identities are never
+src\pages\capabilities.astro:380: <!-- Lead time split: our response vs supplier manufacturing -->
+src\pages\capabilities.astro:411: <h3 class="mt-10 text-lg">Manufacturing time at the supplier</h3>
+src\pages\capabilities.astro:414: <caption class="sr-only">Supplier manufacturing lead times by batch size</caption>
+src\pages\case-studies\index.astro:6: * - 案例全部标记 "Illustrative example"，不出现客户名、工厂名、价格。
+src\pages\case-studies\index.astro:16: const description = `Anonymized examples of titanium parts, tolerances and inspection documents we coordinate across ${CASE_STUDIES.length} part families. Identities are never disclosed.`;
+src\pages\case-studies\index.astro:44: Anonymized examples of the parts, tolerances and inspection documents we coordinate. Client and supplier
+src\pages\case-studies\index.astro:48: Until a real transaction is completed, examples are marked "Illustrative example" and describe typical
+src\pages\case-studies\index.astro:71: Illustrative example
+src\pages\case-studies\[slug].astro:5: * 结构：面包屑 → 标题 + Illustrative 标签 → 元信息表 → 正文五段 → 相关案例 → CTA。
+src\pages\case-studies\[slug].astro:113: Illustrative example
+src\pages\case-studies\[slug].astro:157: This is an illustrative example describing a typical scenario. It is not a confirmed client transaction, and no
+src\pages\case-studies\[slug].astro:158: client or supplier identity is disclosed.
+src\pages\contact.astro:32: note: 'Sourcing base in the Baoji titanium industrial cluster, China — where the qualified supplier network is located.',
+src\pages\contact.astro:37: note: 'Export documentation and delivery coordination for customers outside China.',
+src\pages\contact.astro:97: We coordinate a qualified supplier network rather than owning machining equipment. Drawings are reviewed
+src\pages\contact.astro:98: internally first; no supplier sees your files before we confirm scope, and a mutual NDA can be signed on request.
+src\pages\how-it-works.astro:53: body={`The loop has eight steps, and each one ends with a document rather than a promise. Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. Supplier manufacturing time is quoted separately per batch size and never merged into that timeline.`}
+src\pages\how-it-works.astro:186: <h3 class="text-lg">Manufacturing time at the supplier</h3>
+src\pages\how-it-works.astro:189: <caption class="sr-only">Supplier manufacturing lead times by batch size</caption>
+src\pages\how-it-works.astro:226: We do not forward your drawing to any supplier without a mutual NDA in place. Internal review happens
+src\pages\how-it-works.astro:227: first. If you request an NDA at RFQ stage, we send it before any supplier sees the file.
+src\pages\how-it-works.astro:235: Supplier identities are never disclosed. The customer relationship stays with us.
+src\pages\how-it-works.astro:251: No supplier receives the file during engineering review, matching or quotation.
+src\pages\how-it-works.astro:259: A mutual NDA can be issued before the drawing is released for supplier review.
+src\pages\index.astro:7: * 5 Process flow · 6 Documents you receive · 7 Illustrative examples ·
+src\pages\index.astro:44: lead: `Everything that has to happen around the cut, run as one coordinated service.`,
+src\pages\index.astro:50: 'Mutual NDA before any supplier sees your drawing',
+src\pages\index.astro:95: detail: 'Two qualified suppliers quoted independently; you receive one consolidated offer.',
+src\pages\index.astro:119: a: 'No. We coordinate a qualified network of titanium CNC machining suppliers in Baoji, China, and manage engineering review, dual-source quotation, inspection coordination and export delivery.',
+src\pages\index.astro:126: q: 'Will my drawing be shared with suppliers?',
+src\pages\index.astro:127: a: 'Not before a mutual NDA is in place. Drawings are reviewed internally first; supplier contact happens only after scope is confirmed.',
+src\pages\index.astro:139: a: 'Yes. The machining service — 3-axis and 4-axis milling, DFM review, dual-source quotation, inspection coordination and export delivery — is available on its own for buyers who already have their own supply chain. Send the drawing and state that you need the process quoted separately.',
+src\pages\index.astro:159: description: `${CAPABILITIES.processes.join(' / ')} titanium machining coordinated from Baoji, China, with drawing-based custom titanium parts across six part families, led by brake and frame parts.`,
+src\pages\index.astro:163: 'Machining services and part families available from one coordinated titanium supply chain.',
+src\pages\index.astro:191: the same Baoji supplier network, the same dual-source quotation and the same inspection plan.
+src\pages\index.astro:358: Confirmed per order after drawing review. Manufacturing time at the supplier depends on the batch
+src\pages\index.astro:498: Document availability depends on part and supplier capability; we confirm the inspection plan before
+src\pages\index.astro:504: <!-- 7. Illustrative examples -->
+src\pages\index.astro:506: <h2 class="text-2xl">Illustrative Examples</h2>
+src\pages\index.astro:508: Anonymized examples of the parts, tolerances and inspection documents we coordinate. Client and supplier
+src\pages\index.astro:517: Illustrative example
+src\pages\index.astro:563: quote from two qualified suppliers.
+src\pages\industries\index.astro:84: at the supplier depends on the batch size and is confirmed per order after drawing review. Parts outside our
+src\pages\industries\index.astro:228: Process scope, DFM review, dual-source quotation, inspection coordination and export delivery.
+src\pages\industries\[industry].astro:118: Manufacturing time at the supplier depends on the batch size and is confirmed per order after drawing review.
+src\pages\industries\[industry].astro:253: Illustrative examples of how a part in this environment was specified and inspected. They show the
+src\pages\materials\index.astro:115: {CAPABILITIES.batchRange} and manufacturing time at the supplier is confirmed per order after drawing review.
+src\pages\parts\[family]\index.astro:333: Batch range: {CAPABILITIES.batchRange}. Manufacturing time below is the time at the supplier once the order is
+src\pages\parts\[family]\index.astro:506: Illustrative example
+src\pages\parts\[family]\index.astro:526: Illustrative examples describe typical scenarios, not confirmed client work.
+src\pages\parts\[family]\[product].astro:436: Batch range: {CAPABILITIES.batchRange}. Manufacturing time below is the time at the supplier once the order is
+src\pages\quality.astro:72: alt="A coordinate measuring machine probe contacting a machined titanium block on a granite table."
+src\pages\quality.astro:136: Document set is confirmed before quotation. If a supplier cannot provide a required document, we say so
+src\pages\quality.astro:204: The same drawing is quoted by two qualified suppliers independently. We compare their process plan,
+src\pages\quality.astro:205: inspection capability and lead time — not only commercial terms. If one supplier cannot meet the inspection
+src\pages\rfq.astro:56: Send a 2D PDF or 3D STEP file. We review it internally before any supplier sees it, confirm whether it
+src\pages\rfq.astro:60: body={`Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. We review the drawing internally first — no supplier sees it before a mutual NDA is in place, and if it falls outside 3/4-axis scope we say so instead of quoting it.`}
+src\pages\rfq.astro:71: <li>Files are reviewed internally before any supplier sees them.</li>
+src\pages\rfq.astro:243: Send me a mutual NDA before any supplier sees the drawing
+src\pages\rfq.astro:274: qualified suppliers.
+src\pages\thank-you.astro:29: We check manufacturability internally. No supplier sees your file at this stage.
+src\pages\thank-you.astro:37: If you requested a mutual NDA, we send it before any supplier sees the drawing.
+src\pages\thank-you.astro:43: Two qualified suppliers quote independently; you receive one consolidated offer with a committed
+src\pages\titanium-cnc-machining-services\index.astro:61: body: 'Finishing is a separate processing step with its own supplier and its own record. It is quoted as a separate line so you can see exactly what is included in the machining scope and what is not.',
+src\pages\titanium-cnc-machining-services\index.astro:69: a: 'No. We coordinate a qualified network of titanium CNC machining suppliers in Baoji, China, and manage engineering review, dual-source quotation, inspection coordination and export delivery.',
+src\pages\titanium-cnc-machining-services\index.astro:76: q: 'Will my drawing be shared with suppliers?',
+src\pages\titanium-cnc-machining-services\index.astro:77: a: 'Not before a mutual NDA is in place. Drawings are reviewed internally first; supplier contact happens only after scope is confirmed.',
+src\pages\titanium-cnc-machining-services\index.astro:85: a: 'No. 5-axis complex surfaces sit outside the 3/4-axis scope of our qualified suppliers, so we decline them at review stage rather than quote them optimistically.',
+src\pages\titanium-cnc-machining-services\index.astro:93: description: `${CAPABILITIES.processes.join(' / ')} titanium machining coordinated from Baoji, China.`,
+src\pages\titanium-cnc-machining-services\index.astro:97: 'The titanium machining services we coordinate: 3/4-axis milling, engineering review, prototype to medium batch production, surface finishing, dual-source quotation and inspection coordination.',
+src\pages\titanium-cnc-machining-services\index.astro:222: <td class="text-ink-500">Only processes our qualified suppliers actually support are listed.</td>
+src\pages\titanium-cnc-machining-services\index.astro:240: <td class="text-ink-500">Supplier identities are never disclosed.</td>
+src\pages\titanium-cnc-machining-services\index.astro:298: The same drawing revision is quoted independently by two qualified suppliers in Baoji. We compare the
+src\pages\titanium-cnc-machining-services\index.astro:331: Your drawing is reviewed internally first. No supplier sees it before a mutual NDA is in place. After
+src\pages\titanium-cnc-machining-services\index.astro:446: suppliers, and we say so at review stage rather than after you have committed.

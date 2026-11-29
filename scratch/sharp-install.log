@@ -1,0 +1,13 @@
+
+added 2 packages, removed 21 packages, changed 1 package, and audited 208 packages in 36s
+
+73 packages are looking for funding
+  run `npm fund` for details
+
+5 vulnerabilities (2 moderate, 3 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+ResourceUnavailable: 设置控制台窗口标题时发生 Win32 内部错误 "管道的另一端上无任何进程。" 0xE9。请与 Microsoft 客户支持服务部门联系。

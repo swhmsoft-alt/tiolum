@@ -58,23 +58,23 @@ const serviceModules = [
   {
     id: 'finishing',
     heading: 'Surface Finishing',
-    body: 'Finishing is a separate processing step with its own supplier and its own record. It is quoted as a separate line so you can see exactly what is included in the machining scope and what is not.',
+    body: 'Finishing is a separate processing step with its own dedicated line and its own record. It is quoted as a separate line so you can see exactly what is included in the machining scope and what is not.',
     points: [...CAPABILITIES.finishing],
   },
 ] as const;
 
 const faqs = [
   {
-    q: 'Do you own a factory?',
-    a: 'No. We coordinate a qualified network of titanium CNC machining suppliers in Baoji, China, and manage engineering review, dual-source quotation, inspection coordination and export delivery.',
+    q: 'Do you own the plants that make my parts?',
+    a: 'No. Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji selected for the requirements of each project, and Titolum manages engineering review, dual-source quotation, quality documentation and export delivery as one accountable process.',
   },
   {
     q: 'What tolerance can you hold?',
     a: `Typically ${CAPABILITIES.tolerance}. Tolerance is confirmed per feature against your drawing before quoting.`,
   },
   {
-    q: 'Will my drawing be shared with suppliers?',
-    a: 'Not before a mutual NDA is in place. Drawings are reviewed internally first; supplier contact happens only after scope is confirmed.',
+    q: 'Will my drawing be shared with the manufacturing partners?',
+    a: 'Not before a mutual NDA is in place. Drawings are reviewed internally first; a partner receives the file only after scope is confirmed, and only as far as the agreed production scope requires.',
   },
   {
     q: 'Do you accept small batches?',
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: 'Can you do 5-axis machining?',
-    a: 'No. 5-axis complex surfaces sit outside the 3/4-axis scope of our qualified suppliers, so we decline them at review stage rather than quote them optimistically.',
+    a: 'No. 5-axis complex surfaces sit outside the 3/4-axis scope of our manufacturing partners, so we decline them at review stage rather than quote them optimistically.',
   },
 ] as const;
 
@@ -94,7 +94,7 @@ const jsonLd = [
     offerCatalog: {
       name: 'Titanium CNC machining service catalogue',
       description:
-        'The titanium machining services we coordinate: 3/4-axis milling, engineering review, prototype to medium batch production, surface finishing, dual-source quotation and inspection coordination.',
+        'The titanium machining services we run: 3/4-axis milling, engineering review, prototype to medium batch production, surface finishing, dual-source quotation and quality inspection.',
       items: serviceModules.map((module) => ({
         name: module.heading,
         description: module.body,
@@ -219,7 +219,7 @@ const jsonLd = [
             <tr>
               <th scope="row">Finishing</th>
               <td>{CAPABILITIES.finishing.join(', ')}</td>
-              <td class="text-ink-500">Only processes our qualified suppliers actually support are listed.</td>
+              <td class="text-ink-500">Only processes our manufacturing partners actually support are listed.</td>
             </tr>
             <tr>
               <th scope="row">Max part size</th>
@@ -237,7 +237,7 @@ const jsonLd = [
             <tr>
               <th scope="row">Supply chain</th>
               <td>{CAPABILITIES.supplyChain}</td>
-              <td class="text-ink-500">Supplier identities are never disclosed.</td>
+              <td class="text-ink-500">The plant that runs your order is named in the order confirmation.</td>
             </tr>
           </tbody>
         </table>
@@ -295,7 +295,7 @@ const jsonLd = [
         <div class="card p-6">
           <h3 class="text-lg text-ink-950">Dual-Source Quotation</h3>
           <p class="mt-3 text-sm leading-relaxed text-ink-600">
-            The same drawing revision is quoted independently by two qualified suppliers in Baoji. We compare the
+            The same drawing revision is quoted independently by two manufacturing partners in Baoji. We compare the
             process plan, the material source, the inspection capability and the lead time — not only the
             commercial terms — and merge the two into one offer you can compare against the market.
           </p>
@@ -328,7 +328,7 @@ const jsonLd = [
         <div class="card p-6">
           <h3 class="text-lg text-ink-950">IP Protection and Export Delivery</h3>
           <p class="mt-3 text-sm leading-relaxed text-ink-600">
-            Your drawing is reviewed internally first. No supplier sees it before a mutual NDA is in place. After
+            Your drawing is reviewed internally first. No plant sees it before a mutual NDA is in place. After
             production, the parts leave Baoji with export documents — commercial invoice, packing list, bill of
             lading, certificate of origin where it applies — and the drawing record is archived so a repeat order
             starts from a known-good specification.
@@ -443,7 +443,7 @@ const jsonLd = [
     <h2 class="text-2xl">What We Do Not Machine</h2>
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
       Declining honestly is part of the service. These requests are outside the 3/4-axis scope of our qualified
-      suppliers, and we say so at review stage rather than after you have committed.
+      manufacturing partners, and we say so at review stage rather than after you have committed.
     </p>
     <ul class="mt-6 flex flex-col gap-3">
       {

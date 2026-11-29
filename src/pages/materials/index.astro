@@ -18,7 +18,7 @@ import { PART_FAMILIES } from '../../lib/parts';
 import { GRADE_SELECTION_MATRIX, TITANIUM_GRADES } from '../../lib/materials';
 import { PAGE_FAQS } from '../../lib/faqs';
 import { breadcrumbSchema, faqSchema, itemListSchema, materialSchema } from '../../lib/schema';
-import IllustrativeImage from '../../components/IllustrativeImage.astro';
+import MediaImage from '../../components/MediaImage.astro';
 
 const title = 'Titanium Materials for CNC Machining: Grades 2–9';
 const description = 'Grade 2, 5, 7 and 9 titanium for CNC machined parts: properties, corrosion behaviour, machining notes and how to pick a grade.';
@@ -90,13 +90,15 @@ const gradeFamilyMap = TITANIUM_GRADES.map((grade) => ({
     </div>
   </section>
 
-  <!-- Illustrative rendering -->
-  <section class="container-page pt-14">
-    <IllustrativeImage
-      src="/img/material-grades.jpg"
-      alt="Illustrative rendering of four titanium sample discs with different surface finishes."
-      caption="Surface condition is one of the few things a buyer can judge by eye before drawing a grade. Everything else comes from the standard."
-      class="max-w-2xl"
+  <!-- 影像位 -->
+  <section class="container-page pt-14 grid gap-8 md:grid-cols-2">
+    <MediaImage
+      asset="grade-samples"
+      class="max-w-3xl"
+    />
+    <MediaImage
+      asset="surface-finish"
+      class="max-w-3xl"
     />
   </section>
 
@@ -106,7 +108,7 @@ const gradeFamilyMap = TITANIUM_GRADES.map((grade) => ({
     <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
       All four are supplied with a material certificate 3.1 (EN 10204) for the delivered batch, and all four are
       machined within {CAPABILITIES.processes.join(' and ')} at {CAPABILITIES.tolerance}. Batch sizes are{' '}
-      {CAPABILITIES.batchRange} and manufacturing time at the supplier is confirmed per order after drawing review.
+      {CAPABILITIES.batchRange} and manufacturing time at the plant is confirmed per order after drawing review.
       Parts outside our scope are declined at review stage, before any quotation.
     </p>
 

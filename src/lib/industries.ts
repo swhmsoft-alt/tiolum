@@ -52,7 +52,7 @@ export const INDUSTRY_PROFILES: IndustryProfile[] = [
       'A caliper that does not sit square because the mounting face lost flatness during machining',
       'Brake pad rub or rotor misalignment when the tab thickness drifts outside the clearance band',
       'Stress cracking at a sharp internal corner where the tab meets the frame interface',
-      'A dropped part that no longer fits because the interface drawing was interpreted differently by the previous supplier',
+      'A dropped part that no longer fits because the interface drawing was interpreted differently by the previous plant',
     ],
     priorityGradeSlugs: ['grade-5-ti-6al-4v', 'grade-2'],
     relatedFamilySlugs: ['brake-frame-parts', 'mounting-structural-components'],
@@ -70,7 +70,7 @@ export const INDUSTRY_PROFILES: IndustryProfile[] = [
     finishingNotes: [
       'As-machined or bead-blasted surfaces are common for frame hardware',
       'Passivation where the drawing specifies a corrosion-resistant finish for an exposed frame',
-      'Anodizing is proposed only where a qualified supplier supports it for the grade',
+      'Anodizing is proposed only where a qualified plant supports it for the grade',
     ],
     caseStudySlugs: [],
   },
@@ -150,7 +150,7 @@ export const INDUSTRY_PROFILES: IndustryProfile[] = [
     finishingNotes: [
       'Bead blasting is common to reach an even matte surface that will not hold deposits in the corners',
       'Passivation where the part is used as a wetted support',
-      'Anodizing is proposed only where a qualified supplier supports it for the grade',
+      'Anodizing is proposed only where a qualified plant supports it for the grade',
     ],
     caseStudySlugs: ['titanium-brackets-electroplating', 'titanium-shafts-bushings-electroplating'],
   },

@@ -83,7 +83,9 @@ const FACTS = {
   leadTime: /working days|lead time|manufacturing time/i,
   inspection: /first article inspection|\bFAI\b|dimensional (inspection )?report|material certificate/i,
   responseTime: /within (one|1) business day|engineering review|quotation/i,
-  supplierNetwork: /qualified\s+(supplier|network)/i,
+  /** 生产资源表述：必须说明生产由制造合作伙伴承担（供应商身份）。 */
+  manufacturingCluster:
+    /manufacturing\s+partners?|production\s+partners?|supplier\s+network|manufacturing\s+cluster|plant\s+cluster|qualified\s+[\w\s]{0,30}?(plants?|cluster)/i,
   sizeLimit: /\d+\s*[×x]\s*\d+|Ø\s?\d+|mm\b/i,
   scopeBoundary: /do not machine|outside (our|the) scope|decline|refer(red)? out/i,
 };
@@ -132,20 +134,119 @@ function roleOf(url) {
 /* ---------- ⑦ 实体一致性 / 证据链完整性（批次 4） ---------- */
 
 /**
- * 实体一致性 —— 页面表述与站点实体定义（BRAND + ENTITY_ROLE）是否冲突。
+ * 实体一致性 —— 页面表述与站点实体定义（brand.ts + entities.ts）是否冲突。
  *
- * 核心风险：把「供应商网络协调方」写成「自有工厂」。一旦出现，AI 选源时
- * 得到的实体画像自相矛盾，比缺信息更糟。因此命中即判硬问题。
+ * 站点身份：钛合金零部件供应商（Titanium components supplier）。
+ * 生产由宝鸡的制造合作伙伴承担；Titolum 负责工程评审、生产协调、
+ * 质量文件与交付，独自对最终交付结果负责。
+ *
+ * 检查原则（按语义主体判定，不是关键词黑名单）：
+ * - 允许：supplier / partner / network / coordinating 等描述真实供应链关系。
+ * - 禁止：声称 Titolum 自有工厂、自有设备、自有认证 —— 这与事实不符。
+ * - 认证按主体区分：写合作伙伴的认证可以，写 Titolum 自身的认证不行。
  */
-const ENTITY_CONFLICTS = [
-  [/\b(our|we)\s+(own\s+)?(factory|plant|workshop|machining shop)\b/i, '自称拥有自有工厂，与实体定位冲突'],
-  [/\bwe\s+are\s+a\s+(factory|manufacturer|machining\s+shop|producer)\b/i, '自称工厂/制造商，与实体定位冲突'],
-  [/\bin[- ]house\s+(factory|plant|machining|production)\b/i, '表述为自营生产，与实体定位冲突'],
-  [/\bour\s+(own\s+)?machines\b/i, '表述为自有设备，与供应商网络定位冲突'],
-  [/\bwe\s+(own\s+)?our\s+machines\b/i, '表述为自有设备，与供应商网络定位冲突'],
-  [/\bISO\s?9001\b|\bAS9100\b|\bNADCAP\b|\bIATF\s?16949\b|\bISO\s?13485\b/i, '出现未获验证的认证声明'],
+
+/** 禁止：把生产资产说成自有。 */
+const SELF_OWNED_CLAIMS = [
+  [/\bwe\s+(own|operate|run)\s+(our\s+own\s+)?(titanium\s+)?(plants?|factories|machining\s+cent(?:er|re)s?|workshops?)\b/i, '声称自有生产设施'],
+  [/\bour\s+own\s+(titanium\s+)?(plants?|factories|machining\s+cent(?:er|re)s?|workshops?)\b/i, '声称自有生产设施'],
+  [/\bwe\s+(own|operate)\s+(our\s+own\s+)?(machining\s+)?(equipment|machines|machine\s+tools)\b/i, '声称自有加工设备'],
+  [/\bour\s+own\s+(machining\s+)?(equipment|machines)\b/i, '声称自有加工设备'],
+  [/\bwe\s+are\s+a\s+(titanium\s+)?(machining\s+)?(manufacturer|factory|machining\s+shop|producer)\b/i, '自称制造商/工厂（本站为供应商身份）'],
+  [/\bwe\s+hold\s+and\s+operate\b/i, '声称控股并运营生产设施'],
+  [/\bwe\s+maintain\s+our\s+own\s+(plant|factory|machine)/i, '声称自有生产设施'],
+  [/\bour\s+(titanium\s+)?(plants|factories)\b/i, '声称自有生产设施'],
   [/\bTitanium\s+CNC\s+Machining\s+(Co\.|Ltd|Limited|Inc|Inc\.|Corporation)\b/i, '出现与本站品牌不同的实体名'],
 ];
+
+/** 认证名 —— 出现本身不违规，判定主体后才决定。 */
+const CERTIFICATION_NAMES =
+  /\bISO\s?9001\b|\bISO\s?13485\b|\bAS\s?9100[0-9A-Z]*\b|\bNADCAP\b|\bIATF\s?16949\b/i;
+
+/**
+ * 描述合作伙伴/供应商的归属词 —— 说明主体不是 Titolum。
+ * 不含 plant：单独出现 plant 时主体可能仍是本方（"our plant"），
+ * 归属由就近原则在 attributeSubject() 中判定。
+ */
+const PARTNER_ATTRIBUTION =
+  /\b(partners?|suppliers?|shops?|subcontract(?:ors?|ing)?|manufacturing\s+partner|contract\s+manufacturer)\b/i;
+
+/** 描述 Titolum 自身的归属词 —— 说明主体是本站。 */
+const SELF_ATTRIBUTION =
+  /\b(we|our|us|titolum|this\s+company|the\s+company)\b/i;
+
+/**
+ * 认证声明主体判定 —— 按认证短语"就近归属"判定，而不是看整句里有没有
+ * we/our。
+ *
+ * 反例（整句法会误判）：
+ *   "Our manufacturing partners operate ISO 9001-certified facilities."
+ *   句中有 Our，但认证实际修饰的是合作伙伴。
+ *   "All titanium suppliers in our network hold ISO 9001 certification."
+ *   句中有 our，但主语是 suppliers，认证属于合作方。
+ *
+ * 做法：
+ * - 合作方归属词（partner/supplier/plant/shop…）一律作为主体候选；
+ * - 本方归属词分强（句首主语 We/Our/Titolum）与弱（句中的 our network 等
+ *   介词短语内的 our）两类，弱归属不参与"谁离认证短语更近"的竞争，
+ *   只在没有合作方候选时才生效 —— 否则 "in our network" 会被误当成本方认证；
+ * - 有合作方候选时，比"最近的强归属"与"最近的合作方"谁离认证短语更近；
+ * - 都找不到归属 → 主体不明，报错（宁可漏放也不误判为已验证）。
+ */
+function attributeSubject(sentence, certIndex) {
+  const leading = /^\W*(we|our|us|titolum|this\s+company|the\s+company)\b/i.test(sentence);
+
+  const scan = (re) => {
+    const r = new RegExp(re.source, 'gi');
+    const hits = [];
+    let m;
+    while ((m = r.exec(sentence)) !== null) hits.push(m.index);
+    return hits;
+  };
+
+  const partnerHits = scan(PARTNER_ATTRIBUTION);
+  const selfHits = scan(SELF_ATTRIBUTION);
+
+  const strongSelf = selfHits.filter((i) => leading && i <= 2);
+  const weakSelf = selfHits.filter((i) => !strongSelf.includes(i));
+
+  const nearest = (arr) => (arr.length ? Math.min(...arr.map((i) => Math.abs(i - certIndex))) : Infinity);
+
+  const pDist = nearest(partnerHits);
+  const sDist = nearest(strongSelf);
+
+  if (pDist !== Infinity && (sDist === Infinity || pDist <= sDist)) return 'partner';
+  if (sDist !== Infinity) return 'self';
+  if (partnerHits.length) return 'partner';
+  if (weakSelf.length) return 'self';
+  return 'unknown';
+}
+
+function checkCertificationAttribution(text) {
+  const issues = [];
+  const sentences = text.split(/(?<=[.!?;])\s+/);
+  for (const sentence of sentences) {
+    const re = new RegExp(CERTIFICATION_NAMES.source, 'gi');
+    let m;
+    while ((m = re.exec(sentence)) !== null) {
+      const subject = attributeSubject(sentence, m.index);
+      if (subject === 'partner') continue;
+      if (subject === 'self') {
+        issues.push('认证声明主体为本方（未获验证）');
+      } else {
+        issues.push('认证声明主体不明确（须写明属于合作伙伴还是 Titolum）');
+      }
+    }
+  }
+  return issues;
+}
+
+function checkEntityConsistency(text) {
+  const issues = [];
+  for (const [re, msg] of SELF_OWNED_CLAIMS) if (re.test(text)) issues.push(msg);
+  issues.push(...checkCertificationAttribution(text));
+  return [...new Set(issues)];
+}
 
 /**
  * 证据链完整性 —— 关键页必须说清「证据 / 交付时机 / 核验方式」三要素。
@@ -174,12 +275,6 @@ const EVIDENCE_CRITICAL_PAGES = new Set([
   '/how-it-works/',
   '/titanium-cnc-machining-services/',
 ]);
-
-function checkEntityConsistency(text) {
-  const issues = [];
-  for (const [re, msg] of ENTITY_CONFLICTS) if (re.test(text)) issues.push(msg);
-  return [...new Set(issues)];
-}
 
 function checkEvidenceChain(text, url) {
   if (!EVIDENCE_CRITICAL_PAGES.has(url)) return [];
@@ -302,7 +397,7 @@ const TARGET_KEYWORDS = {
   '/quality/': ['quality', 'inspection'],
   '/how-it-works/': ['process', 'workflow', 'how'],
   '/contact/': ['contact'],
-  '/about/': ['about', 'supplier', 'network'],
+  '/about/': ['about', 'titanium', 'supplier'],
   '/parts/': ['part', 'titanium', 'machin'],
   '/case-studies/': ['case', 'stud'],
   '/': ['titanium', 'cnc', 'machin'],
@@ -329,7 +424,7 @@ const FACT_LABEL = {
   leadTime: '交期',
   inspection: '检验文件',
   responseTime: '报价响应时效',
-  supplierNetwork: '供应商网络表述',
+  manufacturingCluster: '生产资源表述',
   sizeLimit: '尺寸边界',
   scopeBoundary: '能力边界',
 };
@@ -499,10 +594,11 @@ function checkPage(file, sitemapPaths) {
     ? fs.existsSync(path.join(DIST, new URL(ogImage).pathname.replace(/^\//, '')))
     : false;
   if (!ogOk) issues.push('og:image 文件不存在');
-  if (!facts.supplierNetwork) issues.push('未表述 qualified supplier network');
+  if (!facts.manufacturingCluster)
+    issues.push('未表述生产资源口径（生产由制造合作伙伴承担，Titolum 负责评审与交付）');
 
   const s5 =
-    (valid > 0 ? 5 : 0) + (hasBreadcrumb ? 4 : 0) + (ogOk ? 3 : 0) + (facts.supplierNetwork ? 3 : 0);
+    (valid > 0 ? 5 : 0) + (hasBreadcrumb ? 4 : 0) + (ogOk ? 3 : 0) + (facts.manufacturingCluster ? 3 : 0);
 
   /* ⑥ 商业转化 10 */
   const hasCta = /Upload Drawing|Request Quote|Request a Quote/i.test(text);

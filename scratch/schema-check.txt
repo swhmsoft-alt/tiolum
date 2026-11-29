@@ -1,0 +1,6 @@
+types=Organization,ProfessionalService
+desc=Titolum is a titanium components supplier based in Baoji, China. Production is carried out by manufacturing partners selected for the requirements of each project. Titolum manages engineering review, dual-source quotation, quality documentation, export delivery and the customer relationship as one accountable process.
+slogan=Titanium components supplied from Baoji — engineering review, quality documentation and delivery managed by one company
+hasOfferCatalog=true
+legalName=(none)
+knowsAbout=3 项

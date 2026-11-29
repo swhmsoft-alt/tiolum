@@ -1,0 +1,6 @@
+
+> titolum-site@0.1.0 audit:geo
+> node scripts/audit-geo.mjs
+
+checked=44 hardFail=1
+  ! /about/ 实体一致性 :: description 183 字符，超出 155 | 出现 price 措辞（需确认不含金额） | 声称自有生产设施 | 认证声明主体为本方（未获验证）

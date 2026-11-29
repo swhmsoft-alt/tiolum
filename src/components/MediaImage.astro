@@ -1,0 +1,60 @@
+---
+/**
+ * MediaImage.astro — 影像位组件
+ *
+ * 用途：站点所有影像位的统一渲染。优先加载 WebP，回退 JPEG；
+ * 图注描述画面代表什么，不做来源推断。
+ *
+ * 绑定机制：页面只传 `asset`（资产 id），alt 与图注一律从
+ * `src/lib/media.ts` 的资产清单读取，页面不得自行书写，
+ * 否则图注与清单会漂移。清单同时声明该图绑定的内容模块
+ * （零件族 / 材料牌号 / 行业 / 流程环节）。
+ *
+ * 资源清单与生成流程见 docs/影像资产清单.md。
+ */
+import { getMediaAsset } from '../lib/media';
+
+interface Props {
+  /** 资产 id，见 src/lib/media.ts 的 MEDIA_ASSETS。 */
+  asset: string;
+  /** 覆盖高度类名。 */
+  class?: string;
+}
+
+const { asset: assetId, class: className = '' } = Astro.props;
+const asset = getMediaAsset(assetId);
+const src = `/img/${asset.file}`;
+const webpSrc = src.replace(/\.jpg$/, '.webp');
+---
+
+<figure class={`media-figure ${className}`}>
+  <picture>
+    <source srcset={webpSrc} type="image/webp" />
+    <img src={src} alt={asset.alt} loading="lazy" decoding="async" class="media-img" />
+  </picture>
+  <figcaption class="media-caption">{asset.caption}</figcaption>
+</figure>
+
+<style>
+  .media-figure {
+    margin: 0;
+    border: 1px solid var(--color-ink-200);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--color-ink-50);
+  }
+
+  .media-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .media-caption {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-ink-600);
+    border-top: 1px solid var(--color-ink-200);
+  }
+</style>

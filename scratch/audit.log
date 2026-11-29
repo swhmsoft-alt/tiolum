@@ -1,0 +1,5 @@
+
+> titolum-site@0.1.0 audit:geo
+> node scripts/audit-geo.mjs
+
+checked=44 hardFail=0

@@ -81,7 +81,7 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
     finishingNotes: [
       'Passivation after machining restores the oxide layer disturbed by the cutting process',
       'Bead blasting with glass or ceramic media gives a uniform matte surface without iron contamination',
-      'Anodizing is proposed only where a qualified supplier supports it for this grade',
+      'Anodizing is proposed only where a qualified plant supports it for this grade',
     ],
     relatedFamilySlugs: [
       'blocks-housings-manifolds',
@@ -130,7 +130,7 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
     finishingNotes: [
       'Passivation is standard for wetted or chemically exposed parts',
       'Bead blasting before cosmetic finishing, using non-ferrous media only',
-      'Anodizing is proposed only where a qualified supplier supports it for this grade',
+      'Anodizing is proposed only where a qualified plant supports it for this grade',
     ],
     relatedFamilySlugs: [
       'mounting-structural-components',
@@ -230,7 +230,7 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
     finishingNotes: [
       'Passivation where the part is wetted or exposed to a corrosive atmosphere',
       'Bead blasting for a uniform matte surface before assembly',
-      'Anodizing is proposed only where a qualified supplier supports it for this grade',
+      'Anodizing is proposed only where a qualified plant supports it for this grade',
     ],
     relatedFamilySlugs: [
       'tooling-fixtures-end-effectors',

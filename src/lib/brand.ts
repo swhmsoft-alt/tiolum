@@ -13,11 +13,15 @@ export const BRAND = {
   domain: 'titaniumcncmachining.com',
   url: 'https://titaniumcncmachining.com',
   email: 'sales@titolum.com',
-  tagline: 'Drawing-based titanium CNC machining supply and engineering coordination',
+  tagline: 'Titanium components supplied from Baoji — engineering review, quality documentation and delivery managed by one company',
   description:
-    'Titolum coordinates a qualified network of titanium CNC machining suppliers in Baoji, China, and manages engineering review, dual-source quotation, quality inspection, export delivery and customer relationships.',
-  /** Phrase used everywhere instead of naming any factory. */
-  supplierNetwork: 'qualified supplier network',
+    'Titolum is a titanium components supplier based in Baoji, China. Production is carried out by manufacturing partners selected for the requirements of each project. Titolum manages engineering review, dual-source quotation, quality documentation, export delivery and the customer relationship as one accountable process.',
+  /**
+   * Phrase used everywhere the production capacity is referred to.
+   * Titolum does not own manufacturing facilities — production sits with the
+   * partners named here. Never upgrade this to a self-owned plant claim.
+   */
+  manufacturingCluster: 'manufacturing partners selected for each project',
   location: 'Baoji, China',
   serviceArea: 'Worldwide',
 } as const;

@@ -4,9 +4,11 @@ import { CAPABILITIES } from './capabilities';
 /**
  * JSON-LD builders.
  *
- * The entity describes itself as a coordinating service, never as a
- * manufacturer or factory. `legalName` is omitted while there is no
- * registered entity — an empty or invented legal name is worse than none.
+ * The entity describes itself as a titanium components supplier based in Baoji.
+ * Production is carried out by manufacturing partners; Titolum manages the
+ * engineering review, production coordination, quality documentation and
+ * delivery. `legalName` is omitted while there is no registered entity — an
+ * empty or invented legal name is worse than none.
  */
 
 const ORGANIZATION_ID = `${BRAND.url}/#organization`;
@@ -78,7 +80,7 @@ export function organizationSchema(): Record<string, unknown> {
           itemOffered: {
             '@type': 'Service',
             name: 'Quality inspection and documentation',
-            serviceType: 'Inspection coordination and quality documentation',
+            serviceType: 'Quality inspection and documentation',
             description: `${CAPABILITIES.inspection.join(', ')}.`,
             url: new URL('/quality/', `${BRAND.url}/`).toString(),
           },
@@ -105,7 +107,7 @@ export function webSiteSchema(): Record<string, unknown> {
  *
  * `serviceType` 与 `hasOfferCatalog` 是"服务轴"的语义核心：
  * 只声明我们真实提供的服务（3/4 轴钛合金铣削、工程评审、双源报价、
- * 质检协调、出口交付），不声明任何自有工厂或 5 轴能力。
+ * 质量检验、出口交付），不声明 5 轴能力。
  */
 export function serviceSchema(
   overrides: {

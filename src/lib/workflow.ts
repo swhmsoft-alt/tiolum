@@ -44,7 +44,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     weDo: [
       'Initial feasibility scan of the file before anything else happens',
       'File completeness check — a missing model or unreadable PDF is flagged the same day',
-      'NDA handling, if you requested one: the mutual NDA is sent before any supplier sees the file',
+      'NDA handling, if you requested one: the mutual NDA is sent before any plant sees the file',
     ],
     youReceive: [
       'Acknowledgement that the drawing is received and in review',
@@ -74,15 +74,15 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     n: 3,
-    stage: 'Supplier matching',
-    purpose: 'The approved drawing is routed to suppliers that can actually make it well.',
+    stage: 'Partner matching',
+    purpose: 'The approved drawing is routed to the manufacturing partners that can actually make it well.',
     youProvide: [
       'Your approval of the review result and the drawing revision',
       'Any change you want applied before the drawing is released',
     ],
     weDo: [
-      'Match the drawing to qualified suppliers with titanium milling experience on comparable parts',
-      'Check each supplier\'s inspection capability, material stock and current load against the requirement',
+      'Match the drawing to manufacturing partners with titanium milling experience on comparable parts',
+      'Check each partner\'s inspection capability, material stock and current load against the requirement',
       'Confirm which inspection documents are available for this part before any commercial terms are discussed',
     ],
     youReceive: [
@@ -100,9 +100,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
       'Any commercial constraint: packaging, marking, delivery location',
     ],
     weDo: [
-      'Request quotes independently from two qualified suppliers for the same drawing revision',
+      'Request quotes independently from two qualified manufacturing partners for the same drawing revision',
       'Compare process plan, tooling setup, material source, inspection capability and lead time — not commercial terms alone',
-      'Flag any supplier that cannot meet the inspection requirement instead of quietly dropping it',
+      'Flag any partner that cannot meet the inspection requirement instead of quietly dropping it',
       'Merge the two quotes into a single commercial offer',
     ],
     youReceive: [
@@ -122,7 +122,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
       'Shipping terms and payment terms',
     ],
     weDo: [
-      'Place the order with the selected supplier and reserve the production slot',
+      'Place the order with the selected plant and reserve the production slot',
       'Freeze the drawing revision, the inspection plan and the document list as the order reference',
       'Confirm the production schedule and the date the first article will be measured',
     ],
@@ -141,7 +141,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
       'Any corrective instruction issued during production',
     ],
     weDo: [
-      'Coordinate production with the supplier and track it against the schedule',
+      'Run production in the plant and track it against the schedule',
       'First article inspection on the first part, measured against the drawing',
       'Dimensional inspection across the batch, and confirmation of the surface finishing',
       'Pre-packing final check with packing photos taken',

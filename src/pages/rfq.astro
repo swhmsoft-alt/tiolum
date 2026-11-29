@@ -53,11 +53,11 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
         Send a drawing and get a manufacturability decision, not an auto-generated price
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        Send a 2D PDF or 3D STEP file. We review it internally before any supplier sees it, confirm whether it
+        Send a 2D PDF or 3D STEP file. We review it internally before any plant sees it, confirm whether it
         fits 3-axis / 4-axis scope, and reply within one business day.
       </p>
       <KeyTakeaway
-        body={`Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. We review the drawing internally first — no supplier sees it before a mutual NDA is in place, and if it falls outside 3/4-axis scope we say so instead of quoting it.`}
+        body={`Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. We review the drawing internally first — no plant sees it before a mutual NDA is in place, and if it falls outside 3/4-axis scope we say so instead of quoting it.`}
       />
     </div>
   </section>
@@ -68,7 +68,7 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
       <div>
         <!-- Three mandatory statements, verbatim from the content document. -->
         <ul class="flex flex-col gap-2.5 border-l-2 border-ti-500 bg-ti-50 px-5 py-4 text-sm leading-relaxed text-ink-700">
-          <li>Files are reviewed internally before any supplier sees them.</li>
+          <li>Files are reviewed internally before any plant sees them.</li>
           <li>We will confirm feasibility and scope before quoting.</li>
           <li>Complex parts outside 3/4-axis scope will be declined honestly.</li>
         </ul>
@@ -240,7 +240,7 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
               value="Yes"
             />
             <label class="text-sm leading-relaxed text-ink-700" for="nda">
-              Send me a mutual NDA before any supplier sees the drawing
+              Send me a mutual NDA before any plant sees the drawing
             </label>
           </div>
 
@@ -271,7 +271,7 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
             <li><span class="font-semibold text-ink-950">1.</span> We review the drawing internally.</li>
             <li>
               <span class="font-semibold text-ink-950">2.</span> If it fits our scope, we quote from two
-              qualified suppliers.
+              qualified manufacturing partners.
             </li>
             <li><span class="font-semibold text-ink-950">3.</span> If it does not, we tell you why — clearly and quickly.</li>
           </ol>

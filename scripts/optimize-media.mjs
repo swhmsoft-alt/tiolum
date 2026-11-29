@@ -1,0 +1,71 @@
+/**
+ * optimize-media.mjs — 压缩 public/img/ 下的影像资源
+ *
+ * 用途：对 MiniMax image-01 生成的原图做尺寸与体积约束：
+ *   1. 最长边限制到 1600 px（车间全景 1920，其余 1600）；
+ *   2. 输出 JPEG（质量自适应，目标 ≤ 200 KB）与 WebP（体积更小，页面优先加载）。
+ *
+ * 依赖：devDependency sharp。
+ * 用法：node scripts/optimize-media.mjs
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = path.join(ROOT, 'public', 'img');
+const TARGET_KB = 200;
+
+const MAX_WIDTH = {
+  'machining-floor.jpg': 1920,
+  'clamped-workpiece.jpg': 1600,
+  'cmm-inspection.jpg': 1600,
+  'surface-finish.jpg': 1600,
+  'packing-and-shipping.jpg': 1600,
+  'material-certificate.jpg': 1600,
+  'grade-samples.jpg': 1600,
+  'dual-source-review.jpg': 1600,
+};
+
+const files = fs.readdirSync(OUT_DIR).filter((f) => f.endsWith('.jpg'));
+
+/** 写回采用「临时文件 + rename」，避免 Windows 下直接覆盖源文件时的句柄占用错误。 */
+function writeAtomic(target, buf) {
+  const tmp = `${target}.tmp`;
+  fs.writeFileSync(tmp, buf);
+  fs.renameSync(tmp, target);
+}
+
+for (const file of files) {
+  const src = path.join(OUT_DIR, file);
+  const maxWidth = MAX_WIDTH[file] ?? 1600;
+  const original = fs.readFileSync(src);
+  const base = sharp(original).rotate();
+  const meta = await base.metadata();
+  const w = Math.min(meta.width ?? maxWidth, maxWidth);
+
+  let quality = 82;
+  let buf = await base.clone().resize({ width: w, withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toBuffer();
+  while (buf.length > TARGET_KB * 1024 && quality > 45) {
+    quality -= 6;
+    buf = await base
+      .clone()
+      .resize({ width: w, withoutEnlargement: true })
+      .jpeg({ quality, mozjpeg: true })
+      .toBuffer();
+  }
+  writeAtomic(src, buf);
+
+  const webp = await base
+    .clone()
+    .resize({ width: w, withoutEnlargement: true })
+    .webp({ quality: 72 })
+    .toBuffer();
+  writeAtomic(path.join(OUT_DIR, file.replace(/\.jpg$/, '.webp')), webp);
+
+  console.log(
+    `${file} ${meta.width}x${meta.height} -> ${w}px jpg=${(buf.length / 1024).toFixed(1)}KB q=${quality} webp=${(webp.length / 1024).toFixed(1)}KB`,
+  );
+}

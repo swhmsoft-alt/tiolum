@@ -225,7 +225,7 @@ export const PART_PRODUCTS: PartProduct[] = [
       'Bar stock for small bracket bodies where the outline fits the section',
     ],
     processNote:
-      'Flat and prismatic geometry suits 3-axis milling; multi-face patterns are handled by 4-axis indexing or repeat fixturing. Hole tapping and counterboring are in-house operations.',
+      'Flat and prismatic geometry suits 3-axis milling; multi-face patterns are handled by 4-axis indexing or repeat fixturing. Hole tapping and counterboring are part of the machining route at the supplier.',
     riskNote:
       'Geometry and procurement fit are confirmed. Whether the buyer specifies Grade 5 rather than aluminium or steel must be established before investment in a dedicated page.',
   },
@@ -560,7 +560,7 @@ export const PART_PRODUCTS: PartProduct[] = [
     toleranceFocus: [
       'Position of the connector cavity relative to the mounting-face hole pattern',
       'Flatness of the cover interface and the retaining ledge that holds the seal',
-      'Fit of the connector-specific features, since these are matched to a supplier series rather than free design',
+      'Fit of the connector-specific features, since these are matched to a product series rather than free design',
     ],
     inspectionFocus: [
       'Cavity dimensions and their position against the mounting datum',
@@ -573,7 +573,7 @@ export const PART_PRODUCTS: PartProduct[] = [
       'Near-net blank where the housing is a weldment with a machined interface only',
     ],
     processNote:
-      'Housings are available from titanium machining suppliers; thin walls and precision interfaces need review.',
+      'Housings are machined by our manufacturing partners; thin walls and precision interfaces need review.',
     riskNote:
       'The product boundary against sensor housings is not yet defined, so a separate page would blur two product categories.',
   },
@@ -796,7 +796,7 @@ export const PART_PRODUCTS: PartProduct[] = [
     purchasePath: 'maintenance-replacement',
     longTailKeywords: ['Titanium Milled Shafts', 'Titanium Shafts with Milled Flats or Keyways'],
     processNote:
-      'The shaft body is normally turned; milling is only one operation in the route. Without accepting turning coordination this is not a milling product.',
+      'The shaft body is normally turned; milling is only one operation in the route. Without accepting turning in the route this is not a milling product.',
     riskNote:
       'Excluded from the product library. It attracts inquiries beyond the confirmed process scope and would pull in tolerance, coaxiality and runout commitments that are not part of the current route.',
   },
@@ -1348,7 +1348,7 @@ export const INQUIRY_SCREENING_RULES: ScreeningRule[] = [
   },
   {
     item: 'Structural parts requiring special heat treatment or forging certification',
-    reason: 'May exceed the material and process capability of the current supplier network.',
+    reason: 'May exceed the material and process capability of our manufacturing partners.',
     action: 'engineering-review',
   },
 ];
@@ -1491,7 +1491,7 @@ export const PURCHASE_PATHS: PurchasePathEntry[] = [
     description: 'OEM equipment → repeat purchasing against the same drawing.',
     suitableProducts: 'Mounting blocks, manifold blocks, interface plates',
     keyQuestions:
-      'Is there annual demand, repeat batches, and any supplier qualification requirement?',
+      'Is there annual demand, repeat batches, and any qualification requirement you need us to meet?',
   },
   {
     path: 'maintenance-replacement',

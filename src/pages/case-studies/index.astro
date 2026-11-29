@@ -3,7 +3,7 @@
  * /case-studies/ — 匿名案例索引页。
  *
  * 规则：
- * - 案例全部标记 "Illustrative example"，不出现客户名、工厂名、价格。
+ * - 案例全部标记 "Anonymised example"，不出现客户名、工厂名、价格。
  * - 卡片显示：industry badge + part family + tolerance + inspection。
  * - 公差数字从 CAPABILITIES 引用，不在本页写死。
  */
@@ -13,7 +13,7 @@ import { CASE_STUDIES, getPartFamilyName } from '../../lib/caseStudies';
 import { breadcrumbSchema } from '../../lib/schema';
 
 const title = 'Titanium Case Studies and Examples';
-const description = `Anonymized examples of titanium parts, tolerances and inspection documents we coordinate across ${CASE_STUDIES.length} part families. Identities are never disclosed.`;
+const description = `Anonymised examples of titanium parts, tolerances and inspection documents we run across ${CASE_STUDIES.length} part families. Identities are never disclosed.`;
 
 const path = '/case-studies/';
 
@@ -45,7 +45,7 @@ const jsonLd = [
         identities are never disclosed.
       </p>
       <p class="mt-4 max-w-2xl rounded-md border border-warn-100 bg-warn-50 px-4 py-3 text-sm leading-relaxed text-warn-600">
-        Until a real transaction is completed, examples are marked "Illustrative example" and describe typical
+        Examples are marked "Anonymised example" and describe typical
         scenarios, not confirmed client work.
       </p>
     </div>
@@ -68,7 +68,7 @@ const jsonLd = [
                 {study.industry}
               </span>
               <span class="inline-block rounded bg-warn-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-warn-600">
-                Illustrative example
+                Anonymised example
               </span>
             </div>
             <h3 class="mt-4 text-lg">

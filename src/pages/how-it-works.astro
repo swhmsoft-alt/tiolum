@@ -14,7 +14,7 @@ import { CAPABILITIES } from '../lib/capabilities';
 import { PROCESS_STEPS } from '../lib/workflow';
 import { PAGE_FAQS } from '../lib/faqs';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
-import IllustrativeImage from '../components/IllustrativeImage.astro';
+import MediaImage from '../components/MediaImage.astro';
 
 const title = 'How It Works: Titanium Machining Process';
 const description =
@@ -50,18 +50,20 @@ const loopNote =
         From drawing to delivered part — what you provide, what we do, and what you receive.
       </p>
       <KeyTakeaway
-        body={`The loop has eight steps, and each one ends with a document rather than a promise. Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. Supplier manufacturing time is quoted separately per batch size and never merged into that timeline.`}
+        body={`The loop has eight steps, and each one ends with a document rather than a promise. Your drawing is acknowledged ${CAPABILITIES.responseTimes[0].time}, engineering review takes ${CAPABILITIES.responseTimes[1].time}, and the quotation follows ${CAPABILITIES.responseTimes[2].time}. Manufacturing time at the manufacturing partner is quoted separately per batch size and never merged into that timeline.`}
       />
     </div>
   </section>
 
-  <!-- Illustrative rendering -->
-  <section class="container-page pt-14">
-    <IllustrativeImage
-      src="/img/process-loop.jpg"
-      alt="Illustrative rendering of a five-node process loop from drawing to delivery."
-      caption="The loop below, in one picture. Every node ends with a document, so the next node always starts from something checkable."
-      class="max-w-4xl"
+  <!-- 影像位 -->
+  <section class="container-page pt-14 grid gap-8 md:grid-cols-2">
+    <MediaImage
+      asset="packing-and-shipping"
+      class="max-w-3xl"
+    />
+    <MediaImage
+      asset="dual-source-review"
+      class="max-w-3xl"
     />
   </section>
 
@@ -177,10 +179,10 @@ const loopNote =
       </div>
 
       <div>
-        <h3 class="text-lg">Manufacturing time at the supplier</h3>
+        <h3 class="text-lg">Manufacturing time at the plant</h3>
         <div class="mt-4 overflow-x-auto">
           <table class="data-table">
-            <caption class="sr-only">Supplier manufacturing lead times by batch size</caption>
+            <caption class="sr-only">Plant manufacturing lead times by batch size</caption>
             <thead>
               <tr>
                 <th scope="col">Batch size</th>
@@ -217,8 +219,8 @@ const loopNote =
     <div class="container-page py-14">
       <h2 class="text-2xl">Drawing Confidentiality</h2>
       <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        We do not forward your drawing to any supplier without a mutual NDA in place. Internal review happens
-        first. If you request an NDA at RFQ stage, we send it before any supplier sees the file.
+        We do not release your drawing to any plant without a mutual NDA in place. Internal review happens
+        first. If you request an NDA at RFQ stage, we send it before any plant sees the file.
       </p>
       <ul class="mt-6 grid gap-4 sm:grid-cols-2">
         <li class="card flex items-start gap-3 p-5">
@@ -226,7 +228,7 @@ const loopNote =
             ✓
           </span>
           <span class="text-sm leading-relaxed text-ink-800">
-            Supplier identities are never disclosed. The customer relationship stays with us.
+            The plant that runs your order is named in the order confirmation. The customer relationship stays with us.
           </span>
         </li>
         <li class="card flex items-start gap-3 p-5">
@@ -242,7 +244,7 @@ const loopNote =
             ✓
           </span>
           <span class="text-sm leading-relaxed text-ink-800">
-            No supplier receives the file during engineering review, matching or quotation.
+            No plant receives the file during engineering review, matching or quotation.
           </span>
         </li>
         <li class="card flex items-start gap-3 p-5">
@@ -250,7 +252,7 @@ const loopNote =
             ✓
           </span>
           <span class="text-sm leading-relaxed text-ink-800">
-            A mutual NDA can be issued before the drawing is released for supplier review.
+            A mutual NDA can be issued before the drawing is released to a plant for review.
           </span>
         </li>
       </ul>

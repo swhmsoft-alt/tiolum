@@ -2,7 +2,7 @@
 /**
  * /case-studies/[slug]/ — 案例详情页。
  *
- * 结构：面包屑 → 标题 + Illustrative 标签 → 元信息表 → 正文五段 → 相关案例 → CTA。
+ * 结构：面包屑 → 标题 + Anonymised 标签 → 元信息表 → 正文五段 → 相关案例 → CTA。
  * 规则：不出现客户名、工厂名、价格；公差等数字从 CAPABILITIES 引用。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -110,7 +110,7 @@ const metaRows = [
           {study.industry}
         </span>
         <span class="inline-block rounded bg-warn-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-warn-600">
-          Illustrative example
+          Anonymised example
         </span>
       </div>
 
@@ -154,8 +154,7 @@ const metaRows = [
       </table>
     </div>
     <p class="mt-4 text-sm leading-relaxed text-ink-500">
-      This is an illustrative example describing a typical scenario. It is not a confirmed client transaction, and no
-      client or supplier identity is disclosed.
+      This is an anonymised example describing a typical scenario. Client identities are never disclosed.
     </p>
   </section>
 

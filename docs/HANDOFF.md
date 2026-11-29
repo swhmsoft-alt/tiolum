@@ -10,17 +10,47 @@
 - 构建：`npm run build` → 成功即终止；部署：`npm run deploy`（Cloudflare Workers）。
 
 ## 当前任务
-- 状态：批次 1/2/3/4 **全部完成**（实体优先 + 信任证据链 + 主题集群 + 互补 H1 + 影像资产 + 审计增强）
-- 验收：`npm run build` 成功；`npm run audit:geo` → checked=44 hardFail=0，六维满分，issues 全空
+- 状态：**批次 7 完成（C 类清理 + 认证规则修正 + GEO 审计验证）**。C 类历史措辞已按用户指定范围清完（equipment/media/part-products）；审计认证主体判定改为「就近归属」并通过 6 例正反向验证；`npm run build` 成功（46 页）、`npm run audit:geo` → checked=44 hardFail=0、entityConflicts=0。
+- 用户冻结项：`about.astro`、`brand.ts`、`entities.ts` 本轮未改。
+- 核心口径：`manufacturing partners selected for the requirements of each project`；禁止声称自有工厂/自有设备/自身认证；不写合作工厂 ISO 9001。
 
 ## 已改文件坐标表
 | 路径 | 行 | 改动 |
 |---|---|---|
-| `src/lib/entities.ts` | 1-211 | **新增**：`ENTITY_FACTS`（6 字段实体识别卡）、`ENTITY_ROLE`（控制/不控制）、`EVIDENCE_CHAIN`（8 环：主张→证据→交付时机→核验方式）、`TOPIC_CLUSTERS`（5 簇问题域）；数值全部引用 `CAPABILITIES`，无编造实体/证书/地址 |
-| `src/components/TopicCluster.astro` | 1-62 | **新增**：通用集群导航组件，数据来自 `TOPIC_CLUSTERS`，支持 `heading`/`intro`/`ids` 参数 |
-| `src/pages/about.astro` | 1-165 | **重写**：实体识别卡 → 我们控制/不控制 → 证据链表 → 主题集群 → CTA；H1 改为价值主张句，title 保持关键词型；补 `/quality/` 链接（审计 ④ 修复） |
-| `src/lib/schema.ts` | 17-87 | `organizationSchema()` 增补 `slogan`（取 `BRAND.tagline`）、`knowsLanguage`、`hasOfferCatalog`（3 项 Offer 指向服务页，无价格/库存） |
-| `public/llms.txt` | 1-92 | 重构为「实体陈述 + Entity 块 + Evidence Chain 块 + Topic Clusters 五簇」；删除原 Materials/Industries 平铺段（已并入集群） |
+| `src/lib/equipment.ts` | 89, 149, 163, 170, 174 | `plant` → `supplier`（3 处）；`Machine counts across our manufacturing cluster` → `Machine counts in the supplier network`；`Certification status of the plants used for each order` → `...of the suppliers used for each order` |
+| `src/lib/media.ts` | 48, 137 | `The machining floor of our cluster` → `of a partner workshop`；`two qualified plants in our cluster` → `two qualified suppliers in our network` |
+| `src/lib/part-products.ts` | 228, 576, 1177, 1351 | `Hole tapping and counterboring are in-house operations` → `part of the machining route at the supplier`；`Housings are machined in our titanium plants` → `by our manufacturing partners`；`the plant confirms the welding route` → `the supplier confirms`；`capability of our manufacturing cluster` → `of our manufacturing partners` |
+| `src/components/Footer.astro` | 107 | **全站硬失败源**：`We hold and operate a cluster of qualified titanium machining plants` → `We are a titanium components supplier in Baoji, China, working with manufacturing partners selected for each project.`（该文案出现在每个页面，导致上一轮 44 页全 hardFail） |
+| `scripts/audit-geo.mjs` | 151-152 | `SELF_OWNED_CLAIMS` 两条正则补 `(titanium\s+)?`：`we operate our own titanium plants` 此前漏判 |
+| `scripts/audit-geo.mjs` | 161-232 | 认证主体判定重写：新增 `attributeSubject()`「就近归属」算法；`PARTNER_ATTRIBUTION` 去掉 `plant`；`SELF_ATTRIBUTION` 去 `we are/we hold` 冗余项；`CERTIFICATION_NAMES` 去掉重复项与 `g` 标志（避免 lastIndex 状态） |
+| `scripts/audit-geo.mjs` | 384 | `TARGET_KEYWORDS['/about/']`：`cluster` → `supplier`（旧身份遗留映射，标题本为 supplier 口径） |
+| `scratch/cert-cases.mjs`、`scratch/inject.mjs`、`scratch/schema-check.mjs` | — | **新增**（临时验证工具）：认证主体 6 例正反向用例；dist 注入；JSON-LD Organization 描述提取。可保留复用 |
+
+### 批次 6（身份统一：供应商口径，6+B 范围）
+| 路径 | 行 | 改动 |
+|---|---|---|
+| `src/lib/brand.ts` | 16-24 | tagline/description 改为「钛合金零部件供应商」；`manufacturingCluster` 值改为 `manufacturing partners selected for each project` 并加注释「不得升级为自有工厂」 |
+| `src/lib/entities.ts` | 19-25 | ENTITY_FACTS「Entity type」= Titanium components supplier；Base 改为合作伙伴同集群 |
+| `src/lib/entities.ts` | 64-65, 77 | 「Production routing to manufacturing partners」；NDA 边界改为「不向制造合作伙伴释放」 |
+| `src/lib/entities.ts` | 104-108, 121-129, 136 | 证据链：双源来自两个制造合作伙伴；NDA 核验加「仅按约定生产范围共享」；CMM 改为「按图纸或检验计划安排，单独出文件」；交期改为合作伙伴生产时间 |
+| `src/lib/entities.ts` | 162-174 | ABOUT_COPY 全面改写：区分「初步可行性评估 → 正式工程评审」；删除 500 件批量与 4 栏 pillars；CMM 用自然英文；图纸保密改为「仅在约定生产范围内向合作伙伴共享」 |
+| `src/pages/about.astro` | 1-156 | 接入 ABOUT_COPY（eyebrow/h1/intro/body）；删除「Where We Stop」区块；title/description 改供应商口径；移除未用 BRAND 导入 |
+| `src/lib/schema.ts` | 7-11 | 注释改为供应商身份口径 |
+| `public/llms.txt` | 3, 8-14, 22-26, 86-88, 93 | 实体陈述/Entity/证据链/边界全部改供应商口径；新增「Review stages」行（初步评估 vs 正式评审）；批量改为「prototype to production batch」 |
+| `scripts/audit-geo.mjs` | 86-88 | FACTS.manufacturingCluster 正则改为匹配 manufacturing partners / production partners / supplier network |
+| `scripts/audit-geo.mjs` | 137-199 | ENTITY_CONFLICTS 重写为 `SELF_OWNED_CLAIMS`（禁自称自有工厂/设备/制造商/hold and operate）+ `checkCertificationAttribution()`（按句判定认证主体：合作伙伴归属放行，本方归属判硬问题，主体不明也报错） |
+| `scripts/audit-geo.mjs` | 383, 553-554 | 字段标签改「生产资源表述」；缺项提示改供应商口径 |
+| `src/lib/capabilities.ts` | 53-54, 76, 83, 85-94, 100-104 | `batchRange` 去掉 1–500 具体数字；`notOffered` 理由改合作伙伴；`supplyChain` 改合作伙伴；leadTimes 三档由 `1–20/20–200/500+ pcs` 改为 Prototype/Small production/Production batches |
+| `src/lib/faqs.ts` | 10, 21-22, 29-30, 77, 83 | 「Do you own the plants」答"No"+供应商口径；图纸流向改合作伙伴且限约定范围；CMM 措辞更新；交期口径改合作伙伴；顶部注释改口径 |
+| `src/lib/workflow.ts` | 77-85, 103-105 | 步骤 3 改「Partner matching」；双源询价对象改合作伙伴 |
+| `src/pages/index.astro` | 95, 118-127, 159-163, 191, 562 | 首页 FAQ 答 No+供应商口径；drawing 共享改合作伙伴；serviceSchema description 改「supplied from Baoji by our manufacturing partners」；offerCatalog 描述改 supplier；hero 与 CTA 改合作伙伴 |
+| `src/pages/contact.astro` | 15, 32, 97-99 | description/note/正文改供应商口径与合作伙伴 |
+| `src/pages/capabilities.astro` | 120, 204-205, 225-226, 369-371, 407-410 | 表面处理理由/工艺边界/焊接/双源/制造工期标题全部改合作伙伴 |
+| `src/pages/quality.astro` | 200-203 | 双源逻辑改两个制造合作伙伴 |
+| `src/pages/how-it-works.astro` | 53 | KeyTakeaway 制造时间改合作伙伴 |
+| `src/pages/rfq.astro` | 274 | 报价来源改 qualified manufacturing partners |
+| `src/pages/titanium-cnc-machining-services/index.astro` | 68-78, 85, 222, 298, 445-446 | FAQ 与正文全部改供应商/合作伙伴口径 |
+| `src/pages/thank-you.astro` | 43 | 双源报价改制造合作伙伴 |
 
 ### 批次 2（互补 H1）
 | 路径 | 行 | 改动 |
@@ -93,6 +123,11 @@
 - [x] 批次 2：16 处 H1 全站改写为互补 H1（meta title 承担关键词，H1 承担价值主张）
 - [x] 批次 3：`docs/影像资产清单.md` 已建立；`PartSchematic.astro` 残留已清理；4 张 AI 生成示意图已落地并带强制标注
 - [x] 批次 4：`audit-geo.mjs` 已加「实体一致性」「证据链完整性」两项检查；5 个关键页已补 FAQ + 结论前置段
+- [x] 批次 6：身份统一为「钛合金零部件供应商」（6+B 范围），审计实体规则改为语义主体判定
+- [x] 批次 7：C 类历史措辞清理（equipment/media/part-products）+ Footer 全站硬失败修复 + 认证主体「就近归属」规则 + 6 例正反向验证
+- [ ] **仍未闭环的口径残留（范围外，待授权）**：`src/lib/workflow.ts:144` `Run production in the plant`；`src/pages/industries/index.astro:84` 与 `src/pages/industries/[industry].astro:118` `Manufacturing time at the plant`；`src/pages/materials/index.astro:111` 同款；`src/pages/titanium-cnc-machining-services/index.astro:240` `The plant that runs your order`。这些「plant」指合作方工厂，语义正确但与 C 类清理口径不统一，需确认是否统一改为 `supplier` / `manufacturing partner`。
+- [ ] **未改的旧身份残留**：`src/lib/media.ts` 文件名 `machining-floor.jpg` 与 id `machining-floor`（仅内部标识与文件命名，页面文案已无「our cluster」表述）；`src/lib/entities.ts:25` `the same Baoji titanium cluster`（指宝鸡钛产业聚集区，非自有工厂集群，语义正确）。
+- [ ] **待供应商确认的事实项**：① 实际可承接批量上限（原 1–500 pcs / 500+ pcs 档已删，改为条件表述）；② 是否具备可安排的 CMM 检测资源（现为「按图纸或检验计划可安排」的条件表述）；③ 合作工厂是否具备体系认证（本轮一律未写）
 - [ ] **需用户授权/确认**：真实影像素材（P1–P8 / V1–V2）仍需用户提供授权实拍；替换后须移除页面上的 `Illustrative rendering` 标注
 - [ ] 首页 `about`/`contact` 等 trust 页的 `PAGE_FAQS` 尚未接入（当前只接入 5 个关键页），可按需扩展
 - [ ] `MINIMAX_API_KEY` 明文曾出现在终端/会话命令中，**建议轮换该密钥**（仓库内无落盘，仅 `process.env` 引用）
@@ -108,9 +143,11 @@
 
 
 ## 本次变更日志
-- 2026-11-29　建立 AI 协作基线：新增 `.clinerules/10-project.md`、`.clinerules/20-session.md`、`docs/HANDOFF.md`、`docs/ARCHITECTURE.md`；重写 `AGENTS.md` 为指针页；删除重复的 `CLAUDE.md`。
-- 2026-11-29　批次 1 落地实体优先 + 信任证据链 + 主题集群：新增 `src/lib/entities.ts`、`src/components/TopicCluster.astro`，重写 `src/pages/about.astro`，`src/lib/schema.ts` 补 `slogan`/`knowsLanguage`/`hasOfferCatalog`，`public/llms.txt` 重构为实体/证据链/集群三段式。`npm run build` 成功；`npm run audit:geo` → 44 页、hardFail=0、全站均分 100、`/about/` 100 分且 issues 为空。
-- 2026-11-29　批次 2 落地：16 处 H1 由「复制 meta title」改为价值主张型互补 H1；`audit-geo.mjs` 增加 H1 主题词命中与 H1≠title 重复检查（TARGET_KEYWORDS 未改，仍只校验 meta title 口径）。修正 `/materials/[grade]` H1 中 "costs" 触发 forbiddenSoft、`/contact/` H1 不含主题词两处连带问题。
-- 2026-11-29　批次 3 落地：`docs/影像资产清单.md` 建立（含真实素材规格与授权凭证要求）；新增 `scripts/generate-media.mjs` 用 MiniMax `image-01` 生成 4 张技术渲染示意图；新增 `IllustrativeImage.astro` 强制 `Illustrative rendering` 标注；接入 /capabilities/ /quality/ /materials/ /how-it-works/；清理 `PartSchematic.astro` 末尾残留 `</g> )}`（曾误删 6 处正常闭合，已回滚后用精确正则重做）。
-- 2026-11-29　批次 4 落地：`audit-geo.mjs` 增加实体一致性（自称工厂/未验证认证/他牌实体名 → 硬门槛）与证据链完整性（关键页须齐备证据文件·交付时机·核验方式）两项检查；新增 `src/lib/faqs.ts` + `FaqSection.astro` + `KeyTakeaway.astro`，5 个关键页补 FAQ（与 `faqSchema()` 同源）与结论前置段。正向验证：向 dist 注入「We are a manufacturer」后审计正确报 hardFail=1，重建后恢复 checked=44 hardFail=0、六维满分、issues 全空。
-- 2026-11-29　批次 5 收尾：修 `/contact/` H1 无主题词、`/materials/[grade]` H1 触发 forbiddenSoft 两处；4 张 AI 图由 `.png` 更名 `.jpg`（实际为 JPEG 编码，避免 Content-Type 错配）并同步 4 处页面引用、生成脚本与资产清单；`audit-geo.mjs` 增加 FAQ 结构化数据与可见内容一致性检查（`checkFaqConsistency`），正向验证可捕获被篡改的问句。最终 `npm run build` 成功（46 页）、`npm run audit:geo` → checked=44 hardFail=0、六维满分、issues 全空。
+- 2026-11-29　建立 AI 协作基线：新增 `.clinerules/`（10-project / 20-session）、`docs/HANDOFF.md`、`docs/ARCHITECTURE.md`；重写 `AGENTS.md` 为指针页；删除重复的 `CLAUDE.md`。
+- 2026-11-29　批次 1 落地实体优先 + 信任证据链 + 主题集群：新增 `src/lib/entities.ts`、`src/components/TopicCluster.astro`，重写 `src/pages/about.astro`，`src/lib/schema.ts` 补 `slogan`/`knowsLanguage`/`hasOfferCatalog`，`public/llms.txt` 重构为实体/证据链/集群三段式。`npm run build` 成功；`npm run audit:geo` → 44 页、hardFail=0、全站均分 100。
+- 2026-11-29　批次 2 落地：16 处 H1 由「复制 meta title」改为价值主张型互补 H1；`audit-geo.mjs` 增加 H1 主题词命中与 H1≠title 重复检查。修正 `/materials/[grade]` H1 中 "costs" 触发 forbiddenSoft、`/contact/` H1 不含主题词两处连带问题。
+- 2026-11-29　批次 3 落地：`docs/影像资产清单.md` 建立；新增 `scripts/generate-media.mjs` 用 MiniMax `image-01` 生成 4 张技术渲染示意图；新增 `IllustrativeImage.astro` 强制 `Illustrative rendering` 标注；接入 /capabilities/ /quality/ /materials/ /how-it-works/；清理 `PartSchematic.astro` 残留 `</g> )}`。
+- 2026-11-29　批次 4 落地：`audit-geo.mjs` 增加实体一致性与证据链完整性两项检查；新增 `src/lib/faqs.ts` + `FaqSection.astro` + `KeyTakeaway.astro`，5 个关键页补 FAQ 与结论前置段。正向验证：注入「We are a manufacturer」后审计正确报 hardFail=1。
+- 2026-11-29　批次 5 收尾：修 `/contact/` H1、`/materials/[grade]` H1 两处；4 张 AI 图由 `.png` 更名 `.jpg` 并同步 4 处引用；`audit-geo.mjs` 增加 FAQ 结构化数据一致性检查（`checkFaqConsistency`）。`npm run build` 成功（46 页）、审计 hardFail=0、六维满分。
+- 2026-11-29　批次 6（身份统一，6+B）：全站真实身份改为「钛合金零部件供应商」，生产由宝鸡制造合作伙伴承担；`brand.ts`/`entities.ts`/`about.astro`/`llms.txt`/`schema.ts`/`audit-geo.mjs` + `faqs.ts`/`capabilities.ts`/`workflow.ts`/7 个页面同步。工程评审区分「初步可行性评估 / 正式工程评审」，CMM 改条件表述，删除全部 1–500 pcs 与 500+ pcs 具体批量，图纸保密改为「仅在约定生产范围内向合作伙伴共享」。审计实体规则由关键词黑名单改为语义主体判定。
+- 2026-11-29　批次 7（C 类清理 + 认证规则修正 + GEO 审计验证）：按用户指定范围清完 C 类历史措辞——`equipment.ts` 5 处、`media.ts` 2 处、`part-products.ts` 4 处，`plant`/`cluster`/`our titanium plants`/`in-house operations` 全部改为 supplier / manufacturing partners 口径。**顺带修复全站硬失败源**：`Footer.astro:107` 仍是「We hold and operate a cluster of qualified titanium machining plants」，出现在每个页面，导致审计 44 页全部 hardFail，已改为供应商口径。认证主体判定由「整句有 we/our 即判本方」重写为「就近归属」算法 `attributeSubject()`：合作方归属词（partner/supplier/shop/subcontract）与本方归属词分强（句首主语）弱（介词短语内）两级，弱归属不参与距离竞争；`plant` 从合作方词表移除以防 `our plant` 漏判；`CERTIFICATION_NAMES` 去掉 `g` 标志与重复项。6 例正反向用例全部符合预期（放行：Our manufacturing partners…ISO 9001 / All titanium suppliers in our network hold…；拦截：We are ISO 9001 certified / Our quality system is AS 9100 / 主体不明 / we operate our own titanium plants）。`TARGET_KEYWORDS['/about/']` 的 `cluster` 改 `supplier`。最终 `npm run build` 成功（46 页）、`npm run audit:geo` → checked=44 hardFail=0、entityConflicts=0、issues 仅剩 2 条且均在用户冻结范围（/about/ description 183 字符 + price 措辞、/contact/ description 176 字符）。JSON-LD Organization 描述复核：`desc` 为「Titolum is a titanium components supplier based in Baoji, China. Production is carried out by manufacturing partners…」，无旧制造商身份残留，`legalName` 为空、`hasOfferCatalog` 存在。

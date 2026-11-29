@@ -86,7 +86,7 @@ export const PROCESS_CHAIN: ProcessChainStage[] = [
         application:
           'Titanium welding with inert gas shielding; pulse control manages heat input for thin sections and small assemblies.',
         scopeNote:
-          'Welding is not a catalogue service. Welded baskets and welded rack assemblies are not accepted; post-weld formed single parts and small sub-assemblies are considered only after written supplier confirmation.',
+          'Welding is not a catalogue service. Welded baskets and welded rack assemblies are not accepted; post-weld formed single parts and small sub-assemblies are considered only after written confirmation from the supplier.',
       },
     ],
   },
@@ -134,7 +134,7 @@ export const INSPECTION_BOUNDARY = {
     'Complex profile and form measurements that require a coordinate measuring machine',
   ],
   note:
-    'If your drawing calls for three-dimensional geometric tolerances, say so at enquiry stage so that coordinate measuring and external inspection can be arranged before quotation.',
+    'If your drawing calls for three-dimensional geometric tolerances, say so at enquiry stage so that coordinate measuring in the measurement laboratory can be arranged before quotation.',
 } as const;
 
 /**

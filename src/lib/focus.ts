@@ -51,7 +51,7 @@ export const FOCUS = {
     'The interface part that decides whether a caliper bolts to the frame — machined to your drawing, reported feature by feature.',
   /** 英雄产品的关键特征。 */
   heroKeyFeatures: [
-    'Post mount interface machined to the drawing, not to a supplier catalogue',
+    'Post mount interface machined to the drawing, not to a stock catalogue',
     'Mounting faces machined flat and parallel to the stated datum',
     'Bolt holes positioned against the drawing datums, with tap or clearance holes as specified',
     'Corner relief and edge treatment that the drawing calls out, machined rather than left as cut',

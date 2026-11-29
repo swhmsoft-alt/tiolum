@@ -161,7 +161,7 @@ const FAMILY_COPY: Record<
     toleranceNote:
       'Cavity geometry, cover flatness and port position drive the tolerance discussion; deep-cavity distortion is reviewed with you before production.',
     finishingNote:
-      'Passivation is standard for wetted surfaces; anodizing is only proposed where a qualified supplier supports it.',
+      'Passivation is standard for wetted surfaces; anodizing is only proposed where a qualified plant supports it.',
   },
   'flanges-plates-interfaces': {
     title: 'Titanium Flanges, Plates & Interfaces',

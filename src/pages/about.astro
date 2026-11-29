@@ -2,82 +2,78 @@
 /**
  * /about/ — entity-first positioning page.
  *
- * Structure: entity identification card → what we control / what we are not →
- * evidence chain (claim → document → when → how you verify) → topic clusters →
- * CTA. No factory claims, no invented credentials, no client names.
+ * Structure: positioning copy (ABOUT_COPY) → entity identification card →
+ * what we run → evidence chain (claim → document → when → how you verify) →
+ * topic clusters → CTA. No invented credentials, no client names.
  *
- * The meta title carries the query terms ("about / supplier / network"); the
+ * Identity: titanium components supplier. Production sits with manufacturing
+ * partners; Titolum owns the review, the quality documentation and the delivery.
+ *
+ * The meta title carries the query terms ("about / titanium / supplier"); the
  * H1 carries the value proposition. They are complementary, not identical.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopicCluster from '../components/TopicCluster.astro';
-import { BRAND } from '../lib/brand';
 import { CAPABILITIES } from '../lib/capabilities';
-import { EVIDENCE_CHAIN, ENTITY_FACTS, ENTITY_ROLE } from '../lib/entities';
+import { ABOUT_COPY, EVIDENCE_CHAIN, ENTITY_FACTS, ENTITY_ROLE } from '../lib/entities';
 import { breadcrumbSchema, organizationSchema } from '../lib/schema';
 
-const title = 'About Our Titanium Supplier Network';
+const title = 'About Titolum: Titanium Components Supplier in Baoji, China';
 const description =
-  'Who we are: a titanium CNC machining supply and engineering coordination company in Baoji — entity facts, scope, and the document behind every claim.';
+  'Titolum is a titanium components supplier in Baoji, China — standard and drawing-based titanium parts, engineering review before quotation, and the documents that ship with the order.';
 
 const jsonLd = [
   organizationSchema(),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]),
 ];
 
-const { controls, notControls } = ENTITY_ROLE;
+const { controls } = ENTITY_ROLE;
 ---
 
 <BaseLayout title={title} description={description} path="/about/" jsonLd={jsonLd}>
   <!-- Page header -->
   <section class="border-b border-ink-200 bg-ink-50">
     <div class="container-page py-14">
-      <p class="eyebrow">About</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
-        We are not a factory. We are the audited process between your drawing and the delivered titanium part.
-      </h1>
+      <p class="eyebrow">{ABOUT_COPY.eyebrow}</p>
+      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">{ABOUT_COPY.h1}</h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        {BRAND.name} coordinates titanium CNC machining supply from {BRAND.location}. Every claim below
-        is tied to a document that ships with the order.
+        {ABOUT_COPY.intro}
       </p>
+    </div>
+  </section>
+
+  <!-- Body -->
+  <section class="container-page py-14">
+    <div class="flex flex-col gap-6">
+      {ABOUT_COPY.body.map((paragraph) => <p class="max-w-3xl leading-relaxed text-ink-700">{paragraph}</p>)}
     </div>
   </section>
 
   <!-- Entity identification card -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl md:text-3xl">Who We Are</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Six fields identify us. Nothing here is a marketing line — each one is drawn from our operating
-      scope and can be checked against the documents we issue.
-    </p>
-    <dl class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      {
-        ENTITY_FACTS.map((fact) => (
-          <div class="card p-6">
-            <dt class="text-[11px] font-bold uppercase tracking-wider text-ink-500">{fact.label}</dt>
-            <dd class="mt-2 text-base font-semibold leading-snug text-ink-950">{fact.value}</dd>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-600">{fact.note}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </section>
-
-  <!-- Positioning -->
   <section class="border-t border-ink-200 bg-ink-50">
     <div class="container-page py-14">
-      <p class="max-w-3xl text-lg leading-relaxed text-ink-800">
-        We coordinate a qualified network of titanium CNC machining suppliers in {BRAND.location}. We
-        control engineering review, dual-source quotation, inspection coordination, export delivery, and
-        the customer relationship. We do not own machining equipment — we own the process between your
-        drawing and the delivered part.
+      <h2 class="text-2xl md:text-3xl">Who We Are</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+        Six fields identify us. Nothing here is a marketing line — each one is drawn from our operating
+        scope and can be checked against the documents we issue.
       </p>
+      <dl class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {
+          ENTITY_FACTS.map((fact) => (
+            <div class="card p-6">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-ink-500">{fact.label}</dt>
+              <dd class="mt-2 text-base font-semibold leading-snug text-ink-950">{fact.value}</dd>
+              <dd class="mt-2 text-sm leading-relaxed text-ink-600">{fact.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
-  <!-- What we control -->
+  <!-- What we run -->
   <section class="container-page py-14">
-    <h2 class="text-2xl md:text-3xl">What We Control</h2>
+    <h2 class="text-2xl md:text-3xl">What We Run</h2>
     <ol class="mt-8 grid gap-5 md:grid-cols-2">
       {
         controls.map((item, index) => (
@@ -91,23 +87,6 @@ const { controls, notControls } = ENTITY_ROLE;
         ))
       }
     </ol>
-  </section>
-
-  <!-- What we are not -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl md:text-3xl">What We Are Not</h2>
-      <ul class="mt-6 flex flex-col gap-3">
-        {
-          notControls.map((item) => (
-            <li class="flex items-start gap-3 border-l-2 border-ink-300 bg-white px-4 py-3 text-sm leading-relaxed text-ink-700">
-              <span class="font-semibold text-ink-950">—</span>
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
   </section>
 
   <!-- Evidence chain -->
@@ -156,7 +135,7 @@ const { controls, notControls } = ENTITY_ROLE;
     <div class="container-page py-14">
       <h2 class="text-2xl text-white md:text-3xl">Start With a Drawing</h2>
       <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
-        Tell us what you need machined. We will confirm scope, then quote from two qualified suppliers.
+        Tell us what you need machined. We will confirm scope, then quote from two manufacturing partners.
         Machining scope is {CAPABILITIES.processes.join(' and ')}; parts outside that scope are declined in
         writing rather than quoted.
       </p>

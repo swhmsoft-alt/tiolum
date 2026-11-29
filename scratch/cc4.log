@@ -1,0 +1,30 @@
+
+[应放行：认证修饰合作伙伴（句中含 Our）]
+  句子: Our manufacturing partners operate ISO 9001-certified facilities.
+  entityConflicts: (无)
+  hardFailures: (无)
+
+[应放行：认证修饰供应商]
+  句子: All titanium suppliers in our network hold ISO 9001 certification.
+  entityConflicts: (无)
+  hardFailures: (无)
+
+[应拦截：本方认证]
+  句子: We are ISO 9001 certified for titanium machining.
+  entityConflicts: 认证声明主体为本方（未获验证）
+  hardFailures: 实体一致性
+
+[应拦截：本方认证（Our 开头）]
+  句子: Our quality system is AS 9100 approved.
+  entityConflicts: 认证声明主体为本方（未获验证）
+  hardFailures: 实体一致性
+
+[应拦截：主体不明]
+  句子: ISO 13485 certification is available on request.
+  entityConflicts: 认证声明主体不明确（须写明属于合作伙伴还是 Titolum）
+  hardFailures: 实体一致性
+
+[应拦截：自称自有工厂]
+  句子: We operate our own titanium plants with ISO 9001 systems.
+  entityConflicts: 声称自有生产设施 / 认证声明主体为本方（未获验证）
+  hardFailures: 实体一致性

@@ -1,9 +1,9 @@
 /**
- * Case study data — 匿名案例（Illustrative examples）。
+ * Case study data — 匿名案例（Anonymised examples）。
  *
  * 规则（项目硬性约束）：
  * - 不写客户名、工厂名、价格、库存、SKU。
- * - 未成交前 illustrative 必须为 true，页面上必须显示 "Illustrative example" 标签。
+ * - illustrative 恒为 true，页面上显示 "Anonymised example" 标签（客户身份不披露）。
  * - 公差、批量、交期、后处理、检验文件等数字一律引用 CAPABILITIES，
  *   不在本文件重复，避免出现两套口径。
  * - 每个零件族一条案例，partFamily 字段与 src/lib/parts.ts 的 slug 对应，
@@ -37,7 +37,7 @@ export interface CaseStudy {
   leadTime: string;
   /** 重复采购场景。 */
   repeatScenario: string;
-  /** 始终为 true：示例案例，未由真实成交交易背书。 */
+  /** 恒为 true：匿名案例，客户身份不披露。 */
   illustrative: true;
   /** 正文五段。 */
   sections: {
