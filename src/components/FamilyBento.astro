@@ -1,0 +1,97 @@
+---
+/**
+ * FamilyBento.astro — 零件族 Bento 网格
+ *
+ * 版面契约（与首页零件族段一一对应）：
+ * - 6 个零件族各占 1 格，桌面端 2 行 × 3 列满铺，无空洞；
+ * - 聚焦族那一格内嵌 `PartSchematic` 蓝图示意 + 英雄单品入口 ——
+ *   它是网格里唯一的视觉焦点，其余族为紧凑小格（名称 + 一句话 + 入口）；
+ * - 窄屏回落为 2 列 / 1 列。
+ *
+ * Props:
+ * - families：零件族数组（含 slug / name / shortDescription / title）
+ * - focusSlug：聚焦族 slug（落在带蓝图示意的那一格）
+ * - heroHref：英雄单品链接
+ * - heroLabel：英雄单品链接文案
+ */
+import PartSchematic from './PartSchematic.astro';
+
+interface Props {
+  families: {
+    slug: string;
+    name: string;
+    title: string;
+    shortDescription: string;
+  }[];
+  focusSlug: string;
+  heroHref: string;
+  heroLabel: string;
+}
+
+const { families, focusSlug, heroHref, heroLabel } = Astro.props;
+
+const focus = families.find((family) => family.slug === focusSlug);
+const others = families.filter((family) => family.slug !== focusSlug);
+---
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    focus && (
+      <div class="card flex flex-col p-5">
+        <p class="eyebrow">Focus family</p>
+        <h3 class="mt-2 text-lg font-bold text-ink-950">
+          <a
+            href={`/parts/${focus.slug}/`}
+            class="transition-colors hover:text-ti-700"
+          >
+            {focus.name}
+          </a>
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-600">{focus.shortDescription}</p>
+
+        <div class="mt-4 [&>figure]:m-0">
+          <PartSchematic slug={focus.slug} label={`Typical geometry of ${focus.name}`} />
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-200 pt-3 text-sm">
+          <a href={`/parts/${focus.slug}/`} class="font-semibold text-ti-700">
+            Open focus family →
+          </a>
+          <a
+            href={heroHref}
+            class="font-semibold text-ink-800 underline underline-offset-4 transition-colors hover:text-ti-700"
+          >
+            {heroLabel} →
+          </a>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    others.map((family) => (
+      <a
+        href={`/parts/${family.slug}/`}
+        class="card group flex flex-col p-5 transition-colors hover:border-ti-400"
+      >
+        <h3 class="text-base font-bold text-ink-950 transition-colors group-hover:text-ti-700">
+          {family.name}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-600">{family.shortDescription}</p>
+
+        <div class="mt-4 flex flex-1 items-center justify-center">
+          <PartSchematic
+            slug={family.slug}
+            label={`Typical geometry of ${family.name}`}
+            variant="compact"
+            class="w-full"
+          />
+        </div>
+
+        <span class="mt-4 border-t border-ink-200 pt-3 text-sm font-semibold text-ti-700">
+          Family details →
+        </span>
+      </a>
+    ))
+  }
+</div>

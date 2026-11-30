@@ -1,0 +1,64 @@
+---
+/**
+ * IndustryFailureCards.astro — 行业段（按失效模式组织）
+ *
+ * 版面契约：每个行业 = 一张服役场景图 + 一条「首要失效模式」+ 优先牌号 + 入口。
+ * 组织逻辑从「行业名罗列」换成「失效模式罗列」——
+ * 采购方带着的是失效场景，不是行业分类。
+ *
+ * Props:
+ * - industries：行业数组（slug / name / href / primaryFailure / otherFailures / priorityGrades / media）
+ */
+import MediaImage from './MediaImage.astro';
+
+interface Props {
+  industries: {
+    slug: string;
+    name: string;
+    href: string;
+    primaryFailure: string;
+    otherFailures: string[];
+    priorityGrades: string[];
+    media: string;
+  }[];
+}
+
+const { industries } = Astro.props;
+---
+
+<div class="grid gap-5 md:grid-cols-2">
+  {
+    industries.map((industry) => (
+      <article class="card flex flex-col overflow-hidden">
+        <MediaImage asset={industry.media} variant="banner" />
+        <div class="flex flex-1 flex-col p-6">
+          <p class="eyebrow">Primary failure mode</p>
+          <h3 class="mt-3 text-xl font-bold text-ink-950">
+            <a href={industry.href} class="transition-colors hover:text-ti-700">
+              {industry.name}
+            </a>
+          </h3>
+          <p class="mt-4 border-l-2 border-ti-600 pl-4 text-base leading-relaxed text-ink-900">
+            {industry.primaryFailure}
+          </p>
+          <dl class="mt-5 flex flex-col gap-2.5 text-sm">
+            <div class="flex gap-3">
+              <dt class="w-28 shrink-0 font-semibold text-ink-500">Priority grade</dt>
+              <dd class="text-ink-700">{industry.priorityGrades.join(' → ')}</dd>
+            </div>
+            <div class="flex gap-3">
+              <dt class="w-28 shrink-0 font-semibold text-ink-500">Also watched</dt>
+              <dd class="text-ink-700">{industry.otherFailures[0]}</dd>
+            </div>
+          </dl>
+          <a
+            href={industry.href}
+            class="mt-5 text-sm font-semibold text-ti-700 underline underline-offset-4"
+          >
+            Industry details →
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>

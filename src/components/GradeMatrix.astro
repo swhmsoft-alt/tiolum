@@ -1,0 +1,58 @@
+---
+/**
+ * GradeMatrix.astro — 牌号对照矩阵
+ *
+ * 版面契约：行 = 属性（口径说明写在行首），列 = 牌号。
+ * 四个牌号横向对照，取代「四张同质卡片」——
+ * 采购方关心的是「同一属性下各牌号差在哪」，不是四段互不相干的描述。
+ *
+ * Props:
+ * - grades：牌号数组（slug / name / designation）
+ * - rows：属性行数组（label / hint / values）
+ */
+interface Props {
+  grades: { slug: string; name: string; designation: string }[];
+  rows: { label: string; hint: string; values: readonly string[] }[];
+}
+
+const { grades, rows } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="data-table min-w-[46rem]">
+    <caption class="sr-only">Titanium grade comparison by property</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="w-56">Property</th>
+        {
+          grades.map((grade) => (
+            <th scope="col">
+              <a
+                href={`/materials/${grade.slug}/`}
+                class="block transition-colors hover:text-ti-700"
+              >
+                {grade.name}
+              </a>
+              <span class="mt-1 block text-xs font-normal text-ink-500">{grade.designation}</span>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row" class="align-top">
+              {row.label}
+              <span class="mt-1 block text-xs font-normal text-ink-500">{row.hint}</span>
+            </th>
+            {row.values.map((value) => (
+              <td class="align-top text-ink-700">{value}</td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

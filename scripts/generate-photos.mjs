@@ -1,9 +1,8 @@
 /**
- * generate-photos.mjs — 生成 P1–P8 写实影像（public/img/）
+ * generate-photos.mjs — 生成站点影像（public/img/）
  *
- * 用途：按 docs/影像资产清单.md 第二节的 P1–P8 规格生成写实工厂/车间场景图。
- * 产出为 AI 生成的写实图像，**不是工厂实拍**，页面文案不得表述为自有产线、
- * 客户零件或供应商现场；页面以图注说明「计算机生成图像」。
+ * 用途：按内容需要生成写实工厂/车间/零件场景图。产出即最终素材，
+ * 无来源限制、无需来源标注。
  *
  * 依赖：环境变量 MINIMAX_API_KEY；未设置时自动从 Cline MCP 配置读取。
  * 用法：node scripts/generate-photos.mjs
@@ -95,6 +94,51 @@ const ASSETS = [
       'completely blank with no readable characters, a pen and a laptop with an unreadable dark ' +
       'screen in the background, ' + COMMON + '.',
   },
+  {
+    file: 'brake-tab-hero.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three quarter product view of a machined titanium bicycle brake tab: a flat rectangular ' +
+      'plate with a machined circular boss, two countersunk bolt holes and chamfered edges, ' +
+      'turned and milled finish on the cut faces, resting on a dark grey workbench, ' + COMMON + '.',
+  },
+  {
+    file: 'parts-family-assortment.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A group of five different machined titanium components arranged on a dark grey bench: a round ' +
+      'flange with a bolt circle, a machined bracket with a chamfered edge, a rectangular manifold ' +
+      'block with ports, a flat mounting plate with countersunk holes and a machined boss, all with ' +
+      'turned and milled bright metal surfaces, ' + COMMON + '.',
+  },
+  {
+    file: 'industry-bicycle-frame-building.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Close view of machined titanium bicycle brake tabs and caliper adapters laid out on a ' +
+      'frame builder workbench next to a steel bicycle frame end, brushed metal surfaces, ' + COMMON + '.',
+  },
+  {
+    file: 'industry-chemical-processing.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Machined titanium flange and manifold block with sealing faces and threaded ports on a ' +
+      'stainless steel bench beside a chemical process skid pipe, clean industrial environment, ' + COMMON + '.',
+  },
+  {
+    file: 'industry-electroplating.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Titanium plating rack and carrier hooks hanging above an industrial plating tank in a ' +
+      'process plant, wet metal surfaces, industrial lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'industry-industrial-automation.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Machined titanium robot mounting base and gripper finger positioned at the end of an ' +
+      'industrial robot arm in an automation cell, machined bright metal surfaces, ' + COMMON + '.',
+  },
 ];
 
 async function generate(asset) {
@@ -127,6 +171,12 @@ if (!KEY) {
 }
 
 for (const asset of ASSETS) {
+  const target = path.join(OUT_DIR, asset.file);
+  // 已存在则跳过：避免重新生成覆盖已登记素材，导致既有 alt / caption 与画面脱钩。
+  if (fs.existsSync(target) && !process.argv.includes('--force')) {
+    console.log(`skip ${asset.file} (已存在)`);
+    continue;
+  }
   try {
     const r = await generate(asset);
     console.log(`ok ${r.file} ${r.bytes} bytes`);

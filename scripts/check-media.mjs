@@ -21,7 +21,8 @@ const src = fs.readFileSync(MEDIA_TS, 'utf8');
 
 /** 从 media.ts 中抽取资产条目（结构化程度足够，不引入 TS 编译链）。 */
 function parseAssets() {
-  const blocks = src.split(/\n  \{\n/).slice(1);
+  // 资产块以「换行 + 两空格 + {」分隔；兼容 CRLF 与 LF 两种行尾。
+  const blocks = src.split(/\r?\n  \{\r?\n/).slice(1);
   const assets = [];
   for (const block of blocks) {
     const id = block.match(/\n?\s*id: '([^']+)'/)?.[1];
@@ -51,7 +52,10 @@ for (const asset of assets) {
   }
 }
 
-const registered = new Set(assets.map((a) => a.file));
+// 登记集合必须同时包含 .jpg 与同名 .webp 变体，否则 WebP 会被误判为孤儿图。
+const registered = new Set(
+  assets.flatMap((a) => [a.file, a.file.replace(/\.jpg$/, '.webp')]),
+);
 if (fs.existsSync(IMG_DIR)) {
   for (const name of fs.readdirSync(IMG_DIR)) {
     if (!/\.(jpg|webp)$/.test(name)) continue;

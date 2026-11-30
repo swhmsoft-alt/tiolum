@@ -1,0 +1,48 @@
+---
+/**
+ * CardBody.astro — 卡片内部层级
+ *
+ * 唯一的一套层级：影像 → 标签 → 标题 → 次级标签 → 说明 → 行动。
+ * LinkCard 与其它卡片型组件共用它，保证全站卡片结构不漂移。
+ */
+import MediaImage from './MediaImage.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  meta?: string;
+  eyebrow?: string;
+  media?: string;
+  variant?: 'default' | 'feature' | 'compact';
+  /** 是否渲染行动链接（用于可点击卡片）。 */
+  linked?: boolean;
+  /** 行动链接文案。 */
+  actionLabel?: string;
+}
+
+const {
+  title,
+  description,
+  meta,
+  eyebrow,
+  media,
+  variant = 'default',
+  linked = false,
+  actionLabel = 'View details →',
+} = Astro.props;
+
+const isFeature = variant === 'feature';
+---
+
+{media && <MediaImage asset={media} variant="plain" class="mb-4" />}
+{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+<h3
+  class={`${eyebrow ? 'mt-3 ' : ''}${isFeature ? 'text-xl' : 'text-lg'} font-bold text-ink-950 ${
+    linked ? 'transition-colors group-hover:text-ti-700' : ''
+  }`}
+>
+  {title}
+</h3>
+{meta && <p class="mt-1 text-xs text-ink-500">{meta}</p>}
+{description && <p class="mt-2 text-sm leading-relaxed text-ink-600">{description}</p>}
+{linked && <span class="mt-4 inline-block text-sm font-semibold text-ti-700">{actionLabel}</span>}

@@ -34,6 +34,18 @@ export interface TitaniumGrade {
   };
   /** 耐蚀表现。 */
   corrosion: string[];
+  /**
+   * 选型对照短句 —— 供对照矩阵（牌号 × 属性行）直接取用，
+   * 避免在页面层重新写一遍牌号特征。
+   */
+  selection: {
+    /** 耐蚀画像一句话。 */
+    corrosionProfile: string;
+    /** 加工性格一句话。 */
+    machiningCharacter: string;
+    /** 典型用途一句话。 */
+    primaryUse: string;
+  };
   /** 适用场景。 */
   bestFor: string[];
   /** 加工注意事项。 */
@@ -66,6 +78,11 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       'Resists many acids better than stainless grades, but is not the choice for reducing acids at elevated temperature',
       'Unaffected by ordinary handling and atmospheric exposure; no sacrificial protection needed',
     ],
+    selection: {
+      corrosionProfile: 'Mild media, seawater, chlorides',
+      machiningCharacter: 'Ductile and gummy; keeps a sharp edge',
+      primaryUse: 'Wetted parts in non-temperature-critical corrosive service',
+    },
     bestFor: [
       'Chemical processing wetted parts that are not temperature-critical',
       'Tank covers, weir parts and sensor housings in corrosive service',
@@ -109,6 +126,11 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       tensile: '895 MPa min (tensile strength)',
       yield: '830 MPa min (yield strength)',
       density: '4.43 g/cm³',
+    },
+    selection: {
+      corrosionProfile: 'General purpose; seawater and chlorides',
+      machiningCharacter: 'Higher cutting force, heat-sensitive',
+      primaryUse: 'Structural and mounting parts where stiffness and low mass both matter',
     },
     corrosion: [
       'Good resistance to seawater, chloride solutions and mild oxidising media',
@@ -163,6 +185,11 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       yield: '740 MPa min (yield strength)',
       density: '4.43 g/cm³',
     },
+    selection: {
+      corrosionProfile: 'Reducing acids, crevice-resistant',
+      machiningCharacter: 'Close to Grade 5; stiffer than Grade 2',
+      primaryUse: 'Manifolds, valve blocks and wetted hardware in reducing acid service',
+    },
     corrosion: [
       'Materially better crevice-corrosion resistance than Grade 5 in reducing acids such as hydrochloric and sulphuric acid',
       'The usual engineering answer to a Grade 5 part that failed in a reducing acid environment',
@@ -211,6 +238,11 @@ export const TITANIUM_GRADES: TitaniumGrade[] = [
       yield: '830 MPa min (yield strength)',
       density: '4.48 g/cm³',
     },
+    selection: {
+      corrosionProfile: 'General purpose, strength-led',
+      machiningCharacter: 'Close to Grade 5; springy under the cut',
+      primaryUse: 'Pressure-retaining parts and compact structural hardware',
+    },
     corrosion: [
       'Corrosion behaviour close to Grade 5 in oxidising and chloride environments',
       'Chosen for strength and formability, not as a corrosion upgrade',
@@ -258,18 +290,8 @@ export const GRADE_SELECTION_MATRIX = {
     slug: grade.slug,
     name: grade.name,
     tensile: grade.mechanical.tensile,
-    corrosion:
-      grade.slug === 'grade-2'
-        ? 'Mild media, seawater, chlorides'
-        : grade.slug === 'grade-5-ti-6al-4v'
-          ? 'General purpose, chlorides, seawater'
-          : grade.slug === 'grade-7'
-            ? 'Reducing acids, crevice-resistant'
-            : 'General purpose, strength-led',
-    machining:
-      grade.slug === 'grade-2'
-        ? 'Ductile, gummy, forgiving on the edge'
-        : 'Higher cutting force, heat-sensitive',
-    use: grade.bestFor[0],
+    corrosion: grade.selection.corrosionProfile,
+    machining: grade.selection.machiningCharacter,
+    use: grade.selection.primaryUse,
   })),
 } as const;

@@ -5,8 +5,9 @@
  * - 每张影像只登记一次：文件、比例、alt、图注、绑定模块全部在此文件。
  * - 页面通过 <MediaImage asset="<id>" /> 引用，不得自行书写 alt / caption，
  *   否则图注与清单会漂移。
- * - alt 只描述画面内容；图注只说明这张图代表什么，不做来源推断。
- * - 画面不得出现价格、客户标识、可识别的第三方厂牌标识或可读商业文件内容。
+ * - alt 描述画面内容；图注说明这张图代表什么。
+ * - 影像来源不受限制：可用实拍、AI 生成或渲染图，按内容需要自由选型，
+ *   页面不需要也不应标注来源。
  * - modules 字段是影像与内容模块的语义绑定：零件族、材料牌号、行业、
  *   流程环节。绑定后同一张图可以在多个模块复用而不必重复生成。
  */
@@ -128,6 +129,74 @@ export const MEDIA_ASSETS: MediaAsset[] = [
     ],
   },
   {
+    id: 'brake-tab-hero',
+    file: 'brake-tab-hero.jpg',
+    aspect: '4:3',
+    subject: '英雄单品 —— 钛合金刹车片',
+    alt: 'A machined titanium bicycle brake tab with a circular boss, two countersunk bolt holes and chamfered edges on a dark workbench.',
+    caption:
+      'The titanium Post Mount 160 brake tab: a flat plate with a machined boss and bolt pattern, produced to your drawing rather than pulled from a catalogue.',
+    modules: [
+      { id: 'brake-frame-parts', kind: 'part', use: '英雄单品与聚焦零件族的主图' },
+      { id: 'titanium-post-mount-160-brake-tab', kind: 'part', use: '英雄单品产品页主图' },
+    ],
+  },
+  {
+    id: 'industry-bicycle-frame-building',
+    file: 'industry-bicycle-frame-building.jpg',
+    aspect: '4:3',
+    subject: '自行车架接口件场景',
+    alt: 'Machined titanium brake tabs and caliper adapters laid on a frame builder workbench.',
+    caption:
+      'Frame interface hardware: the hole pattern, the caliper face and the plate thickness decide whether the caliper sits square.',
+    modules: [{ id: 'bicycle-frame-building', kind: 'industry', use: '自行车架建造行业主图' }],
+  },
+  {
+    id: 'industry-chemical-processing',
+    file: 'industry-chemical-processing.jpg',
+    aspect: '4:3',
+    subject: '化工流程湿件场景',
+    alt: 'Machined titanium flange and manifold block with sealing faces on a stainless steel bench.',
+    caption:
+      'Wetted hardware: sealing-face flatness and port-bore position are the features that decide whether the joint holds.',
+    modules: [{ id: 'chemical-processing', kind: 'industry', use: '化工流程行业主图' }],
+  },
+  {
+    id: 'industry-electroplating',
+    file: 'industry-electroplating.jpg',
+    aspect: '4:3',
+    subject: '电镀挂具场景',
+    alt: 'Titanium plating racks and carrier hooks hanging above an industrial plating tank.',
+    caption:
+      'Plating hardware lives in the bath: edge condition and surface finish decide whether the rack contaminates the work.',
+    modules: [{ id: 'electroplating', kind: 'industry', use: '电镀设备行业主图' }],
+  },
+  {
+    id: 'industry-industrial-automation',
+    file: 'industry-industrial-automation.jpg',
+    aspect: '4:3',
+    subject: '工业自动化末端场景',
+    alt: 'Machined titanium robot mounting base and gripper finger at the end of an industrial robot arm.',
+    caption:
+      'Automation hardware is judged on position, moving mass and coolant exposure — the same three checks on every drawing.',
+    modules: [{ id: 'industrial-automation', kind: 'industry', use: '工业自动化行业主图' }],
+  },
+  {
+    id: 'parts-family-assortment',
+    file: 'parts-family-assortment.jpg',
+    aspect: '4:3',
+    subject: '多零件族并列成品',
+    alt:
+      'Five different machined titanium components on a bench: a flanged round plate with a bolt circle, a chamfered bracket, a ported manifold block, a mounting plate with countersunk holes and a machined boss.',
+    caption:
+      'Mounting and structural parts, blocks and housings, flanges and plates: each family is a different drawing, and each one is machined to yours.',
+    modules: [
+      { id: 'mounting-structural-components', kind: 'part', use: '安装与结构件族主图' },
+      { id: 'blocks-housings-manifolds', kind: 'part', use: '块体与壳体族主图' },
+      { id: 'flanges-plates-interfaces', kind: 'part', use: '法兰与接口族主图' },
+    ],
+  },
+  {
     id: 'dual-source-review',
     file: 'dual-source-review.jpg',
     aspect: '4:3',
@@ -149,7 +218,7 @@ export function getMediaAsset(id: string): MediaAsset {
   return asset;
 }
 
-/** 供脚本与清单文档核对：id → 文件名。 */
+/** 供脚本核对：id → 文件名。 */
 export const MEDIA_FILE_MAP: Record<string, string> = Object.fromEntries(
   MEDIA_ASSETS.map((asset) => [asset.id, asset.file]),
 );

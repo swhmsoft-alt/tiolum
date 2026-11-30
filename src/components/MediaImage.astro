@@ -19,20 +19,34 @@ interface Props {
   asset: string;
   /** 覆盖高度类名。 */
   class?: string;
+  /** 视觉变体：plain 去边框（分栏内裸图），card 固定高度裁切（卡片顶部主图），banner 更窄横幅图（行业卡），默认带边框与图注。 */
+  variant?: 'default' | 'plain' | 'card' | 'banner';
+  /** 图注附加类名（用于深底场景下调整图注文字颜色）。 */
+  captionClass?: string;
+  /** 是否显示内置图注（外部自备图注时关闭，避免双图注）。 */
+  showCaption?: boolean;
 }
 
-const { asset: assetId, class: className = '' } = Astro.props;
+const {
+  asset: assetId,
+  class: className = '',
+  variant = 'default',
+  captionClass = '',
+  showCaption = true,
+} = Astro.props;
 const asset = getMediaAsset(assetId);
 const src = `/img/${asset.file}`;
 const webpSrc = src.replace(/\.jpg$/, '.webp');
 ---
 
-<figure class={`media-figure ${className}`}>
+<figure class={`media-figure media-figure--${variant} ${className}`}>
   <picture>
     <source srcset={webpSrc} type="image/webp" />
     <img src={src} alt={asset.alt} loading="lazy" decoding="async" class="media-img" />
   </picture>
-  <figcaption class="media-caption">{asset.caption}</figcaption>
+  {
+    showCaption && <figcaption class={`media-caption ${captionClass}`}>{asset.caption}</figcaption>
+  }
 </figure>
 
 <style>
@@ -44,10 +58,51 @@ const webpSrc = src.replace(/\.jpg$/, '.webp');
     background-color: var(--color-ink-50);
   }
 
+  /* 分栏内的裸图：无外框，图片本身成为版面锚点。 */
+  .media-figure--plain {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
   .media-img {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  /* card 变体：卡片顶部主图，固定高度裁切 + 带分隔线的图注。 */
+  .media-figure--card {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .media-figure--card .media-img {
+    height: 13rem;
+    object-fit: cover;
+  }
+
+  /* banner 变体：窄横幅图（行业卡等），高度更小，把版面主导权交回文本。 */
+  .media-figure--banner {
+    border: 0;
+    border-bottom: 1px solid var(--color-ink-200);
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .media-figure--banner .media-img {
+    height: 9.5rem;
+    object-fit: cover;
+  }
+
+  .media-figure--banner .media-caption {
+    padding: 0.625rem 1.5rem;
+  }
+
+  .media-figure--card .media-caption {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--color-ink-200);
   }
 
   .media-caption {
@@ -56,5 +111,10 @@ const webpSrc = src.replace(/\.jpg$/, '.webp');
     line-height: 1.5;
     color: var(--color-ink-600);
     border-top: 1px solid var(--color-ink-200);
+  }
+
+  .media-figure--plain .media-caption {
+    padding: 0.75rem 0 0;
+    border-top: 0;
   }
 </style>

@@ -1,0 +1,78 @@
+---
+/**
+ * LinkCard.astro — 统一的可点击信息卡
+ *
+ * 用于消灭「H2 + 说明 + N 列同质卡片」的模板腔：所有卡片共用一套
+ * 内部层级（标签 → 标题 → 说明 → 行动），差别由 variant 表达，
+ * 而不是每个 section 各写一套结构。
+ *
+ * 外壳分两种：有 href 时是链接卡，无 href 时是静态信息卡；
+ * 两者共用 CardBody.astro，保证内部层级完全一致。
+ */
+import CardBody from './CardBody.astro';
+
+interface Props {
+  /** 卡片标题。 */
+  title: string;
+  /** 一句话说明。 */
+  description?: string;
+  /** 链接目标；不传则渲染为非链接卡。 */
+  href?: string;
+  /** 次级标签（牌号 / 行业 / 定位）。 */
+  meta?: string;
+  /** 上方标签。 */
+  eyebrow?: string;
+  /** 影像资产 id，见 src/lib/media.ts。 */
+  media?: string;
+  /** 视觉变体：default 标准卡，feature 大卡（可带图），compact 紧凑卡。 */
+  variant?: 'default' | 'feature' | 'compact';
+  /** 行动链接文案。 */
+  actionLabel?: string;
+}
+
+const {
+  title,
+  description,
+  href,
+  meta,
+  eyebrow,
+  media,
+  variant = 'default',
+  actionLabel = 'View details →',
+} = Astro.props;
+
+const isFeature = variant === 'feature';
+const isCompact = variant === 'compact';
+const padding = isFeature ? 'p-6' : isCompact ? 'p-4' : 'p-5';
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={`card group flex flex-col ${padding} transition-colors hover:border-ti-400`}
+    >
+      <CardBody
+        title={title}
+        description={description}
+        meta={meta}
+        eyebrow={eyebrow}
+        media={media}
+        variant={variant}
+        linked
+        actionLabel={actionLabel}
+      />
+    </a>
+  ) : (
+    <div class={`card flex flex-col ${padding}`}>
+      <CardBody
+        title={title}
+        description={description}
+        meta={meta}
+        eyebrow={eyebrow}
+        media={media}
+        variant={variant}
+      />
+    </div>
+  )
+}

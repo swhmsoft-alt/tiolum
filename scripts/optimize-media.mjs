@@ -27,9 +27,22 @@ const MAX_WIDTH = {
   'material-certificate.jpg': 1600,
   'grade-samples.jpg': 1600,
   'dual-source-review.jpg': 1600,
+  'brake-tab-hero.jpg': 1600,
+  'parts-family-assortment.jpg': 1600,
+  'industry-bicycle-frame-building.jpg': 1600,
+  'industry-chemical-processing.jpg': 1600,
+  'industry-electroplating.jpg': 1600,
+  'industry-industrial-automation.jpg': 1600,
 };
 
-const files = fs.readdirSync(OUT_DIR).filter((f) => f.endsWith('.jpg'));
+// 只处理指定文件（--only a.jpg,b.jpg），避免重压已优化的历史素材。
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice('--only='.length).split(',').map((s) => s.trim()) : null;
+
+const files = fs
+  .readdirSync(OUT_DIR)
+  .filter((f) => f.endsWith('.jpg'))
+  .filter((f) => !only || only.includes(f));
 
 /** 写回采用「临时文件 + rename」，避免 Windows 下直接覆盖源文件时的句柄占用错误。 */
 function writeAtomic(target, buf) {

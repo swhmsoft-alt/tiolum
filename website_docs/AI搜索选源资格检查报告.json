@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:57:36.400Z",
+  "generatedAt": "2026-11-30T15:10:55.101Z",
   "site": "https://titaniumcncmachining.com",
   "pagesChecked": 44,
   "nonIndexPages": [
@@ -679,7 +679,7 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 1578,
+      "words": 2197,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -692,7 +692,7 @@
         "responseTime": true,
         "manufacturingCluster": true,
         "sizeLimit": false,
-        "scopeBoundary": true
+        "scopeBoundary": false
       },
       "forbiddenHits": [],
       "forbiddenSoft": [],
@@ -1190,7 +1190,7 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 1286,
+      "words": 1293,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {

@@ -13,16 +13,23 @@ interface Props {
   /** 图形标题，供无障碍使用。 */
   label: string;
   class?: string;
+  /**
+   * 视觉变体：
+   * - default：完整示意 + 图注（独立出现时用）；
+   * - compact：仅示意本体，去掉重复图注（同一页面多处并列时用）。
+   */
+  variant?: 'default' | 'compact';
 }
 
-const { slug, label, class: className } = Astro.props;
+const { slug, label, class: className, variant = 'default' } = Astro.props;
+const isCompact = variant === 'compact';
 
 const stroke = '#2a3440';
 const accent = '#1d4f6b';
 const faint = '#8296a8';
 ---
 
-<figure class={`schematic ${className ?? ''}`}>
+<figure class={`schematic ${isCompact ? 'schematic--compact' : ''} ${className ?? ''}`}>
   <svg
     viewBox="0 0 400 260"
     role="img"
@@ -134,9 +141,13 @@ const faint = '#8296a8';
       </g>
     )}
   </svg>
-  <figcaption class="schematic-caption">
-    Typical geometry schematic — reference structure only, not a stock part.
-  </figcaption>
+    {
+    !isCompact && (
+      <figcaption class="schematic-caption">
+        Typical geometry schematic — reference structure only, not a stock part.
+      </figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -154,6 +165,21 @@ const faint = '#8296a8';
     width: 100%;
     height: auto;
     display: block;
+  }
+
+  /* 紧凑变体：用于并列小格，去掉内边距与底色，只保留示意本体。 */
+  .schematic--compact {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* 紧凑变体在卡片内按 viewBox 比例铺满宽度。 */
+  .schematic--compact .schematic-canvas {
+    width: 100%;
+    height: auto;
   }
 
   .schematic-caption {
