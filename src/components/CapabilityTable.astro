@@ -1,0 +1,42 @@
+---
+/**
+ * CapabilityTable.astro — 能力快照表
+ *
+ * 版面契约：Item / Specification / Boundary 三列 —— 规格与边界并排，
+ * 让「能做到什么」和「边界在哪」在同一行对齐读，不靠段落解释。
+ *
+ * Props:
+ * - rows：能力行数组（item / spec / boundary）
+ */
+interface Props {
+  rows: { item: string; spec: string; boundary: string }[];
+  /** 表格的无障碍标题。 */
+  caption?: string;
+}
+
+const { rows, caption = 'Titanium CNC machining capability snapshot' } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="data-table min-w-[46rem]">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="w-44 whitespace-normal">Item</th>
+        <th scope="col">Specification</th>
+        <th scope="col">Boundary</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row" class="align-top whitespace-normal">{row.item}</th>
+            <td class="align-top text-ink-700">{row.spec}</td>
+            <td class="align-top text-ink-600">{row.boundary}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

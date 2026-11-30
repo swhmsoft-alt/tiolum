@@ -9,16 +9,33 @@
  * - 力学性能为 ASTM B348 室温最小值（材料标准常数），不是能力承诺。
  * - 能力数字（公差/批量/检验/后处理）从 CAPABILITIES 引用。
  * - 不出现价格、库存、SKU、现货交期。
+ * - 版面骨架各段各异，底色节奏 深→白→灰→白→灰→白→灰→白→灰→深（相邻不重复）。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
-import KeyTakeaway from '../../components/KeyTakeaway.astro';
+import GradeMatrix from '../../components/GradeMatrix.astro';
+import GradeRows from '../../components/GradeRows.astro';
+import GradeFamilyMatrix from '../../components/GradeFamilyMatrix.astro';
+import GradeFocus from '../../components/GradeFocus.astro';
+import MachiningCharacterColumns from '../../components/MachiningCharacterColumns.astro';
+import MaterialsHero from '../../components/MaterialsHero.astro';
+import MaterialsCta from '../../components/MaterialsCta.astro';
+import ProcessTimeline from '../../components/ProcessTimeline.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import MediaImage from '../../components/MediaImage.astro';
 import { CAPABILITIES } from '../../lib/capabilities';
-import { PART_FAMILIES } from '../../lib/parts';
-import { GRADE_SELECTION_MATRIX, TITANIUM_GRADES } from '../../lib/materials';
+import { GRADE_MATRIX_COLUMNS, GRADE_MATRIX_ROWS, TITANIUM_GRADES } from '../../lib/materials';
+import {
+  GRADE_CONFIRM_STEPS,
+  GRADE_FAMILY_MATRIX,
+  GRADE_ROWS,
+  MATERIALS_CHARACTER_ROWS,
+  MATERIALS_FOCUS,
+  MATERIALS_METRICS,
+} from '../../lib/materials-hub';
 import { PAGE_FAQS } from '../../lib/faqs';
 import { breadcrumbSchema, faqSchema, itemListSchema, materialSchema } from '../../lib/schema';
-import MediaImage from '../../components/MediaImage.astro';
 
 const title = 'Titanium Materials for CNC Machining: Grades 2–9';
 const description = 'Grade 2, 5, 7 and 9 titanium for CNC machined parts: properties, corrosion behaviour, machining notes and how to pick a grade.';
@@ -49,277 +66,147 @@ const jsonLd = [
   faqSchema(faqs),
 ];
 
-/** 牌号 → 零件族反查表：哪个牌号常用于哪个族。 */
-const gradeFamilyMap = TITANIUM_GRADES.map((grade) => ({
-  grade,
-  families: grade.relatedFamilySlugs
-    .map((slug) => PART_FAMILIES.find((family) => family.slug === slug))
-    .filter((family) => family !== undefined),
-}));
 ---
 
 <BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
-  <!-- Header -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <p class="eyebrow">Materials</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
-        Four titanium grades, compared by how they behave in service and on the machine
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        The grade decides how a titanium part behaves in service and how it behaves on the machine. Four grades are
-        available. Here is what each one is good at, and where it fits.
-      </p>
-      <KeyTakeaway
-        body={`Four grades are available: ${CAPABILITIES.materials.join(', ')}. Choose by service environment, not by machinability — Grade 2 for corrosion resistance, Grade 5 for structural strength, Grade 7 for reducing acids, Grade 9 for pressure and cold-formed work. If the drawing already names a grade we machine it as drawn; if it does not, the engineering review proposes one and you confirm it before quotation.`}
-      />
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
-        >
-          Upload Drawing
-        </a>
-        <a
-          href="/titanium-cnc-machining-services/"
-          class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
-        >
-          Machining Services
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 影像位 -->
-  <section class="container-page pt-14 grid gap-8 md:grid-cols-2">
-    <MediaImage
-      asset="grade-samples"
-      class="max-w-3xl"
-    />
-    <MediaImage
-      asset="surface-finish"
-      class="max-w-3xl"
-    />
-  </section>
-
-  <!-- Grade cards -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl">The Four Available Grades</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      All four are supplied with a material certificate 3.1 (EN 10204) for the delivered batch, and all four are
-      machined within {CAPABILITIES.processes.join(' and ')} at {CAPABILITIES.tolerance}. Batch sizes are{' '}
-      {CAPABILITIES.batchRange} and manufacturing time at the plant is confirmed per order after drawing review.
-      Parts outside our milling route are still reviewed, and we tell you which route each one takes before any
-      quotation.
-    </p>
-
-    <div class="mt-8 grid gap-5 md:grid-cols-2">
-      {
-        TITANIUM_GRADES.map((grade) => (
-          <div class="card flex flex-col p-6">
-            <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">{grade.designation}</p>
-            <h3 class="mt-2 text-xl text-ink-950">
-              <a href={`/materials/${grade.slug}/`} class="transition-colors hover:text-ti-700">
-                {grade.name}
-              </a>
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-600">{grade.shortDescription}</p>
-
-            <dl class="mt-4 flex flex-col gap-2 text-sm">
-              <div class="flex gap-3">
-                <dt class="w-28 shrink-0 font-semibold text-ink-500">Tensile</dt>
-                <dd class="text-ink-700">{grade.mechanical.tensile}</dd>
-              </div>
-              <div class="flex gap-3">
-                <dt class="w-28 shrink-0 font-semibold text-ink-500">Yield</dt>
-                <dd class="text-ink-700">{grade.mechanical.yield}</dd>
-              </div>
-              <div class="flex gap-3">
-                <dt class="w-28 shrink-0 font-semibold text-ink-500">Density</dt>
-                <dd class="text-ink-700">{grade.mechanical.density}</dd>
-              </div>
-            </dl>
-
-            <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
-              {grade.bestFor.slice(0, 3).map((item) => (
-                <li class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                    ✓
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={`/materials/${grade.slug}/`}
-              class="mt-5 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
-            >
-              {grade.name} details →
-            </a>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Selection matrix -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">Grade Selection Matrix</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        A side-by-side view of the four grades. Tensile values are the ASTM B348 room-temperature minimums — the
-        material standard, not a Titolum production promise.
-      </p>
-
-      <div class="mt-8 overflow-x-auto">
-        <table class="data-table">
-          <caption class="sr-only">Titanium grade selection matrix</caption>
-          <thead>
-            <tr>
-              <th scope="col">Grade</th>
-              <th scope="col">Tensile strength</th>
-              <th scope="col">Corrosion profile</th>
-              <th scope="col">Machining character</th>
-              <th scope="col">Typical use</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              GRADE_SELECTION_MATRIX.rows.map((row) => (
-                <tr>
-                  <th scope="row">
-                    <a href={`/materials/${row.slug}/`} class="text-ti-700 underline underline-offset-2">
-                      {row.name}
-                    </a>
-                  </th>
-                  <td>{row.tensile}</td>
-                  <td>{row.corrosion}</td>
-                  <td>{row.machining}</td>
-                  <td class="text-ink-600">{row.use}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Grade to family mapping -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl">Which Grade for Which Part</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      The part geometry and the grade are chosen together. This is the short version of the mapping — open a grade
-      for the full machining and finishing notes, or open a part family for its tolerance and inspection drivers.
-    </p>
-
-    <div class="mt-8 flex flex-col gap-5">
-      {
-        gradeFamilyMap.map(({ grade, families }) => (
-          <div class="card p-6">
-            <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 class="text-lg text-ink-950">
-                <a href={`/materials/${grade.slug}/`} class="transition-colors hover:text-ti-700">
-                  {grade.name}
-                </a>
-              </h3>
-              <span class="text-xs text-ink-500">{grade.designation}</span>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-2">
-              {families.map((family) => (
-                <a
-                  href={`/parts/${family.slug}/`}
-                  class="rounded border border-ink-200 px-3 py-1.5 text-sm text-ink-700 transition-colors hover:border-ti-400 hover:text-ti-700"
-                >
-                  {family.name} →
-                </a>
-              ))}
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Service axis return -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">How the Grade Is Confirmed</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        We do not substitute a grade to simplify the order. The grade on your drawing is the grade that gets
-        ordered, and the certificate that travels with the parts is the certificate for that batch.
-      </p>
-
-      <div class="mt-8 grid gap-5 md:grid-cols-3">
-        <div class="card p-5">
-          <h3 class="text-lg text-ink-950">At Engineering Review</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
-            The grade on the drawing is checked against the service environment. If a cheaper grade would not survive
-            the stated medium, we say so before quotation instead of quietly changing the order.
-          </p>
-        </div>
-        <div class="card p-5">
-          <h3 class="text-lg text-ink-950">At Machining</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
-            Grade changes the cutting strategy: {CAPABILITIES.processes.join(' and ')} at {CAPABILITIES.tolerance},
-            with the coolant and tool discipline the alloy needs. Different grades are not run the same way.
-          </p>
-        </div>
-        <div class="card p-5">
-          <h3 class="text-lg text-ink-950">At Delivery</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
-            A material certificate 3.1 (EN 10204) accompanies the shipment, plus the dimensional inspection report
-            and the first article inspection report. Finishing is recorded where a surface treatment was applied.
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-        <a href="/parts/" class="font-semibold text-ti-700 underline underline-offset-4">
-          All part families →
-        </a>
-        <a href="/titanium-cnc-machining-services/" class="font-semibold text-ti-700 underline underline-offset-4">
-          Machining services →
-        </a>
-        <a href="/industries/" class="font-semibold text-ti-700 underline underline-offset-4">
-          Parts by industry →
-        </a>
-        <a href="/case-studies/" class="font-semibold text-ti-700 underline underline-offset-4">
-          Worked examples →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <FaqSection
-    items={faqs}
-    intro="Grade selection questions that come up before a titanium drawing is released to production."
+  <!-- 1 · Hero —— 深底非对称分栏 + 4 格指标带 -->
+  <MaterialsHero
+    eyebrow="Materials"
+    title="Four titanium grades, compared by how they behave in service and on the machine"
+    lead={`The grade decides how a titanium part behaves in service and how it behaves on the machine. ${CAPABILITIES.materials.length} grades are available: what each one is good at, and where it fits.`}
+    takeaway={`Choose by service environment, not by machinability — Grade 2 for corrosion resistance, Grade 5 for structural strength, Grade 7 for reducing acids, Grade 9 for pressure and cold-formed work. If the drawing already names a grade we machine it as drawn; if it does not, the engineering review proposes one and you confirm it before quotation.`}
+    media="mat-hero-grade-stock"
+    metrics={MATERIALS_METRICS}
+    secondary={{ label: 'Machining services', href: '/titanium-cnc-machining-services/' }}
   />
 
-  <!-- CTA -->
-  <section class="border-t border-ink-200 bg-ink-950">
-    <div class="container-page py-14">
-      <h2 class="text-2xl text-white">Send the Drawing and the Grade</h2>
-      <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
-        If the drawing already names a grade, we machine it as drawn. If it does not, the engineering review
-        proposes one against your service environment and you confirm it before quotation.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
-        >
-          Upload Drawing
-        </a>
-        <a
-          href="/contact/"
-          class="rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-        >
-          Talk to an Engineer
-        </a>
+  <!-- 2 · 牌号对照矩阵 —— 白底，属性行 × 牌号列 -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Comparison"
+        title="The Four Grades Side by Side"
+        intro="Tensile values are the ASTM B348 room-temperature minimums — the material standard, not a Titolum production promise."
+        action={{ label: 'All part families', href: '/parts/' }}
+      />
+      <div class="mt-8">
+        <GradeMatrix grades={GRADE_MATRIX_COLUMNS} rows={GRADE_MATRIX_ROWS} />
       </div>
     </div>
   </section>
+
+  <!-- 3 · 聚焦牌号 Grade 7 —— 灰底非对称分栏 -->
+  <section class="border-b border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead eyebrow="Focus grade" title="When Grade 5 Stops Being Enough" size="compact" />
+      <div class="mt-8">
+        <GradeFocus
+          grade={MATERIALS_FOCUS.grade}
+          previousName={MATERIALS_FOCUS.previous.name}
+          points={MATERIALS_FOCUS.points}
+          media="mat-focus-corrosion-part"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · 牌号速览条目行 —— 白底，版头右侧带样块影像 -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <SectionHead
+          eyebrow="The four grades"
+          title="What Each Grade Is Good At"
+          intro="One row per grade. Every grade is supplied with a material certificate 3.1 (EN 10204) for the delivered batch and machined within the same route."
+        />
+        <MediaImage asset="grade-samples" variant="plain" />
+      </div>
+      <GradeRows rows={GRADE_ROWS} />
+    </div>
+  </section>
+
+  <!-- 5 · 牌号 × 零件族矩阵 —— 灰底 -->
+  <section class="border-b border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Grade to part"
+        title="Which Grade for Which Part"
+        intro="The part geometry and the grade are chosen together. This is the short version of the mapping — open a grade for the full machining and finishing notes, or open a part family for its tolerance and inspection drivers."
+      />
+      <GradeFamilyMatrix families={GRADE_FAMILY_MATRIX.families} rows={GRADE_FAMILY_MATRIX.rows} />
+    </div>
+  </section>
+
+  <!-- 6 · 牌号确认流程 —— 白底，阶段推进 -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Confirmation"
+        title="How the Grade Is Confirmed"
+        intro="We do not substitute a grade to simplify the order. The grade on your drawing is the grade that gets ordered, and the certificate that travels with the parts is the certificate for that batch."
+      />
+      <div class="mt-10">
+        <ProcessTimeline steps={GRADE_CONFIRM_STEPS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · 加工性格分组 —— 灰底，右侧带表面处理影像 -->
+  <section class="border-b border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid items-start gap-10 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <SectionHead
+            eyebrow="On the machine"
+            title="What Each Grade Asks of the Cutting Edge"
+            intro="The grade changes the cutting strategy, the coolant discipline and the finishing route. These are the notes the machining partner works from."
+          />
+          <MachiningCharacterColumns rows={MATERIALS_CHARACTER_ROWS} />
+        </div>
+        <MediaImage asset="surface-finish" variant="plain" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · 相关入口 —— 白底 -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead eyebrow="Continue" title="Where to Go Next" size="compact" />
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <LinkCard
+          eyebrow="Parts"
+          title="All Part Families"
+          description="Each family is machined to your drawing rather than pulled from stock, with its own tolerance and inspection drivers."
+          href="/parts/"
+          variant="feature"
+          actionLabel="Browse part families →"
+        />
+        <LinkCard
+          eyebrow="Machining"
+          title="Titanium CNC Machining Services"
+          description="The route the grade is machined in: 3-axis and 4-axis milling, tolerance review, batch sizes and inspection documents."
+          href="/titanium-cnc-machining-services/"
+          actionLabel="View machining services →"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · FAQ —— 灰底两列折叠 -->
+  <FaqSection
+    items={faqs}
+    heading="Grade Selection Questions"
+    intro="Grade selection questions that come up before a titanium drawing is released to production."
+    variant="cards"
+    tone="gray"
+  />
+
+  <!-- 10 · CTA —— 深底非对称分栏 -->
+  <MaterialsCta
+    title="Send the Drawing and the Grade"
+    body="If the drawing already names a grade, we machine it as drawn. If it does not, the engineering review proposes one against your service environment and you confirm it before quotation."
+    media="mat-cta-drawing-review"
+    primary={{ label: 'Upload Drawing', href: '/rfq/' }}
+    secondary={{ label: 'Talk to an Engineer', href: '/contact/' }}
+  />
 </BaseLayout>

@@ -1,0 +1,32 @@
+---
+/**
+ * OtherRoutes.astro — 其他工艺路线（逐条「这类件怎么走」）
+ *
+ * 版面契约：横向条目行，左列工艺名 + 右侧处理方式，
+ * 行间用细分隔线断开。取代「一串同色左边框色块」的列表写法。
+ *
+ * Props:
+ * - routes：路线数组（item / reason）
+ */
+interface Props {
+  routes: { item: string; reason: string }[];
+}
+
+const { routes } = Astro.props;
+---
+
+<div class="border-t border-ink-200">
+  {
+    routes.map((route, index) => (
+      <div
+        class:list={[
+          'grid gap-2 py-5 md:grid-cols-[0.8fr_1.6fr] md:gap-10',
+          index > 0 && 'border-t border-ink-200',
+        ]}
+      >
+        <p class="font-semibold text-ink-950">{route.item}</p>
+        <p class="text-sm leading-relaxed text-ink-600">{route.reason}.</p>
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,71 @@
+---
+/**
+ * DualClock.astro — 两个时钟对照
+ *
+ * 版面契约：左「我们的响应」右「合作方生产时间」，两栏并置，
+ * 让「两个时钟从不合并」这件事由版面本身表达，而不是靠一句说明文字。
+ *
+ * Props:
+ * - response：我们的响应（title / lead / rows[{label, value}]）
+ * - production：生产时间（title / lead / rows[{label, value, note}] / addOn）
+ */
+interface Props {
+  response: {
+    title: string;
+    lead: string;
+    rows: { label: string; value: string }[];
+  };
+  production: {
+    title: string;
+    lead: string;
+    rows: { label: string; value: string; note?: string }[];
+    addOn?: string;
+  };
+}
+
+const { response, production } = Astro.props;
+---
+
+<div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+  <div>
+    <p class="eyebrow">Clock 01</p>
+    <h3 class="mt-2 text-xl font-bold text-ink-950 md:text-2xl">{response.title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-ink-600">{response.lead}</p>
+    <dl class="mt-6 flex flex-col gap-4">
+      {
+        response.rows.map((row) => (
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-ink-200 pb-3">
+            <dt class="text-sm font-semibold text-ink-950">{row.label}</dt>
+            <dd class="text-sm text-ink-700">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div>
+    <p class="eyebrow">Clock 02</p>
+    <h3 class="mt-2 text-xl font-bold text-ink-950 md:text-2xl">{production.title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-ink-600">{production.lead}</p>
+    <dl class="mt-6 flex flex-col gap-4">
+      {
+        production.rows.map((row) => (
+          <div class="border-b border-ink-200 pb-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6">
+              <dt class="text-sm font-semibold text-ink-950">{row.label}</dt>
+              <dd class="text-sm font-bold text-ti-700">{row.value}</dd>
+            </div>
+            {row.note && <dd class="mt-1 text-sm leading-relaxed text-ink-600">{row.note}</dd>}
+          </div>
+        ))
+      }
+    </dl>
+    {
+      production.addOn && (
+        <p class="mt-4 border-l-2 border-ti-400 pl-3 text-sm leading-relaxed text-ink-600">
+          {production.addOn}
+        </p>
+      )
+    }
+  </div>
+</div>

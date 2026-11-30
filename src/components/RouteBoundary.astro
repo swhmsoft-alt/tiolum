@@ -1,0 +1,50 @@
+---
+/**
+ * RouteBoundary.astro — 非铣削件的三条路线分组
+ *
+ * 版面契约：按「这类件怎么走」分三组展示（转介 / 联合路线 / 工程评审）。
+ * 骨架为横向路线行（Route Row）—— 左列是路线名与定位，右列是该路线覆盖的
+ * 条目，每条条目左竖线对齐；行与行之间用细分隔线断开。
+ * 不使用「三列同高卡片」，因为三组条目数量不等，同高拉伸必然在卡内留空洞。
+ *
+ * Props:
+ * - groups：路线组数组（id / title / lead / items[{item, reason}]）
+ */
+interface Props {
+  groups: {
+    id: string;
+    title: string;
+    lead: string;
+    items: { item: string; reason: string }[];
+  }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<div class="border-t border-ink-200">
+  {
+    groups.map((group, index) => (
+      <div
+        class:list={[
+          'grid gap-4 py-7 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12',
+          index > 0 && 'border-t border-ink-200',
+        ]}
+      >
+        <div>
+          <p class="eyebrow">Route {String(index + 1).padStart(2, '0')}</p>
+          <h3 class="mt-2 text-lg font-bold text-ink-950 md:text-xl">{group.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">{group.lead}</p>
+        </div>
+        <ul class="flex flex-col gap-4">
+          {group.items.map((entry) => (
+            <li class="border-l-2 border-ti-500 pl-4">
+              <p class="font-semibold text-ink-950">{entry.item}</p>
+              <p class="mt-1 text-sm leading-relaxed text-ink-600">{entry.reason}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

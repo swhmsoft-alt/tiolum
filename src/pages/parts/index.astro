@@ -10,23 +10,34 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CAPABILITIES } from '../../lib/capabilities';
 import { PART_FAMILIES } from '../../lib/parts';
-import { TITANIUM_GRADES } from '../../lib/materials';
-import { INDUSTRY_PROFILES } from '../../lib/industries';
 import {
-  getSeoCandidates,
+  PART_HUB_CAPABILITY_ROWS,
+  PART_HUB_FAMILY_ROWS,
+  PART_HUB_METRICS,
+  PART_HUB_SCENARIOS,
+} from '../../lib/parts-hub';
+import { GRADE_MATRIX_COLUMNS, GRADE_MATRIX_ROWS } from '../../lib/materials';
+import {
   getProductsByFamily,
   getProductUrl,
   isProductPage,
 } from '../../lib/part-products';
 import { breadcrumbSchema } from '../../lib/schema';
-import { FOCUS, FOCUS_FAMILY_PATH, HERO_PRODUCT_PATH } from '../../lib/focus';
+import { FOCUS, FOCUS_FAMILY_PATH, FOCUS_FAMILY_SLUG, HERO_PRODUCT_PATH } from '../../lib/focus';
+
+import PartsHero from '../../components/PartsHero.astro';
+import FocusFamily from '../../components/FocusFamily.astro';
+import FamilyBento from '../../components/FamilyBento.astro';
+import ProductRows from '../../components/ProductRows.astro';
+import IndustryScenarioCards from '../../components/IndustryScenarioCards.astro';
+import GradeMatrix from '../../components/GradeMatrix.astro';
+import CapabilityTable from '../../components/CapabilityTable.astro';
+import FamilyDrawingRows from '../../components/FamilyDrawingRows.astro';
+import MediaImage from '../../components/MediaImage.astro';
 
 const title = 'Custom Titanium CNC Machined Parts & Components | Titolum';
 const description =
   'Titanium CNC machined parts to your drawing in Grade 2, 5, 7 & 9. Brake & frame parts, flanges, manifolds and OEM parts, prototype to production batch.';
-
-/** 已独立建页的产品（建站处理方式为 product-page）。 */
-const PRODUCT_PAGES = getSeoCandidates().filter(isProductPage);
 
 const jsonLd = [
   breadcrumbSchema([
@@ -35,445 +46,251 @@ const jsonLd = [
   ]),
 ];
 
-const industries = [
-  {
-    name: 'Bicycle frame building',
-    need: 'Brake tabs, caliper adapters and dropouts that bolt square and hold their interface in service.',
-    families: ['brake-frame-parts', 'mounting-structural-components'],
-  },
-  {
-    name: 'Chemical processing',
-    need: 'Wetted connection hardware, housings and manifold parts that survive aggressive media.',
-    families: ['flanges-plates-interfaces', 'blocks-housings-manifolds', 'custom-mechanical-components'],
-  },
-  {
-    name: 'Electroplating equipment',
-    need: 'Immersed racks, carriers and wear parts that tolerate bath chemistry.',
-    families: ['mounting-structural-components', 'custom-mechanical-components', 'blocks-housings-manifolds'],
-  },
-  {
-    name: 'Industrial equipment',
-    need: 'Corrosion-exposed mounting, support and replacement components for machines in service.',
-    families: ['mounting-structural-components', 'custom-mechanical-components', 'tooling-fixtures-end-effectors'],
-  },
-  {
-    name: 'OEM equipment builders',
-    need: 'Revision-controlled components supplied against the OEM drawing and inspection record.',
-    families: ['custom-mechanical-components', 'flanges-plates-interfaces', 'mounting-structural-components'],
-  },
-  {
-    name: 'Maintenance and spares',
-    need: 'Obsolete or worn parts reproduced from an archived drawing or a physical sample.',
-    families: ['custom-mechanical-components', 'flanges-plates-interfaces', 'blocks-housings-manifolds'],
-  },
-] as const;
+/** 产品页段：按族分组，每族只列已独立建页的产品。 */
+const PRODUCT_ROWS = PART_FAMILIES.map((family) => ({
+  slug: family.slug,
+  name: family.name,
+  href: `/parts/${family.slug}/`,
+  description: family.shortDescription,
+  products: getProductsByFamily(family.slug)
+    .filter(isProductPage)
+    .map((product) => ({
+      nameEn: product.nameEn,
+      href: getProductUrl(product),
+      geometry: product.geometryFeatures[0],
+      buyers: product.buyers.join(' · '),
+    })),
+})).filter((family) => family.products.length > 0);
 
-const familyName = (slug: string) =>
-  PART_FAMILIES.find((family) => family.slug === slug)?.name ?? slug;
+/** 零件族 Bento 所需的族字段。 */
+const BENTO_FAMILIES = PART_FAMILIES.map((family) => ({
+  slug: family.slug,
+  name: family.name,
+  title: family.title,
+  shortDescription: family.shortDescription,
+}));
 ---
 
 <BaseLayout title={title} description={description} path="/parts/" jsonLd={jsonLd}>
-  <!-- Header -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <p class="eyebrow">Parts</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
-        Custom Titanium CNC Machined Parts in Grade 2, 5, 7 & 9
-      </h1>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-ink-600">
-        Precision-machined titanium components in Grade 2, Grade 5 (Ti-6Al-4V), Grade 7, and Grade 9—covering brake
-        and frame parts, flanges, housings, manifolds, tooling, and OEM hardware. From prototype quantities through to
-        production batches, with dual-source quoting, FAI verification, and EN 10204 3.1 material certs.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
-        >
-          Upload Drawing
-        </a>
-        <a
-          href="/capabilities/"
-          class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
-        >
-          Check Machining Capability
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- Hero -->
+  <PartsHero
+    eyebrow="Parts"
+    title="Custom Titanium CNC Machined Parts in Grade 2, 5, 7 & 9"
+    lead="Precision-machined titanium components — brake and frame parts, flanges, housings, manifolds, tooling and OEM hardware — produced against your drawing from prototype quantities through to production batches, with dual-source quoting, FAI verification and EN 10204 3.1 material certificates."
+    media="parts-hub-hero"
+    metrics={PART_HUB_METRICS}
+  />
 
   <!-- 聚焦类目 -->
-  <section class="container-page py-14">
-    <p class="eyebrow">Current Focus</p>
-    <h2 class="mt-3 max-w-3xl text-2xl md:text-3xl">{FOCUS.familyName}</h2>
-    <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">{FOCUS.familyLead}</p>
-
-    <div class="mt-8 grid gap-5 lg:grid-cols-3">
-      <div class="card p-6">
-        <h3 class="text-lg text-ink-950">Who buys it</h3>
-        <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
-          {
-            FOCUS.audience.map((item) => (
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                  ✓
-                </span>
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="card p-6">
-        <h3 class="text-lg text-ink-950">How it gets bought</h3>
-        <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
-          {
-            FOCUS.purchaseScenarios.map((item) => (
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                  ✓
-                </span>
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="card p-6">
-        <h3 class="text-lg text-ink-950">Why Grade 5</h3>
-        <p class="mt-3 text-sm leading-relaxed text-ink-600">{FOCUS.gradeRationale}</p>
-        <p class="mt-3 text-sm leading-relaxed text-ink-600">{FOCUS.whyDrawingBased}</p>
-      </div>
-    </div>
-
-    <div class="mt-8 rounded-lg border-l-4 border-ti-500 bg-ti-50 px-6 py-6">
-      <p class="text-xs font-semibold uppercase tracking-wider text-ti-700">Hero Product</p>
-      <h3 class="mt-2 text-xl text-ink-950">Titanium Post Mount 160 Brake Tab</h3>
-      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-700">{FOCUS.heroLead}</p>
-      <div class="mt-5 flex flex-wrap gap-3">
-        <a
-          href={HERO_PRODUCT_PATH}
-          class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
-        >
-          View the hero product →
-        </a>
-        <a
-          href={FOCUS_FAMILY_PATH}
-          class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
-        >
-          Open the focus family →
-        </a>
-      </div>
-    </div>
-
-    <p class="mt-6 text-sm leading-relaxed text-ink-500">
-      The remaining families below are the demand radar: real orders from the same buyers, reviewed against the
-      drawing in the same way.
-    </p>
+  <section class="container-page py-14 md:py-20">
+    <FocusFamily
+      familyName={FOCUS.familyName}
+      lead={FOCUS.familyLead}
+      audience={FOCUS.audience}
+      purchaseScenarios={FOCUS.purchaseScenarios}
+      gradeRationale={FOCUS.gradeRationale}
+      whyDrawingBased={FOCUS.whyDrawingBased}
+      heroTitle="Titanium Post Mount 160 Brake Tab"
+      heroLead={FOCUS.heroLead}
+      heroKeyFeatures={FOCUS.heroKeyFeatures}
+      heroMedia="brake-tab-hero"
+      heroHref={HERO_PRODUCT_PATH}
+      familyHref={FOCUS_FAMILY_PATH}
+    />
+    <p class="mt-8 max-w-3xl text-sm leading-relaxed text-ink-500">{FOCUS.radarNote}</p>
   </section>
 
   <!-- Part families -->
   <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">Part Families</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      These are machining families, not product catalogue entries. Every part in them is produced against your
-      drawing — there is no off-the-shelf stock list behind this page.
-    </p>
+    <div class="container-page py-14 md:py-20">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Part families</p>
+        <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+          Six machining families, each defined by geometry rather than catalogue
+        </h2>
+        <p class="mt-3 leading-relaxed text-ink-600">
+          These are machining families, not product catalogue entries. Every part in them is produced against your
+          drawing — there is no off-the-shelf stock list behind this page.
+        </p>
+      </div>
 
-    <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {
-        PART_FAMILIES.map((family) => {
-          const familyProducts = getProductsByFamily(family.slug).filter(
-            (item) => item.reviewStatus !== 'excluded'
-          );
-          const familyProductPages = familyProducts.filter(isProductPage);
-          return (
-            <div class="card flex flex-col p-5">
-              <a href={`/parts/${family.slug}/`} class="group">
-                <h3 class="text-lg text-ink-950 transition-colors group-hover:text-ti-700">
-                  {family.name}
-                </h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-600">{family.shortDescription}</p>
-                <p class="mt-3 text-sm text-ink-500">Typical: {family.referenceStructure[0]}</p>
-                {familyProducts.length > 0 && (
-                  <p class="mt-3 text-sm text-ink-500">
-                    {familyProducts.length} part{familyProducts.length === 1 ? '' : 's'} in this family
-                  </p>
-                )}
-                <span class="mt-4 inline-block text-sm font-semibold text-ti-700">View part family →</span>
-              </a>
-
-              {familyProductPages.length > 0 && (
-                <div class="mt-5 border-t border-ink-200 pt-4">
-                  <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">Product pages</p>
-                  <ul class="mt-2 flex flex-col gap-1.5">
-                    {familyProductPages.map((product) => (
-                      <li>
-                        <a
-                          href={getProductUrl(product)}
-                          class="text-sm text-ti-700 underline underline-offset-2 hover:text-ti-600"
-                        >
-                          {product.nameEn}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          );
-        })
-      }
-    </div>
+      <div class="mt-9">
+        <FamilyBento
+          families={BENTO_FAMILIES}
+          focusSlug={FOCUS_FAMILY_SLUG}
+          heroHref={HERO_PRODUCT_PATH}
+          heroLabel="Titanium Post Mount 160 Brake Tab"
+        />
+      </div>
     </div>
   </section>
 
   <!-- Product pages -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">Product Pages</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+  <section class="container-page py-14 md:py-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow">Product pages</p>
+      <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+        Parts with a page of their own, and the family they belong to
+      </h2>
+      <p class="mt-3 leading-relaxed text-ink-600">
         The parts below have their own page because their geometry and purchase scenario are specific enough to be
         worth describing on their own. Each one is still machined to your drawing — none of them is a stocked item,
         and each page states what is confirmed before quotation.
       </p>
+    </div>
 
-      <div class="mt-8 flex flex-col gap-10">
-        {
-          PART_FAMILIES.map((family) => {
-            const familyProductPages = PRODUCT_PAGES.filter(
-              (product) => product.familySlug === family.slug
-            );
-            if (familyProductPages.length === 0) return null;
-            return (
-              <div>
-                <h3 class="text-xl text-ink-950">
-                  <a
-                    href={`/parts/${family.slug}/`}
-                    class="transition-colors hover:text-ti-700"
-                  >
-                    {family.name}
-                  </a>
-                </h3>
-                <div class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {familyProductPages.map((product) => (
-                    <a
-                      href={getProductUrl(product)}
-                      class="card group flex flex-col p-5 transition-colors hover:border-ti-400"
-                    >
-                      <h4 class="text-lg text-ink-950">{product.nameEn}</h4>
-                      <p class="mt-2 text-sm leading-relaxed text-ink-600">{product.geometryFeatures[0]}</p>
-                      <p class="mt-3 text-sm text-ink-500">{product.buyers.join(' · ')}</p>
-                      <span class="mt-4 inline-block text-sm font-semibold text-ti-700">View product →</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            );
-          })
-        }
-      </div>
+    <div class="mt-10">
+      <ProductRows families={PRODUCT_ROWS} />
     </div>
   </section>
   <!-- Industry scenarios -->
   <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">Industry Scenarios</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        The same geometry problem shows up across industries. This is how the part families above are usually
-        applied.
-      </p>
-
-      <div class="mt-8 overflow-x-auto">
-        <table class="data-table">
-          <caption class="sr-only">Industry scenarios and the part families typically used</caption>
-          <thead>
-            <tr>
-              <th scope="col">Industry</th>
-              <th scope="col">What the parts have to do</th>
-              <th scope="col">Typical families</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              industries.map((row) => (
-                <tr>
-                  <th scope="row">{row.name}</th>
-                  <td class="text-ink-600">{row.need}</td>
-                  <td>
-                    <ul class="flex flex-wrap gap-x-3 gap-y-1">
-                      {row.families.map((slug) => (
-                        <li>
-                          <a href={`/parts/${slug}/`} class="text-ti-700 underline underline-offset-2">
-                            {familyName(slug)}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+    <div class="container-page py-14 md:py-20">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Industry scenarios</p>
+        <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+          The same geometry problem, seen from six service environments
+        </h2>
+        <p class="mt-3 leading-relaxed text-ink-600">
+          The same geometry problem shows up across industries. This is how the part families above are usually
+          applied, and which failure mode decides the grade each time.
+        </p>
       </div>
-      <p class="mt-4 text-sm text-ink-500">
+
+      <div class="mt-9">
+        <IndustryScenarioCards scenarios={PART_HUB_SCENARIOS} />
+      </div>
+
+      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-ink-500">
         Scenarios describe typical applications only. Every quotation starts from your drawing and a written scope
         confirmation.
       </p>
-
-      <div class="mt-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">
-          Industry detail pages
-        </p>
-        <div class="mt-3 flex flex-wrap gap-2">
-          {
-            INDUSTRY_PROFILES.map((industry) => (
-              <a
-                href={`/industries/${industry.slug}/`}
-                class="rounded border border-ink-200 px-3 py-1.5 text-sm text-ink-700 transition-colors hover:border-ti-400 hover:text-ti-700"
-              >
-                {industry.name} →
-              </a>
-            ))
-          }
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- Materials -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl">Materials These Families Are Made In</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      The same families are made in different grades depending on the service environment. Each grade has its own
-      selection logic — strength, corrosion behaviour and how it machines.
-    </p>
-
-    <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-      {
-        TITANIUM_GRADES.map((grade) => (
-          <a href={`/materials/${grade.slug}/`} class="card group p-5 transition-colors hover:border-ti-400">
-            <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">{grade.designation}</p>
-            <h3 class="mt-2 text-lg text-ink-950 transition-colors group-hover:text-ti-700">{grade.name}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-600">{grade.mechanical.tensile} tensile</p>
-            <span class="mt-4 inline-block text-sm font-semibold text-ti-700">Grade details →</span>
-          </a>
-        ))
-      }
+  <section class="container-page py-14 md:py-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow">Materials</p>
+      <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+        The grades these families are made in, compared side by side
+      </h2>
+      <p class="mt-3 leading-relaxed text-ink-600">
+        The same families are made in different grades depending on the service environment. Each grade has its own
+        selection logic — strength, corrosion behaviour and how it machines.
+      </p>
     </div>
 
-    <a href="/materials/" class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4">
+    <div class="mt-9">
+      <GradeMatrix grades={GRADE_MATRIX_COLUMNS} rows={GRADE_MATRIX_ROWS} />
+    </div>
+
+    <a href="/materials/" class="mt-7 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4">
       Full grade comparison matrix →
     </a>
   </section>
 
   <!-- How the parts are produced -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl">How These Parts Are Produced</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      The same production route applies to every family, from a single prototype to a scheduled repeat order.
-    </p>
+  <section class="border-t border-ink-200 bg-ink-50">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-start">
+        <div>
+          <p class="eyebrow">Production</p>
+          <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+            How these parts are produced, and where each figure stops
+          </h2>
+          <p class="mt-3 max-w-2xl leading-relaxed text-ink-600">
+            The same production route applies to every family, from a single prototype to a scheduled repeat order.
+            What changes between orders is the quantity, the material and the features the drawing calls out.
+          </p>
 
-    <div class="mt-8 overflow-x-auto">
-      <table class="data-table">
-        <caption class="sr-only">Production parameters for all part families</caption>
-        <thead>
-          <tr>
-            <th scope="col">Item</th>
-            <th scope="col">Specification</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Process</th>
-            <td>{CAPABILITIES.processes.join(', ')}</td>
-          </tr>
-          <tr>
-            <th scope="row">Materials</th>
-            <td>{CAPABILITIES.materials.join(', ')}</td>
-          </tr>
-          <tr>
-            <th scope="row">Tolerance</th>
-            <td>{CAPABILITIES.tolerance}</td>
-          </tr>
-          <tr>
-            <th scope="row">Batch range</th>
-            <td>{CAPABILITIES.batchRange}</td>
-          </tr>
-          <tr>
-            <th scope="row">Finishing</th>
-            <td>{CAPABILITIES.finishing.join(', ')}</td>
-          </tr>
-          <tr>
-            <th scope="row">Inspection documents</th>
-            <td>{CAPABILITIES.inspection.join(', ')}</td>
-          </tr>
-          <tr>
-            <th scope="row">Lead time</th>
-            <td>Confirmed per order after drawing review.</td>
-          </tr>
-        </tbody>
-      </table>
+          <div class="mt-8">
+            <CapabilityTable rows={PART_HUB_CAPABILITY_ROWS} />
+          </div>
+
+          <a
+            href="/capabilities/"
+            class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
+          >
+            Full capabilities and scope boundaries →
+          </a>
+        </div>
+
+        <div class="lg:justify-self-end">
+          <MediaImage asset="parts-hub-inspection" variant="plain" />
+        </div>
+      </div>
     </div>
-
-    <a href="/capabilities/" class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4">
-      Full capabilities and scope boundaries →
-    </a>
   </section>
   <!-- Reference structures, not catalogue items -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">Reference Structures, Not Catalogue Items</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+  <section class="container-page py-14 md:py-20">
+    <div class="max-w-3xl">
+      <p class="eyebrow">Reference structures</p>
+      <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+        What the drawing has to carry for each family
+      </h2>
+      <p class="mt-3 leading-relaxed text-ink-600">
         Each family page shows the geometry we most often machine — a flange with a bolt circle, a bracket with a
         hole pattern, a stepped shaft. These drawings explain what we can produce and how we approach tolerance. They
         are not stock parts: no dimensions, no sizes, nothing sold from a catalogue, and nothing held in inventory.
       </p>
-      <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">
-        What you get is a standard structural approach combined with drawing-based customisation in small to medium
-        batches. Send a drawing and we will confirm what is feasible, what the batch size takes you in time, and what
-        documents you receive.
-      </p>
-      <ul class="mt-6 flex flex-col gap-3 text-sm text-ink-700">
-        <li class="flex items-start gap-3">
-          <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">✓</span>
-          Standard structures — the geometry families we are set up to machine well.
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">✓</span>
-          Drawing-based customisation — dimensions, tolerances and interfaces follow your drawing.
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">✓</span>
-          Small to medium batches — {CAPABILITIES.batchRange}.
-        </li>
-      </ul>
+    </div>
+
+    <div class="mt-9">
+      <FamilyDrawingRows rows={PART_HUB_FAMILY_ROWS} />
+    </div>
+
+    <div class="mt-9 grid gap-6 border-t border-ink-200 pt-7 sm:grid-cols-3">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-ink-500">Standard structures</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">
+          The geometry families we are set up to machine well.
+        </p>
+      </div>
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-ink-500">Drawing-based customisation</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">
+          Dimensions, tolerances and interfaces follow your drawing.
+        </p>
+      </div>
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-ink-500">Batch handling</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">
+          {CAPABILITIES.batchRange}.
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="border-t border-ink-200 bg-ink-950">
-    <div class="container-page py-14">
-      <h2 class="text-2xl text-white">Have a Drawing?</h2>
-      <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
-        Send it for a manufacturability review. We confirm the family it belongs to, the features that drive
-        tolerance, and the batch size that makes sense.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
-        >
-          Upload Drawing
-        </a>
-        <a
-          href="/quality/"
-          class="rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-        >
-          See Inspection Documents
-        </a>
+  <section class="hero-grid border-t border-ink-800 bg-ink-950">
+    <div class="container-page py-14 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <div>
+          <h2 class="text-2xl text-white md:text-3xl">Have a drawing?</h2>
+          <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
+            Send it for a manufacturability review. We confirm the family it belongs to, the features that drive
+            tolerance, and the batch size that makes sense.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/rfq/"
+              class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
+            >
+              Upload Drawing
+            </a>
+            <a
+              href="/quality/"
+              class="rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+            >
+              See Inspection Documents
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:justify-self-end">
+          <MediaImage asset="parts-hub-drawing" variant="plain" captionClass="text-ink-400" />
+        </div>
       </div>
     </div>
   </section>

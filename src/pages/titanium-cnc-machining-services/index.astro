@@ -7,15 +7,39 @@
  *
  * 规则：
  * - 所有能力数字（公差 / 批量 / 交期 / 材料 / 后处理 / 检验）从 CAPABILITIES 引用。
+ * - 装配数据在 src/lib/services.ts，本页只负责版式与装配。
  * - 不出现价格、库存、SKU 编号、现货交期。
- * - 生产资源统一用 manufacturing partners 口径；不声明 5 轴能力（notOffered 拒接项照常呈现）。
+ * - 生产资源统一用 manufacturing partners 口径；不声明 5 轴能力。
+ * - 影像资产全部为 svc-* 系列（本页专属），不与其它页重复。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CAPABILITIES } from '../../lib/capabilities';
 import { PART_FAMILIES } from '../../lib/parts';
-import { TITANIUM_GRADES } from '../../lib/materials';
+import { GRADE_MATRIX_COLUMNS, GRADE_MATRIX_ROWS } from '../../lib/materials';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema';
-import { FOCUS, FOCUS_FAMILY_PATH, HERO_PRODUCT_PATH } from '../../lib/focus';
+import { FOCUS, FOCUS_FAMILY_PATH, FOCUS_FAMILY_SLUG, HERO_PRODUCT_PATH } from '../../lib/focus';
+import { getMediaAsset } from '../../lib/media';
+import {
+  CAPABILITY_ROWS,
+  RESPONSE_STEPS,
+  ROUTE_GROUPS,
+  SERVICE_FAQS,
+  SERVICE_METRICS,
+  SERVICE_MODULES,
+  SUPPLY_BLOCKS,
+} from '../../lib/services';
+
+import MediaImage from '../../components/MediaImage.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import KeyTakeaway from '../../components/KeyTakeaway.astro';
+import CapabilityTable from '../../components/CapabilityTable.astro';
+import ServiceModules from '../../components/ServiceModules.astro';
+import SupplyBlocks from '../../components/SupplyBlocks.astro';
+import ProcessTimeline from '../../components/ProcessTimeline.astro';
+import RouteBoundary from '../../components/RouteBoundary.astro';
+import FamilyBento from '../../components/FamilyBento.astro';
+import GradeMatrix from '../../components/GradeMatrix.astro';
+import FaqSection from '../../components/FaqSection.astro';
 
 const title = 'Titanium CNC Machining Services: 3 & 4-Axis Milling | Titolum';
 const description =
@@ -23,64 +47,12 @@ const description =
 
 const path = '/titanium-cnc-machining-services/';
 
-/** 服务目录：hasOfferCatalog 的数据源，同时渲染为页面上的服务模块。 */
-const serviceModules = [
-  {
-    id: 'process',
-    heading: '3-Axis and 4-Axis Titanium Milling',
-    body: `Every part is machined within ${CAPABILITIES.processes.join(' and ')}. Before anything is quoted we check that the geometry, the tool reach and the fixturing actually work in that envelope. If a drawing needs simultaneous multi-axis control, we tell you at enquiry stage and route it to a multi-axis partner rather than quote it optimistically.`,
-    points: [
-      `Process scope: ${CAPABILITIES.processes.join(', ')}`,
-      `Typical review envelope: ${CAPABILITIES.maxPartSize.milling}`,
-      CAPABILITIES.maxPartSize.note,
-    ],
-  },
-  {
-    id: 'tolerance',
-    heading: `Tolerance and DFM Review at ${CAPABILITIES.tolerance}`,
-    body: 'Tolerance is not a blanket number we paste into every quotation. It is evaluated feature by feature against your drawing — hole position, flatness, bore concentricity, seal-face flatness — and the features that cannot hold the callout are named during the engineering review, before you commit.',
-    points: [
-      `Standard tolerance: ${CAPABILITIES.tolerance}`,
-      'DFM review: datum scheme, feature accessibility, tool reach, distortion risk in thin sections',
-      'A go / no-go decision with the reason attached',
-    ],
-  },
-  {
-    id: 'batch',
-    heading: 'Batch Sizes and How They Are Quoted',
-    body: `Prototype, small batch and production batch quantities are quoted on the same inspection footing. The batch size changes the scheduling and the setup approach; it does not change the document set you receive.`,
-    points: [
-      `Batch quantities: ${CAPABILITIES.batchRange}`,
-      ...CAPABILITIES.leadTimes.map((item) => `${item.batch}: ${item.days}`),
-      `Finishing add-on: ${CAPABILITIES.finishingAddOn}`,
-    ],
-  },
-  {
-    id: 'finishing',
-    heading: 'Surface Finishing',
-    body: 'Finishing is a separate processing step with its own dedicated line and its own record. It is quoted as a separate line so you can see exactly what is included in the machining scope and what is not.',
-    points: [...CAPABILITIES.finishing],
-  },
-] as const;
+const HERO_MEDIA = getMediaAsset('svc-hero-mill-floor');
+const FOCUS_MEDIA = getMediaAsset('svc-drawing-review-desk');
+const SCHEDULE_MEDIA = getMediaAsset('svc-schedule-board');
 
-const faqs = [
-  {
-    q: 'What tolerance can you hold?',
-    a: `Typically ${CAPABILITIES.tolerance}. Tolerance is confirmed per feature against your drawing before quoting.`,
-  },
-  {
-    q: 'Will my drawing be shared with the manufacturing partners?',
-    a: 'Not before a mutual NDA is in place. Drawings are reviewed internally first; a partner receives the file only after scope is confirmed, and only as far as the agreed production scope requires.',
-  },
-  {
-    q: 'Do you accept small batches?',
-    a: `Yes. ${CAPABILITIES.batchRange}. Small batches are quoted with the same inspection process as larger orders.`,
-  },
-  {
-    q: 'Can you do 5-axis machining?',
-    a: '5-axis complex surfaces sit outside the 3/4-axis scope of our manufacturing partners. We review the drawing at enquiry stage and, where the geometry justifies it, route the part to a multi-axis partner and deliver it as one order with the same inspection documentation.',
-  },
-] as const;
+/** FAQ —— 可见问答与 JSON-LD 同源（FaqSection 与 faqSchema 读同一份）。 */
+const faqs = SERVICE_FAQS;
 
 const jsonLd = [
   serviceSchema({
@@ -90,8 +62,8 @@ const jsonLd = [
     offerCatalog: {
       name: 'Titanium CNC machining service catalogue',
       description:
-        'The titanium machining services we run: 3/4-axis milling, engineering review, prototype to medium batch production, surface finishing, dual-source quotation and quality inspection.',
-      items: serviceModules.map((module) => ({
+        'The titanium machining services we run: 3/4-axis milling, engineering review, prototype to production batch production, surface finishing, dual-source quotation and quality inspection.',
+      items: SERVICE_MODULES.map((module) => ({
         name: module.heading,
         description: module.body,
       })),
@@ -106,397 +78,271 @@ const jsonLd = [
 ---
 
 <BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
-  <!-- Hero -->
-  <section class="border-b border-ink-200 bg-white">
-    <div class="container-page py-20 md:py-28">
-      <p class="eyebrow">Machining Services</p>
-      <h1 class="mt-4 max-w-4xl text-4xl md:text-5xl">
-        Titanium CNC Machining Services with ±0.05 mm Precision & Full Inspection
-      </h1>
-      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-600">
-        Precision 3-axis and 4-axis titanium milling engineered for ±0.05 mm tolerances, from prototype quantities
-        through to production batches. We combine practical DFM engineering, dual-source pricing, mutual NDA
-        protection, full dimensional and FAI inspection, and EN 10204 3.1 traceability on every batch.
-      </p>
-      <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">
-        {CAPABILITIES.processes.join(' / ')} · {CAPABILITIES.tolerance} · {CAPABILITIES.batchRange} ·
-        {CAPABILITIES.supplyChain}.
-      </p>
-      <p class="mt-4 max-w-2xl leading-relaxed text-ink-600">
-        Upload your drawing for a manufacturability review and quotation. We will tell you honestly if it is
-        outside our scope.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-ti-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
-        >
-          Upload Drawing / Request Quote
-        </a>
-        <a
-          href="/parts/"
-          class="rounded-md border border-ink-300 px-6 py-3 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
-        >
-          See the Parts We Machine →
-        </a>
-      </div>
-    </div>
-  </section>
-  <!-- Current focus category -->
-  <section class="border-b border-ink-200 bg-white">
-    <div class="container-page py-14">
-      <p class="eyebrow">Current Focus Category</p>
-      <h2 class="mt-3 max-w-3xl text-2xl md:text-3xl">{FOCUS.familyName}</h2>
-      <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">{FOCUS.familyLead}</p>
-      <p class="mt-4 max-w-3xl leading-relaxed text-ink-600">{FOCUS.whyDrawingBased}</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href={FOCUS_FAMILY_PATH}
-          class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
-        >
-          See the focus family →
-        </a>
-        <a
-          href={HERO_PRODUCT_PATH}
-          class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
-        >
-          Hero product: Post Mount 160 Brake Tab
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- 1. Hero —— 深底非对称分栏，指标带替代参数长句 -->
+  <section class="hero-grid bg-ink-950">
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
+        <div>
+          <p class="eyebrow text-ti-300">Titanium CNC Machining Services</p>
+          <h1 class="mt-4 text-4xl leading-[1.08] tracking-tight text-white md:text-5xl">
+            3-Axis and 4-Axis Titanium Milling with the Scope Confirmed Before Quotation
+          </h1>
 
-  <!-- Trust bar -->
+          <KeyTakeaway
+            tone="dark"
+            heading="What this service covers"
+            body={`Titanium machined to your drawing on ${CAPABILITIES.processes.join(' and ')}, from prototype quantities through to production batches. Every part carries the same inspection footing and the same document set: FAI, a dimensional report and an EN 10204 3.1 material certificate.`}
+          />
 
-  <!-- Trust bar -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-6">
-      <ul class="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium text-ink-600">
-        {CAPABILITIES.trustBar.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- Capability snapshot -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-16">
-      <h2 class="text-2xl">Capability Snapshot</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        The parameters below are confirmed before quotation. Anything outside this table goes through an engineering
-        review first.
-      </p>
-
-      <div class="mt-8 overflow-x-auto">
-        <table class="data-table">
-          <caption class="sr-only">Titanium CNC machining service capability snapshot</caption>
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Specification</th>
-              <th scope="col">Boundary</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Process</th>
-              <td>{CAPABILITIES.processes.join(', ')}</td>
-              <td class="text-ink-500">5-axis is handled as a routed route at enquiry stage.</td>
-            </tr>
-            <tr>
-              <th scope="row">Tolerance</th>
-              <td>{CAPABILITIES.tolerance}</td>
-              <td class="text-ink-500">Evaluated by feature and drawing; not a blanket guarantee.</td>
-            </tr>
-            <tr>
-              <th scope="row">Materials</th>
-              <td>{CAPABILITIES.materials.join(', ')}</td>
-              <td class="text-ink-500">Grades outside this list may be reviewed case by case.</td>
-            </tr>
-            <tr>
-              <th scope="row">Batch range</th>
-              <td>{CAPABILITIES.batchRange}</td>
-              <td class="text-ink-500">Repeat orders are quoted from the archived drawing record.</td>
-            </tr>
-            <tr>
-              <th scope="row">Finishing</th>
-              <td>{CAPABILITIES.finishing.join(', ')}</td>
-              <td class="text-ink-500">Only processes our manufacturing partners actually support are listed.</td>
-            </tr>
-            <tr>
-              <th scope="row">Typical review envelope</th>
-              <td>
-                Milling: {CAPABILITIES.maxPartSize.milling}<br />
-                Turning: {CAPABILITIES.maxPartSize.turning}
-              </td>
-              <td class="text-ink-500">{CAPABILITIES.maxPartSize.note}</td>
-            </tr>
-            <tr>
-              <th scope="row">Inspection</th>
-              <td>{CAPABILITIES.inspection.join(', ')}</td>
-              <td class="text-ink-500">Inspection plan is agreed before quotation, not after production.</td>
-            </tr>
-            <tr>
-              <th scope="row">Supply chain</th>
-              <td>{CAPABILITIES.supplyChain}</td>
-              <td class="text-ink-500">The plant that runs your order is named in the order confirmation.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <a
-        href="/capabilities/"
-        class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
-      >
-        Full capabilities and scope boundaries →
-      </a>
-    </div>
-  </section>
-
-  <!-- A1: Service modules -->
-  <section class="container-page py-16">
-    <h2 class="text-2xl">What the Service Covers</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Four service elements decide whether your part can be made and whether it can be documented. Each one is
-      confirmed before you place an order.
-    </p>
-
-    <div class="mt-8 grid gap-5 md:grid-cols-2">
-      {
-        serviceModules.map((module) => (
-          <div class="card p-6">
-            <h3 class="text-lg text-ink-950">{module.heading}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-600">{module.body}</p>
-            <ul class="mt-4 flex flex-col gap-2 text-sm text-ink-700">
-              {module.points.map((point) => (
-                <li class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                    ✓
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- A2: Supply chain & inspection -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-16">
-      <h2 class="text-2xl">Supply Chain and Inspection Services</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        The service is not only the cutting. It is the sourcing, the traceability and the paperwork that make a
-        delivered part usable in your own assembly.
-      </p>
-
-      <div class="mt-8 grid gap-5 lg:grid-cols-3">
-        <div class="card p-6">
-          <h3 class="text-lg text-ink-950">Dual-Source Quotation</h3>
-          <p class="mt-3 text-sm leading-relaxed text-ink-600">
-            The same drawing revision is quoted independently by two manufacturing partners in Baoji. We compare the
-            process plan, the material source, the inspection capability and the lead time — not only the
-            commercial terms — and merge the two into one offer you can compare against the market.
-          </p>
-          <a
-            href="/quality/"
-            class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
-          >
-            How dual sourcing protects you →
-          </a>
-        </div>
-
-        <div class="card p-6">
-          <h3 class="text-lg text-ink-950">Inspection and Material Traceability</h3>
-          <p class="mt-3 text-sm leading-relaxed text-ink-600">
-            The inspection plan is agreed before quotation, so the document set is known before you order. You
-            receive:
-          </p>
-          <ul class="mt-4 flex flex-col gap-2 text-sm text-ink-700">
-            {CAPABILITIES.inspection.map((doc) => (
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                  ✓
-                </span>
-                {doc}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="card p-6">
-          <h3 class="text-lg text-ink-950">IP Protection and Export Delivery</h3>
-          <p class="mt-3 text-sm leading-relaxed text-ink-600">
-            Your drawing is reviewed internally first. No plant sees it before a mutual NDA is in place. After
-            production, the parts leave Baoji with export documents — commercial invoice, packing list, bill of
-            lading, certificate of origin where it applies — and the drawing record is archived so a repeat order
-            starts from a known-good specification.
-          </p>
-          <a
-            href="/how-it-works/"
-            class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
-          >
-            See the eight-step process →
-          </a>
-        </div>
-      </div>
-
-      <div class="mt-10 overflow-x-auto">
-        <table class="data-table">
-          <caption class="sr-only">Quotation and review steps with confirmed response timing</caption>
-          <thead>
-            <tr>
-              <th scope="col">Step</th>
-              <th scope="col">Time</th>
-              <th scope="col">What you receive</th>
-            </tr>
-          </thead>
-          <tbody>
+          <dl class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-ink-700 sm:grid-cols-4">
             {
-              CAPABILITIES.responseTimes.map((row, index) => (
-                <tr>
-                  <th scope="row">{row.step}</th>
-                  <td>{row.time}</td>
-                  <td class="text-ink-600">
-                    {index === 0
-                      ? 'Acknowledgement and drawing review started'
-                      : index === 1
-                        ? 'Feasibility, tolerance and DFM notes'
-                        : index === 2
-                          ? 'Consolidated dual-source offer with confirmed lead time'
-                          : 'Order confirmation, inspection plan and archived drawing record'}
-                  </td>
-                </tr>
+              SERVICE_METRICS.map((metric) => (
+                <div class="bg-ink-950 px-4 py-4">
+                  <dt class="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink-400">
+                    {metric.label}
+                  </dt>
+                  <dd class="mt-2 text-xl font-bold text-white">{metric.value}</dd>
+                  <dd class="mt-1 text-xs leading-relaxed text-ink-400">{metric.note}</dd>
+                </div>
               ))
             }
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+          </dl>
 
-  <!-- Cross-link: parts axis -->
-  <section class="container-page py-16">
-    <h2 class="text-2xl">Parts We Machine With This Service</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      The same process, tolerance and inspection rules apply to every part family below. Pick the geometry that
-      matches your drawing, or send us the drawing directly.
-    </p>
-
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        PART_FAMILIES.map((family) => (
-          <a
-            href={`/parts/${family.slug}/`}
-            class="card group p-5 transition-colors hover:border-ti-400"
-          >
-            <h3 class="text-lg text-ink-950 transition-colors group-hover:text-ti-700">{family.name}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-600">{family.shortDescription}</p>
-            <span class="mt-4 inline-block text-sm font-semibold text-ti-700">View part family →</span>
-          </a>
-        ))
-      }
-    </div>
-
-    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-      <a href="/materials/" class="font-semibold text-ti-700 underline underline-offset-4">
-        Choose a titanium grade →
-      </a>
-      <a href="/industries/" class="font-semibold text-ti-700 underline underline-offset-4">
-        Parts by industry →
-      </a>
-      <a href="/case-studies/" class="font-semibold text-ti-700 underline underline-offset-4">
-        Worked examples →
-      </a>
-    </div>
-  </section>
-
-  <!-- Materials axis link -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-16">
-      <h2 class="text-2xl">Grades Available Under This Service</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        {CAPABILITIES.materials.join(', ')} are all available. The grade you choose changes how the part is
-        machined and finished, so it is settled during the engineering review rather than assumed.
-      </p>
-
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          TITANIUM_GRADES.map((grade) => (
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
-              href={`/materials/${grade.slug}/`}
-              class="card group p-5 transition-colors hover:border-ti-400"
+              href="/rfq/"
+              class="shrink-0 whitespace-nowrap rounded-md bg-ti-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
             >
-              <h3 class="text-lg text-ink-950 transition-colors group-hover:text-ti-700">{grade.name}</h3>
-              <p class="mt-1 text-xs text-ink-500">{grade.designation}</p>
-              <p class="mt-3 text-sm leading-relaxed text-ink-600">{grade.shortDescription}</p>
+              Request Quote
             </a>
-          ))
-        }
+            <a
+              href="/parts/"
+              class="shrink-0 whitespace-nowrap text-sm font-semibold text-ink-300 underline underline-offset-[6px] transition-colors hover:text-white"
+            >
+              Browse machined parts →
+            </a>
+            <a
+              href="/capabilities/"
+              class="shrink-0 whitespace-nowrap text-sm font-semibold text-ink-400 underline underline-offset-[6px] transition-colors hover:text-white"
+            >
+              Scope and boundaries →
+            </a>
+          </div>
+        </div>
+
+        <figure class="relative">
+          <div class="overflow-hidden rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-2xl shadow-black/40">
+            <MediaImage asset="svc-hero-mill-floor" variant="plain" showCaption={false} />
+          </div>
+          <figcaption class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-400">
+            <span class="font-semibold text-ink-200">Baoji, China</span>
+            <span aria-hidden="true">·</span>
+            <span>{HERO_MEDIA.caption}</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- Scope boundary -->
-  <section class="container-page py-16">
-    <h2 class="text-2xl">How Parts Outside the Milling Route Are Handled</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Enquiries that fall outside the 3/4-axis milling route are still reviewed. At enquiry stage we settle which
-      route the part takes — a referred partner, a joint route quoted and inspected as one order, or an engineering
-      review that fixes the strategy before we quote it.
-    </p>
-    <ul class="mt-6 flex flex-col gap-3">
-      {
-        CAPABILITIES.notOffered.map((item) => (
-          <li class="flex flex-col gap-1 border-l-2 border-ti-500 bg-ti-50 px-4 py-3">
-            <span class="font-semibold text-ink-950">{item.item}</span>
-            <span class="text-sm text-ink-600">— {item.reason}.</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- FAQ -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-16">
-      <h2 class="text-2xl">Frequently Asked Questions</h2>
-      <div class="mt-8 flex flex-col gap-8">
-        {
-          faqs.map((item) => (
-            <div>
-              <h3 class="text-lg">{item.q}</h3>
-              <p class="mt-2 max-w-3xl leading-relaxed text-ink-600">{item.a}</p>
-            </div>
-          ))
-        }
+  <!-- 2. 聚焦族 —— 左图右文非对称，不再重复 Hero 骨架 -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+        <figure>
+          <MediaImage asset="svc-drawing-review-desk" variant="plain" showCaption={false} />
+          <figcaption class="mt-3 text-sm leading-relaxed text-ink-500">{FOCUS_MEDIA.caption}</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Current Focus Category</p>
+          <h2 class="mt-3 text-2xl md:text-3xl">{FOCUS.familyName}</h2>
+          <p class="mt-4 leading-relaxed text-ink-600">{FOCUS.familyLead}</p>
+          <p class="mt-4 leading-relaxed text-ink-600">{FOCUS.whyDrawingBased}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={FOCUS_FAMILY_PATH}
+              class="rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
+            >
+              See the focus family →
+            </a>
+            <a
+              href={HERO_PRODUCT_PATH}
+              class="rounded-md border border-ink-300 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50"
+            >
+              Titanium Post Mount 160 Brake Tab →
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="border-t border-ink-200 bg-ink-950">
-    <div class="container-page py-16">
-      <h2 class="text-2xl text-white">Have a Drawing?</h2>
-      <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
-        Send the drawing and we will confirm whether it fits the 3/4-axis scope, what tolerance is realistic per
-        feature, and which documents apply — before quotation.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
-        >
-          Upload Drawing
+  <!-- 3. 信任带 + 能力快照（浅灰整带，合并原两段） -->
+  <section class="border-b border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <ul class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-ink-200 pb-6 text-sm font-medium text-ink-600">
+        {CAPABILITIES.trustBar.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="mt-10">
+        <SectionHead
+          eyebrow="Confirmed before quotation"
+          title="Capability Snapshot"
+          intro="The parameters below are confirmed before quotation. Anything outside this table goes through an engineering review first."
+          action={{ label: 'Full capabilities and scope boundaries', href: '/capabilities/' }}
+        />
+        <div class="mt-8">
+          <CapabilityTable rows={CAPABILITY_ROWS} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 服务覆盖 —— 非对称矩阵（1 大卡 + 3 紧凑条目） -->
+  <section class="container-page py-16 md:py-20">
+    <SectionHead
+      eyebrow="What the service covers"
+      title="Four Elements Decide Whether a Part Can Be Made and Documented"
+      intro="Each one is confirmed before you place an order."
+    />
+    <div class="mt-8">
+      <ServiceModules modules={SERVICE_MODULES} />
+    </div>
+  </section>
+
+  <!-- 5. 供应链与检验 —— 非对称主次 + 响应时间流程 -->
+  <section class="border-y border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Around the cut"
+        title="Sourcing, Traceability and the Paperwork That Make a Part Usable"
+        intro="The service is not only the cutting. It is what makes a delivered part usable in your own assembly."
+      />
+
+      <div class="mt-8">
+        <SupplyBlocks blocks={SUPPLY_BLOCKS} />
+      </div>
+
+      <div class="mt-14 border-t border-ink-200 pt-10">
+        <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+          <div>
+            <p class="eyebrow">Response timeline</p>
+            <h3 class="mt-3 text-xl font-bold text-ink-950 md:text-2xl">
+              What You Receive, and When
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-600">
+              These are our own commitments. Manufacturing time at the partner is confirmed separately, per order,
+              after the engineering review.
+            </p>
+          </div>
+          <figure>
+            <MediaImage asset="svc-schedule-board" variant="plain" showCaption={false} />
+            <figcaption class="mt-3 text-sm leading-relaxed text-ink-500">
+              {SCHEDULE_MEDIA.caption}
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-10">
+          <ProcessTimeline steps={RESPONSE_STEPS} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 零件族 + 牌号矩阵（Bento + 对照矩阵，白底整带） -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="The parts axis"
+        title="Parts We Machine Under This Service"
+        intro="The same process, tolerance and inspection rules apply to every family below. Pick the geometry that matches your drawing, or send us the drawing directly."
+      />
+
+      <div class="mt-8">
+        <FamilyBento
+          families={PART_FAMILIES}
+          focusSlug={FOCUS_FAMILY_SLUG}
+          heroHref={FOCUS_FAMILY_PATH}
+          heroLabel="Focus family details"
+        />
+      </div>
+
+      <div class="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <a href="/materials/" class="font-semibold text-ti-700 underline underline-offset-4">
+          Choose a titanium grade →
         </a>
-        <a
-          href="/contact/"
-          class="rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-        >
-          Talk to an Engineer
+        <a href="/industries/" class="font-semibold text-ti-700 underline underline-offset-4">
+          Parts by industry →
         </a>
+        <a href="/case-studies/" class="font-semibold text-ti-700 underline underline-offset-4">
+          Worked examples →
+        </a>
+      </div>
+
+      <div class="mt-16 border-t border-ink-200 pt-12">
+        <h3 class="text-xl font-bold text-ink-950 md:text-2xl">
+          Grades Available Under This Service
+        </h3>
+        <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+          {CAPABILITIES.materials.join(', ')} are all available. The grade you choose changes how the part is
+          machined and finished, so it is settled during the engineering review rather than assumed.
+        </p>
+        <div class="mt-8">
+          <GradeMatrix grades={GRADE_MATRIX_COLUMNS} rows={GRADE_MATRIX_ROWS} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 路线边界 —— 三条路线分组（浅灰带，与白底段形成节奏切换） -->
+  <section class="border-b border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Scope boundary"
+        title="How Parts Outside the Milling Route Are Handled"
+        intro="Enquiries that fall outside the 3/4-axis milling route are still reviewed. At enquiry stage we settle which route the part takes — a referred partner, a joint route quoted and inspected as one order, or an engineering review that fixes the strategy before we quote it."
+      />
+      <div class="mt-8">
+        <RouteBoundary groups={ROUTE_GROUPS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ（卡片变体，白底） -->
+  <FaqSection
+    items={faqs}
+    variant="cards"
+    tone="light"
+    heading="Frequently Asked Questions"
+    intro="The questions buyers ask before the first drawing is sent."
+  />
+
+  <!-- 9. 收口 CTA -->
+  <section class="bg-ink-950">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+        <div>
+          <p class="eyebrow text-ti-300">Next step</p>
+          <h2 class="mt-3 text-2xl text-white md:text-3xl">Have a Drawing?</h2>
+          <p class="mt-4 max-w-2xl leading-relaxed text-ink-300">
+            Send the drawing and we will confirm whether it fits the 3/4-axis scope, what tolerance is realistic
+            per feature, and which documents apply — before quotation.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <a
+            href="/rfq/"
+            class="rounded-md bg-white px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
+          >
+            Upload Drawing
+          </a>
+          <a
+            href="/contact/"
+            class="rounded-md border border-ink-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+          >
+            Talk to an Engineer
+          </a>
+        </div>
       </div>
     </div>
   </section>

@@ -91,44 +91,11 @@ export const PROCESS_STEPS = [
  *
  * 结构：行 = 属性，列 = 牌号。四个牌号横向对照，
  * 取代「四张同质卡片」。（/materials/ 页另有完整对照矩阵）
+ *
+ * 行定义已下沉到 src/lib/materials.ts，与 /titanium-cnc-machining-services/
+ * 共用同一份，避免两页口径漂移。
  */
-export const GRADE_MATRIX_ROWS = [
-  {
-    label: 'Standard designation',
-    hint: 'How the bar is specified on the purchase order',
-    values: TITANIUM_GRADES.map((grade) => grade.designation),
-  },
-  {
-    label: 'Tensile strength',
-    hint: 'ASTM B348 room-temperature minimum',
-    values: TITANIUM_GRADES.map((grade) => grade.mechanical.tensile),
-  },
-  {
-    label: 'Yield strength',
-    hint: 'ASTM B348 room-temperature minimum',
-    values: TITANIUM_GRADES.map((grade) => grade.mechanical.yield),
-  },
-  {
-    label: 'Density',
-    hint: 'Material constant, used for weight budget',
-    values: TITANIUM_GRADES.map((grade) => grade.mechanical.density),
-  },
-  {
-    label: 'Corrosion profile',
-    hint: 'The medium the part will actually see',
-    values: TITANIUM_GRADES.map((grade) => grade.selection.corrosionProfile),
-  },
-  {
-    label: 'Machining character',
-    hint: 'What it asks of the cutting edge',
-    values: TITANIUM_GRADES.map((grade) => grade.selection.machiningCharacter),
-  },
-  {
-    label: 'Typical use',
-    hint: 'Where this grade is usually specified',
-    values: TITANIUM_GRADES.map((grade) => grade.selection.primaryUse),
-  },
-] as const;
+export { GRADE_MATRIX_ROWS } from './materials';
 
 /**
  * 行业段 —— 按失效模式组织，而不是按行业名罗列。

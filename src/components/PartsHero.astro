@@ -1,0 +1,66 @@
+---
+/**
+ * PartsHero.astro — /parts/ 首屏
+ *
+ * 版面契约：
+ * - 深底 hero-grid 非对称分栏（1.15fr / 1fr），左信息右视觉锚点；
+ * - 左侧：eyebrow → H1 → 导语 → 1 实心 CTA + 1 文字链；
+ * - 右侧：通栏影像（按登记画幅完整呈现，不裁切）；
+ * - 底部：4 格指标带（dl + 1px gap），全部由 CAPABILITIES 派生。
+ */
+import MediaImage from './MediaImage.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** 主视觉资产 id，见 src/lib/media.ts。 */
+  media: string;
+  /** 4 格指标带。 */
+  metrics: { label: string; value: string; hint: string }[];
+}
+
+const { eyebrow, title, lead, media, metrics } = Astro.props;
+---
+
+<section class="hero-grid bg-ink-950">
+  <div class="container-page py-14 md:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow text-ti-300">{eyebrow}</p>
+        <h1 class="mt-3 max-w-2xl text-3xl text-white md:text-4xl">{title}</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-300">{lead}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href="/rfq/"
+            class="shrink-0 whitespace-nowrap rounded-md bg-ti-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
+          >
+            Upload Drawing
+          </a>
+          <a
+            href="/capabilities/"
+            class="shrink-0 whitespace-nowrap text-sm font-semibold text-ti-300 underline underline-offset-4 transition-colors hover:text-white"
+          >
+            Check machining capability →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:justify-self-end">
+        <MediaImage asset={media} variant="plain" captionClass="text-ink-400" />
+      </div>
+    </div>
+
+    <dl class="mt-12 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        metrics.map((metric) => (
+          <div class="bg-ink-950 px-5 py-5">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-ti-300">{metric.label}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-white">{metric.value}</dd>
+            <dd class="mt-1 text-xs leading-relaxed text-ink-400">{metric.hint}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

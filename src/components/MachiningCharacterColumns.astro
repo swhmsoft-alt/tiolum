@@ -1,0 +1,62 @@
+---
+/**
+ * MachiningCharacterColumns.astro — 加工性格分组对照
+ *
+ * 版面契约：每个牌号一组（组头 = 牌号 + 加工性格一句话），
+ * 组内分「Machining」与「Finishing」两栏左竖线要点。
+ * 取代「同款三列卡各装一段散文」与重复圆标列表。
+ */
+interface Props {
+  rows: {
+    slug: string;
+    name: string;
+    machiningCharacter: string;
+    machining: string[];
+    finishing: string[];
+  }[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="mt-8 grid gap-x-10 gap-y-10 lg:grid-cols-2">
+  {
+    rows.map((row) => (
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink-200 pb-3">
+          <a
+            href={`/materials/${row.slug}/`}
+            class="text-lg font-bold text-ink-950 transition-colors hover:text-ti-700"
+          >
+            {row.name}
+          </a>
+          <p class="text-sm text-ink-600">{row.machiningCharacter}</p>
+        </div>
+
+        <div class="mt-4 grid gap-6 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-ti-700">Machining</p>
+            <ul class="mt-3 flex flex-col gap-3">
+              {row.machining.map((note) => (
+                <li class="border-l-2 border-ti-300 pl-3 text-sm leading-relaxed text-ink-700">
+                  {note}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-500">Finishing</p>
+            <ul class="mt-3 flex flex-col gap-3">
+              {row.finishing.map((note) => (
+                <li class="border-l-2 border-ink-200 pl-3 text-sm leading-relaxed text-ink-700">
+                  {note}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

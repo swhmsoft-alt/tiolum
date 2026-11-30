@@ -1,0 +1,74 @@
+---
+/**
+ * GradeFamilyMatrix.astro — 牌号 × 零件族矩阵
+ *
+ * 版面契约：行 = 牌号，列 = 零件族，格内标记主用 / 适用 / 不适用。
+ * 取代「每牌号一张卡 + 一排徽章标签」——徽章墙把二维关系拍平成一排 pills，
+ * 无法横比，也无法区分主用与可用。
+ */
+interface Props {
+  families: { slug: string; name: string; short: string }[];
+  rows: {
+    slug: string;
+    name: string;
+    cells: { slug: string; mark: 'primary' | 'related' | 'none' }[];
+  }[];
+}
+
+const { families, rows } = Astro.props;
+
+const marks = {
+  primary: { glyph: '●', label: 'Commonly specified', class: 'text-ti-700' },
+  related: { glyph: '○', label: 'Also machined', class: 'text-ink-400' },
+  none: { glyph: '—', label: 'Not a default pairing', class: 'text-ink-300' },
+} as const;
+---
+
+<div class="mt-8 overflow-x-auto">
+  <table class="data-table min-w-[52rem]">
+    <caption class="sr-only">Titanium grade by part family pairing</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="w-48">Grade</th>
+        {families.map((family) => (
+          <th scope="col" class="align-top">
+            <a href={`/parts/${family.slug}/`} class="block transition-colors hover:text-ti-700">
+              {family.short}
+            </a>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row" class="align-top">
+              <a href={`/materials/${row.slug}/`} class="text-ti-700 underline underline-offset-2">
+                {row.name}
+              </a>
+            </th>
+            {row.cells.map((cell) => {
+              const mark = marks[cell.mark];
+              return (
+                <td class="align-top">
+                  <span class={`text-base ${mark.class}`} title={mark.label} aria-label={mark.label}>
+                    {mark.glyph}
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-500">
+    {Object.entries(marks).map(([key, mark]) => (
+      <span class="inline-flex items-center gap-2">
+        <span class={`text-base ${mark.class}`}>{mark.glyph}</span>
+        {mark.label}
+      </span>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,51 @@
+---
+/**
+ * ProcessTimeline.astro — 阶段 / 流程推进骨架
+ *
+ * 版面契约：横向节点 + 连接轨道，节点序号用深底圆牌，
+ * 轨道线连接相邻节点，明确表达先后顺序，而不是无序并列。
+ *
+ * Props:
+ * - steps：节点数组（step 名称 / time 时间 / output 该步交付物）
+ */
+interface Props {
+  steps: { step: string; time: string; output: string }[];
+  /** 轨道上方的一句话说明。 */
+  caption?: string;
+}
+
+const { steps, caption } = Astro.props;
+
+/** 列数随节点数收敛，避免 3 个节点占 4 列时右侧留下空洞。 */
+const columns = steps.length >= 4 ? 'lg:grid-cols-4' : steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
+---
+
+<ol class={`relative grid gap-8 sm:grid-cols-2 ${columns} lg:gap-6`}>
+  {
+    steps.map((item, index) => (
+      <li class="relative flex flex-col">
+        <div class="flex items-center gap-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-950 text-sm font-bold text-white">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          {index < steps.length - 1 && (
+            <span
+              class="hidden h-px flex-1 bg-ink-200 lg:block"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+        <p class="mt-4 text-base font-bold text-ink-950">{item.step}</p>
+        <p class="mt-1 text-sm font-semibold text-ti-700">{item.time}</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-600">{item.output}</p>
+      </li>
+    ))
+  }
+</ol>
+{
+  caption && (
+    <p class="mt-8 border-t border-ink-200 pt-4 text-sm leading-relaxed text-ink-600">
+      {caption}
+    </p>
+  )
+}

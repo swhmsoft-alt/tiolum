@@ -11,12 +11,25 @@ interface Props {
   heading?: string;
   /** 结论正文。 */
   body: string;
+  /** 深底 Hero 内使用（深色描边 + 浅色文字）。 */
+  tone?: 'light' | 'dark';
 }
 
-const { heading = 'The Short Answer', body } = Astro.props;
+const { heading = 'The Short Answer', body, tone = 'light' } = Astro.props;
+const isDark = tone === 'dark';
 ---
 
-<div class="mt-6 max-w-3xl rounded-lg border-l-4 border-ti-600 bg-white px-5 py-4">
-  <h2 class="text-sm font-bold uppercase tracking-wider text-ti-700">{heading}</h2>
-  <p class="mt-2 text-base leading-relaxed text-ink-800">{body}</p>
+<div
+  class={`mt-6 max-w-3xl rounded-lg border-l-4 px-5 py-4 ${
+    isDark
+      ? 'border-ti-400 bg-white/5 text-ink-100'
+      : 'border-ti-600 bg-white text-ink-800'
+  }`}
+>
+  <h2
+    class={`text-sm font-bold uppercase tracking-wider ${isDark ? 'text-ti-300' : 'text-ti-700'}`}
+  >
+    {heading}
+  </h2>
+  <p class="mt-2 text-base leading-relaxed">{body}</p>
 </div>

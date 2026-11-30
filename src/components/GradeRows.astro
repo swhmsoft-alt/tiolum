@@ -1,0 +1,78 @@
+---
+/**
+ * GradeRows.astro — 四牌号速览条目行
+ *
+ * 版面契约：每牌号一行，行内横向对照（标准号 / 抗拉 / 耐蚀画像 / 加工性格 /
+ * 典型用途 / 入口），行间细分隔线。
+ * 取代「四张同质卡片 + 每卡三枚重复圆标」——同一属性在同一行内可直接横比。
+ */
+interface Props {
+  rows: {
+    slug: string;
+    name: string;
+    designation: string;
+    tensile: string;
+    corrosionProfile: string;
+    machiningCharacter: string;
+    primaryUse: string;
+  }[];
+}
+
+const { rows } = Astro.props;
+
+const columns = ['Standard', 'Tensile strength', 'Corrosion profile', 'Machining character', 'Typical use'];
+---
+
+<div class="mt-8 border-t border-ink-200">
+  <div
+    class="hidden gap-6 border-b border-ink-200 py-3 text-xs font-semibold uppercase tracking-wider text-ink-500 lg:grid lg:grid-cols-[1.1fr_0.85fr_1fr_1fr_1fr_0.7fr]"
+  >
+    {columns.map((column) => <span>{column}</span>)}
+    <span class="sr-only">Details</span>
+  </div>
+
+  {
+    rows.map((row) => (
+      <div class="grid gap-4 border-b border-ink-100 py-6 lg:grid-cols-[1.1fr_0.85fr_1fr_1fr_1fr_0.7fr] lg:gap-6">
+        <div>
+          <a
+            href={`/materials/${row.slug}/`}
+            class="text-lg font-bold text-ink-950 transition-colors hover:text-ti-700"
+          >
+            {row.name}
+          </a>
+          <p class="mt-1 text-xs text-ink-500">{row.designation}</p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink-400 lg:hidden">Tensile strength</p>
+          <p class="text-sm leading-relaxed text-ink-700">{row.tensile}</p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink-400 lg:hidden">Corrosion profile</p>
+          <p class="text-sm leading-relaxed text-ink-700">{row.corrosionProfile}</p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink-400 lg:hidden">Machining character</p>
+          <p class="text-sm leading-relaxed text-ink-700">{row.machiningCharacter}</p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink-400 lg:hidden">Typical use</p>
+          <p class="text-sm leading-relaxed text-ink-700">{row.primaryUse}</p>
+        </div>
+
+        <div class="lg:text-right">
+          <a
+            href={`/materials/${row.slug}/`}
+            class="text-sm font-semibold text-ti-700 underline underline-offset-4 transition-colors hover:text-ti-600"
+          >
+            Grade details →
+          </a>
+        </div>
+      </div>
+    ))
+  }
+</div>

@@ -112,6 +112,81 @@ const ASSETS = [
       'turned and milled bright metal surfaces, ' + COMMON + '.',
   },
   {
+    file: 'svc-hero-mill-floor.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide interior view of two CNC vertical machining centres running at the same time in a metal parts ' +
+      'supplier workshop: the second is cutting a titanium workpiece held in a machine vice, curled metal ' +
+      'chips and coolant at the spindle, clean grey epoxy floor, overhead task lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-inspection-report.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A quality desk with a coordinate measuring machine report folder open on a steel bench, a blank ' +
+      'printed measurement table with no legible characters, a calibration sphere and a titanium test ' +
+      'coupon beside it, cool neutral lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-dual-source-review.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering desk comparing two production routes for the same part: two separate stacks of ' +
+      'titanium sample parts on two trays, each with a blank process sheet, a caliper and a steel rule ' +
+      'between them, overhead neutral lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-drawing-review-desk.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering review desk seen from above at an angle: an unfolded mechanical drawing with blank ' +
+      'dimension lines and no readable characters, a machinist caliper laid across it, a machined titanium ' +
+      'sample part and an open notebook, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-dfm-feature-check.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Macro view of an end mill cutting a titanium component: a thin curled titanium chip lifting off the ' +
+      'cutter, fresh tool marks on the milled face, bright machined surface against the darker raw stock, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-batch-tray-run.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A production bench holding a small batch of identical machined titanium brackets laid out in a steel ' +
+      'tray in neat rows, each with a blank paper routing card, industrial shelving behind, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-finishing-blast-cabinet.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A finishing area in a metal parts workshop: titanium components hanging on a rack inside an open bead ' +
+      'blasting cabinet, matte blasted surfaces beside one bright polished part, dust extraction hose and ' +
+      'safety enclosure, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-inspection-gauge.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An inspection bench: a machinist using an outside micrometer to measure a titanium part, a height ' +
+      'gauge and a set of gauge blocks beside it, a closed document folder with blank printed forms, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-export-crate-seal.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A wooden shipping crate on a pallet being sealed for export, aluminium parts packed in foam inside, ' +
+      'a clipboard with a blank packing list on top, strapping and a sealing strip across the lid, ' + COMMON + '.',
+  },
+  {
+    file: 'svc-schedule-board.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'A workshop production schedule board on a wall: rows of blank job traveller cards clipped to a metal ' +
+      'rail, small blank magnetic status tags, a magnetic whiteboard with no legible writing, ' + COMMON + '.',
+  },
+  {
     file: 'industry-bicycle-frame-building.jpg',
     aspect_ratio: '4:3',
     prompt:
@@ -138,6 +213,94 @@ const ASSETS = [
     prompt:
       'Machined titanium robot mounting base and gripper finger positioned at the end of an ' +
       'industrial robot arm in an automation cell, machined bright metal surfaces, ' + COMMON + '.',
+  },
+  {
+    file: 'parts-hub-hero.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide view of six different machined titanium components arranged on a dark steel bench in a ' +
+      'precision workshop: a flanged disc with a bolt circle, a bracket with two hole groups, a ' +
+      'ported manifold block, a thin brake tab, a robot mounting base and a stepped locating block, ' +
+      'brushed titanium surfaces, soft directional lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'parts-hub-inspection.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium manifold block on a surface plate with a dial indicator touching a port ' +
+      'boss, the bores and sealing faces visible, cool metal tones, shallow depth of field, ' + COMMON + '.',
+  },
+  {
+    file: 'parts-hub-drawing.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A mechanical drawing of a titanium bracket on a workbench next to a machined titanium part, ' +
+      'a caliper and a pen, the drawing sheet showing only blank ruled lines with no readable text or ' +
+      'dimensions, warm bench lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'cap-hero-mill-floor.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide interior view of a precision titanium machining workshop: a row of enclosed CNC vertical ' +
+      'machining centres, one with the door open showing a titanium workpiece clamped on the table, ' +
+      'a steel inspection bench in the foreground with a dial indicator and a machined bracket, grey ' +
+      'epoxy floor, cool overhead lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'cap-welding-tig.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A TIG welding station in a metal fabrication workshop: a small titanium bracket clamped on a ' +
+      'welding fixture, an inverter welding unit beside it, a torch resting on the bench, faint protective ' +
+      'gas shielding, cool industrial lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'cap-inspection-bench.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An optical dimensional inspection bench: a machined titanium bracket on a granite surface plate, ' +
+      'a camera-based optical measuring head on a stand above it, a hardness tester and gauge blocks ' +
+      'beside the plate, neutral grey laboratory lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'cap-supply-quote.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering desk with two separate stacks of titanium sample parts on two steel trays, each ' +
+      'with a blank routing card, a steel rule and a caliper between them, seen from above at an angle, ' +
+      'neutral desk lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'cap-schedule-board.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'A workshop scheduling board on a wall: rows of blank job traveller cards clipped to a metal rail, ' +
+      'small blank magnetic status tags, a whiteboard with no legible writing, a printed production plan ' +
+      'sheet with only ruled lines, industrial lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'mat-hero-grade-stock.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Four groups of titanium round bar and plate stock of different surface finishes arranged in a row ' +
+      'on a steel inspection bench in a metal supplier workshop: polished bar, matte bar, ground plate ' +
+      'and a shorter bright machined section, cool grey metal tones, soft directional lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'mat-focus-corrosion-part.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium valve block and a small chemical process skid pipe assembly on a stainless steel ' +
+      'bench, sealing faces and threaded ports visible, wet corrosion resistant metal surfaces, ' +
+      'clean industrial environment, ' + COMMON + '.',
+  },
+  {
+    file: 'mat-cta-drawing-review.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering review bench with a rolled metal drawing sheet showing only blank ruled lines, a ' +
+      'machined titanium bracket, a steel caliper and a vernier gauge, warm bench lighting, ' + COMMON + '.',
   },
 ];
 

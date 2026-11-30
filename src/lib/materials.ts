@@ -283,15 +283,63 @@ export function getTitaniumGrade(slug: string): TitaniumGrade | undefined {
   return TITANIUM_GRADES.find((grade) => grade.slug === slug);
 }
 
-/** 牌号选择对比矩阵 —— 供 /materials/ 枢纽页渲染。 */
-export const GRADE_SELECTION_MATRIX = {
-  columns: ['Grade', 'Tensile strength', 'Corrosion profile', 'Machining character', 'Typical use'] as const,
-  rows: TITANIUM_GRADES.map((grade) => ({
-    slug: grade.slug,
-    name: grade.name,
-    tensile: grade.mechanical.tensile,
-    corrosion: grade.selection.corrosionProfile,
-    machining: grade.selection.machiningCharacter,
-    use: grade.selection.primaryUse,
-  })),
-} as const;
+/**
+ * 牌号对照矩阵的行 —— 行 = 属性，列 = 牌号。
+ *
+ * 首页与 /titanium-cnc-machining-services/ 共用同一份行定义，
+ * 保证两页的牌号对照口径一致（此前各自维护，已漂移风险）。
+ */
+export const GRADE_MATRIX_ROWS = [
+  {
+    label: 'Standard designation',
+    hint: 'How the bar is specified on the purchase order',
+    values: TITANIUM_GRADES.map((grade) => grade.designation),
+  },
+  {
+    label: 'Tensile strength',
+    hint: 'ASTM B348 room-temperature minimum',
+    values: TITANIUM_GRADES.map((grade) => grade.mechanical.tensile),
+  },
+  {
+    label: 'Yield strength',
+    hint: 'ASTM B348 room-temperature minimum',
+    values: TITANIUM_GRADES.map((grade) => grade.mechanical.yield),
+  },
+  {
+    label: 'Density',
+    hint: 'Material constant, used for weight budget',
+    values: TITANIUM_GRADES.map((grade) => grade.mechanical.density),
+  },
+  {
+    label: 'Corrosion profile',
+    hint: 'The medium the part will actually see',
+    values: TITANIUM_GRADES.map((grade) => grade.selection.corrosionProfile),
+  },
+  {
+    label: 'Machining character',
+    hint: 'What it asks of the cutting edge',
+    values: TITANIUM_GRADES.map((grade) => grade.selection.machiningCharacter),
+  },
+  {
+    label: 'Typical use',
+    hint: 'Where this grade is usually specified',
+    values: TITANIUM_GRADES.map((grade) => grade.selection.primaryUse),
+  },
+] as const;
+
+/** 对照矩阵的列（牌号）—— 供 GradeMatrix 组件渲染表头。 */
+export const GRADE_MATRIX_COLUMNS = TITANIUM_GRADES.map((grade) => ({
+  slug: grade.slug,
+  name: grade.name,
+  designation: grade.designation,
+})) as const;
+
+/**
+ * 牌号选择对比矩阵 —— 已删除。
+ *
+ * 原 GRADE_SELECTION_MATRIX（行=牌号，列=属性）与 GRADE_MATRIX_ROWS +
+ * GradeMatrix 组件构成同一份内容的第二套实现，且取值来源不同
+ * （mechanical.tensile vs selection.*），存在口径漂移风险。
+ * /materials/ 现统一使用 GRADE_MATRIX_ROWS + <GradeMatrix>。
+ */
+

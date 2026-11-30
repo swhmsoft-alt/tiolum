@@ -19,7 +19,7 @@ interface Props {
   asset: string;
   /** 覆盖高度类名。 */
   class?: string;
-  /** 视觉变体：plain 去边框（分栏内裸图），card 固定高度裁切（卡片顶部主图），banner 更窄横幅图（行业卡），默认带边框与图注。 */
+  /** 视觉变体：plain 去边框（分栏内裸图，按登记画幅完整呈现），card 固定高度裁切（卡片顶部主图），banner 更窄横幅图（行业卡），default 带边框与图注。 */
   variant?: 'default' | 'plain' | 'card' | 'banner';
   /** 图注附加类名（用于深底场景下调整图注文字颜色）。 */
   captionClass?: string;
@@ -99,6 +99,8 @@ const webpSrc = src.replace(/\.jpg$/, '.webp');
   .media-figure--banner .media-caption {
     padding: 0.625rem 1.5rem;
   }
+
+  /* thumb 变体已移除：窄列缩略图改用 plain + 容器定宽，按登记画幅完整呈现不再裁切。 */
 
   .media-figure--card .media-caption {
     padding: 0.75rem 1.25rem;

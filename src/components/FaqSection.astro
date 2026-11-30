@@ -15,24 +15,46 @@ interface Props {
   heading?: string;
   /** 标题下的一句引导语。 */
   intro?: string;
+  /**
+   * 版面变体：
+   * - list：单列问答列表（默认，5 个关键页在用）；
+   * - cards：两列独立卡片 + 可折叠（首页批次 20 定稿，/services 同步）。
+   */
+  variant?: 'list' | 'cards';
+  /** 区块底色：light 白底 / gray 浅灰底。 */
+  tone?: 'light' | 'gray';
 }
 
-const { items, heading = 'Frequently Asked Questions', intro } = Astro.props;
+const { items, heading = 'Frequently Asked Questions', intro, variant = 'list', tone = 'gray' } =
+  Astro.props;
 ---
 
-<section class="border-t border-ink-200 bg-ink-50">
-  <div class="container-page py-14">
-    <h2 class="text-2xl">{heading}</h2>
+<section class={`border-t border-ink-200 ${tone === 'gray' ? 'bg-ink-50' : 'bg-white'}`}>
+  <div class="container-page py-16 md:py-20">
+    <h2 class="text-2xl md:text-3xl">{heading}</h2>
     {intro && <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">{intro}</p>}
-    <dl class="mt-8 flex flex-col gap-6">
-      {
-        items.map((item) => (
-          <div class="max-w-3xl">
-            <dt class="text-base font-semibold text-ink-900">{item.q}</dt>
-            <dd class="mt-2 leading-relaxed text-ink-600">{item.a}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    {
+      variant === 'cards' ? (
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          {items.map((item) => (
+            <details class="group rounded-lg border border-ink-200 bg-white px-5 py-4 transition-colors hover:border-ink-300">
+              <summary class="cursor-pointer list-none text-base font-semibold text-ink-950 marker:hidden">
+                {item.q}
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-ink-600">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      ) : (
+        <dl class="mt-8 flex flex-col gap-6">
+          {items.map((item) => (
+            <div class="max-w-3xl">
+              <dt class="text-base font-semibold text-ink-900">{item.q}</dt>
+              <dd class="mt-2 leading-relaxed text-ink-600">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
   </div>
 </section>

@@ -1,0 +1,98 @@
+---
+/**
+ * SupplyBlocks.astro — 供应链与检验（非对称主次分栏）
+ *
+ * 版面契约：
+ * - primary 块独占一行：左侧通栏影像（按登记的真实画幅完整呈现，不裁切）+
+ *   右侧正文与行动链接，是本段视觉焦点；
+ * - 其余两块在其下方并列成 2 列，形态收敛但层级清晰；
+ * - 取代「三列同质卡片 + 下方一张大表」的流水账，也避免一列过高造成留白。
+ *
+ * Props:
+ * - blocks：块数组（heading / lead / body / list? / href? / actionLabel? / media / primary）
+ */
+import MediaImage from './MediaImage.astro';
+
+interface Props {
+  blocks: {
+    id: string;
+    heading: string;
+    lead: string;
+    body: string;
+    list?: string[];
+    href?: string;
+    actionLabel?: string;
+    media: string;
+    primary: boolean;
+  }[];
+}
+
+const { blocks } = Astro.props;
+const primary = blocks.find((item) => item.primary) ?? blocks[0];
+const others = blocks.filter((item) => item.id !== primary.id);
+---
+
+<div class="flex flex-col gap-6">
+  {
+    primary && (
+      <article class="card overflow-hidden">
+        <div class="grid lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
+          <div class="overflow-hidden">
+            <MediaImage asset={primary.media} variant="plain" showCaption={false} />
+          </div>
+          <div class="flex flex-col p-6 lg:p-8">
+            <p class="eyebrow">How the order is quoted</p>
+            <h3 class="mt-3 text-xl font-bold text-ink-950 md:text-2xl">{primary.heading}</h3>
+            <p class="mt-4 text-base leading-relaxed text-ink-800">{primary.lead}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-600">{primary.body}</p>
+            {primary.href && (
+              <a
+                href={primary.href}
+                class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
+              >
+                {primary.actionLabel} →
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    )
+  }
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {
+      others.map((item) => (
+        <article class="card flex gap-5 overflow-hidden p-5">
+          <div class="hidden w-36 shrink-0 self-start overflow-hidden rounded-md sm:block">
+            <MediaImage asset={item.media} variant="plain" showCaption={false} />
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-lg font-bold text-ink-950">{item.heading}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">{item.lead}</p>
+            {item.list && (
+              <ul class="mt-3 flex flex-col gap-1.5 text-sm text-ink-600">
+                {item.list.map((entry) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-400"
+                      aria-hidden="true"
+                    />
+                    {entry}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {item.href && (
+              <a
+                href={item.href}
+                class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
+              >
+                {item.actionLabel} →
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
