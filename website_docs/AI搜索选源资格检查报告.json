@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T07:50:23.492Z",
+  "generatedAt": "2026-12-01T17:10:41.482Z",
   "site": "https://titaniumcncmachining.com",
   "pagesChecked": 44,
   "nonIndexPages": [
@@ -18,7 +18,7 @@
   "hardFailByGate": {},
   "dimensionAverages": {
     "index": 20,
-    "relevance": 19.8,
+    "relevance": 20,
     "facts": 20,
     "completeness": 15,
     "trust": 15,
@@ -28,19 +28,9 @@
     {
       "type": "出现 prices 措辞（需确认不含金额）",
       "count": 1
-    },
-    {
-      "type": "description 字符数超出上限",
-      "count": 1
     }
   ],
   "lowestScoringPages": [
-    {
-      "url": "/contact/",
-      "role": "trust",
-      "score": 95,
-      "issues": 1
-    },
     {
       "url": "/titanium-cnc-machining-services/",
       "role": "service",
@@ -91,6 +81,12 @@
     },
     {
       "url": "/case-studies/titanium-oem-components-equipment-builder/",
+      "role": "case",
+      "score": 100,
+      "issues": 0
+    },
+    {
+      "url": "/case-studies/titanium-replacement-parts-plant-maintenance/",
       "role": "case",
       "score": 100,
       "issues": 0
@@ -167,7 +163,7 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 3293,
+      "words": 3287,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -179,7 +175,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": true
       },
       "forbiddenHits": [],
@@ -559,7 +555,7 @@
       "role": "trust",
       "title": "Contact Us | Titolum",
       "titleLen": 20,
-      "descLen": 176,
+      "descLen": 149,
       "canonical": "https://titaniumcncmachining.com/contact/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -570,8 +566,8 @@
         "ProfessionalService",
         "BreadcrumbList"
       ],
-      "rfqLinks": 3,
-      "words": 316,
+      "rfqLinks": 4,
+      "words": 704,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -580,7 +576,7 @@
         "materialGrade": true,
         "batch": true,
         "leadTime": false,
-        "inspection": false,
+        "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
         "sizeLimit": false,
@@ -594,16 +590,14 @@
       "hardFailures": [],
       "scores": {
         "index": 20,
-        "relevance": 15,
+        "relevance": 20,
         "facts": 20,
         "completeness": 15,
         "trust": 15,
         "conversion": 10
       },
-      "score": 95,
-      "issues": [
-        "description 176 字符，超出 155"
-      ]
+      "score": 100,
+      "issues": []
     },
     {
       "url": "/how-it-works/",
@@ -1287,8 +1281,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1371,
+      "rfqLinks": 5,
+      "words": 1281,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1300,7 +1294,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1336,8 +1330,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1382,
+      "rfqLinks": 5,
+      "words": 1295,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1349,7 +1343,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1436,7 +1430,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 5,
-      "words": 1743,
+      "words": 1307,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1448,7 +1442,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1534,8 +1528,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1392,
+      "rfqLinks": 5,
+      "words": 1185,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1547,7 +1541,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1633,8 +1627,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1377,
+      "rfqLinks": 5,
+      "words": 1357,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1646,7 +1640,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1682,8 +1676,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1383,
+      "rfqLinks": 5,
+      "words": 1355,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1695,7 +1689,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1731,8 +1725,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1357,
+      "rfqLinks": 5,
+      "words": 1323,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1744,7 +1738,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1780,8 +1774,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1370,
+      "rfqLinks": 5,
+      "words": 1333,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1793,7 +1787,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1830,7 +1824,7 @@
         "BreadcrumbList"
       ],
       "rfqLinks": 4,
-      "words": 2743,
+      "words": 2741,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1842,7 +1836,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": true
       },
       "forbiddenHits": [],
@@ -1928,8 +1922,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1380,
+      "rfqLinks": 5,
+      "words": 1285,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1941,7 +1935,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -1977,8 +1971,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1396,
+      "rfqLinks": 5,
+      "words": 1303,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1990,7 +1984,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -2076,8 +2070,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1370,
+      "rfqLinks": 5,
+      "words": 1288,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -2089,7 +2083,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -2125,8 +2119,8 @@
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1380,
+      "rfqLinks": 5,
+      "words": 1299,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -2138,7 +2132,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": false
       },
       "forbiddenHits": [],
@@ -2279,7 +2273,7 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 2109,
+      "words": 2101,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -2291,7 +2285,7 @@
         "inspection": true,
         "responseTime": true,
         "manufacturingCluster": true,
-        "sizeLimit": false,
+        "sizeLimit": true,
         "scopeBoundary": true
       },
       "forbiddenHits": [],

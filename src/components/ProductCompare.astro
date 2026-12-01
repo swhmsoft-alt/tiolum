@@ -1,0 +1,44 @@
+---
+/**
+ * ProductCompare.astro — 产品页两栏对照
+ *
+ * 版面契约：左右两栏各自独立成块（标题 + 条目行，行间 1px 分隔线），
+ * 两栏之间保留一条纵向分隔感 —— 让"图纸说什么"与"件用在哪"、
+ * "公差关注什么"与"检验测什么"在同一视线高度上对齐读。
+ *
+ * 不用卡片网格：两栏条目数不等，等高卡片必然留空洞。
+ */
+interface Column {
+  /** 栏标题。 */
+  title: string;
+  /** 条目。 */
+  items: string[];
+  /** 栏眉标（可选）。 */
+  eyebrow?: string;
+}
+
+interface Props {
+  left: Column;
+  right: Column;
+}
+
+const { left, right } = Astro.props;
+
+const columns = [left, right];
+---
+
+<div class="grid gap-8 md:grid-cols-2 md:gap-10">
+  {
+    columns.map((column) => (
+      <div>
+        {column.eyebrow && <p class="eyebrow">{column.eyebrow}</p>}
+        <h3 class={`${column.eyebrow ? 'mt-2 ' : ''}text-lg font-bold text-ink-950`}>{column.title}</h3>
+        <ul class="mt-4 flex flex-col">
+          {column.items.map((item) => (
+            <li class="border-t border-ink-200 py-3 text-sm leading-relaxed text-ink-700">{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

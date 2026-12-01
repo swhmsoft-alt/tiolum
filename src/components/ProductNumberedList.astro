@@ -1,0 +1,29 @@
+---
+/**
+ * ProductNumberedList.astro — 产品页有序条目列
+ *
+ * 版面契约：序号在左（等宽字，弱化为定位标记而非装饰徽章），
+ * 文字在右，行间 1px 分隔线。用于「典型几何特征」这类顺序性不强、
+ * 但条目本身较长的内容 —— 比无序圆点列表更能读出"逐条说明"的语气。
+ */
+interface Props {
+  items: string[];
+  /** 序号起点。 */
+  start?: number;
+}
+
+const { items, start = 1 } = Astro.props;
+---
+
+<ol class="flex flex-col">
+  {
+    items.map((item, index) => (
+      <li class="flex gap-4 border-t border-ink-200 py-3.5 first:border-t-0 first:pt-0 last:pb-0">
+        <span class="mt-0.5 w-6 shrink-0 font-mono text-sm font-bold text-ti-700">
+          {String(start + index).padStart(2, '0')}
+        </span>
+        <span class="text-sm leading-relaxed text-ink-700">{item}</span>
+      </li>
+    ))
+  }
+</ol>

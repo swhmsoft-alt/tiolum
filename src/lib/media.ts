@@ -631,6 +631,26 @@ export const MEDIA_ASSETS: MediaAsset[] = [
     modules: [{ id: 'product-detail-cta', kind: 'part', use: '产品页 CTA 视觉锚点' }],
   },
   {
+    id: 'ct-hero-enquiry',
+    file: 'ct-hero-enquiry.jpg',
+    aspect: '16:9',
+    subject: '询盘工程台',
+    alt: 'An engineering desk with an open laptop showing a blank screen, a rolled drawing sheet and a machined titanium bracket.',
+    caption:
+      'Every enquiry starts here: the drawing is opened, read and answered by an engineer before anything is quoted.',
+    modules: [{ id: 'contact-page', kind: 'about', use: '联系页首屏视觉锚点' }],
+  },
+  {
+    id: 'ct-detail-export',
+    file: 'ct-detail-export.jpg',
+    aspect: '4:3',
+    subject: '出口包装台',
+    alt: 'An open wooden shipping crate with machined titanium parts nested in foam on a packing bench.',
+    caption:
+      'Production is carried out by manufacturing partners in Baoji; export packaging, documentation and delivery are handled as one order.',
+    modules: [{ id: 'contact-page', kind: 'about', use: '联系页交付与服务范围说明配图' }],
+  },
+  {
     id: 'fam-brake-parts',
     file: 'fam-brake-parts.jpg',
     aspect: '4:3',

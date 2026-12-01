@@ -21,22 +21,33 @@ interface Props {
     rows: { label: string; value: string; note?: string }[];
     addOn?: string;
   };
+  /** 配色：dark 用于深底区块（bg-deep-950）。 */
+  tone?: 'default' | 'dark';
 }
 
-const { response, production } = Astro.props;
+const { response, production, tone = 'default' } = Astro.props;
+
+const isDark = tone === 'dark';
+const headClass = isDark ? 'text-white' : 'text-ink-950';
+const leadClass = isDark ? 'text-ink-300' : 'text-ink-600';
+const labelClass = isDark ? 'text-ink-200' : 'text-ink-950';
+const valueClass = isDark ? 'text-ink-100' : 'text-ink-700';
+const ruleClass = isDark ? 'border-white/15' : 'border-ink-200';
+const accentClass = isDark ? 'text-solar-300' : 'text-ti-700';
+const eyebrowClass = isDark ? 'text-solar-300' : '';
 ---
 
 <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
   <div>
-    <p class="eyebrow">Clock 01</p>
-    <h3 class="mt-2 text-xl font-bold text-ink-950 md:text-2xl">{response.title}</h3>
-    <p class="mt-2 text-sm leading-relaxed text-ink-600">{response.lead}</p>
+    <p class={`eyebrow ${eyebrowClass}`}>Clock 01</p>
+    <h3 class={`mt-2 text-xl font-bold md:text-2xl ${headClass}`}>{response.title}</h3>
+    <p class={`mt-2 text-sm leading-relaxed ${leadClass}`}>{response.lead}</p>
     <dl class="mt-6 flex flex-col gap-4">
       {
         response.rows.map((row) => (
-          <div class="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-ink-200 pb-3">
-            <dt class="text-sm font-semibold text-ink-950">{row.label}</dt>
-            <dd class="text-sm text-ink-700">{row.value}</dd>
+          <div class={`flex flex-wrap items-baseline justify-between gap-x-6 border-b pb-3 ${ruleClass}`}>
+            <dt class={`text-sm font-semibold ${labelClass}`}>{row.label}</dt>
+            <dd class={`text-sm ${valueClass}`}>{row.value}</dd>
           </div>
         ))
       }
@@ -44,25 +55,25 @@ const { response, production } = Astro.props;
   </div>
 
   <div>
-    <p class="eyebrow">Clock 02</p>
-    <h3 class="mt-2 text-xl font-bold text-ink-950 md:text-2xl">{production.title}</h3>
-    <p class="mt-2 text-sm leading-relaxed text-ink-600">{production.lead}</p>
+    <p class={`eyebrow ${eyebrowClass}`}>Clock 02</p>
+    <h3 class={`mt-2 text-xl font-bold md:text-2xl ${headClass}`}>{production.title}</h3>
+    <p class={`mt-2 text-sm leading-relaxed ${leadClass}`}>{production.lead}</p>
     <dl class="mt-6 flex flex-col gap-4">
       {
         production.rows.map((row) => (
-          <div class="border-b border-ink-200 pb-3">
+          <div class={`border-b pb-3 ${ruleClass}`}>
             <div class="flex flex-wrap items-baseline justify-between gap-x-6">
-              <dt class="text-sm font-semibold text-ink-950">{row.label}</dt>
-              <dd class="text-sm font-bold text-ti-700">{row.value}</dd>
+              <dt class={`text-sm font-semibold ${labelClass}`}>{row.label}</dt>
+              <dd class={`text-sm font-bold ${accentClass}`}>{row.value}</dd>
             </div>
-            {row.note && <dd class="mt-1 text-sm leading-relaxed text-ink-600">{row.note}</dd>}
+            {row.note && <dd class={`mt-1 text-sm leading-relaxed ${leadClass}`}>{row.note}</dd>}
           </div>
         ))
       }
     </dl>
     {
       production.addOn && (
-        <p class="mt-4 border-l-2 border-ti-400 pl-3 text-sm leading-relaxed text-ink-600">
+        <p class={`mt-4 border-l-2 border-solar-500 pl-3 text-sm leading-relaxed ${leadClass}`}>
           {production.addOn}
         </p>
       )

@@ -22,11 +22,11 @@ interface Props {
 const { eyebrow, title, lead, takeaway, media, metrics, secondary } = Astro.props;
 ---
 
-<section class="hero-grid bg-ink-950">
+<section class="hero-grid bg-deep-950">
   <div class="container-page py-14 md:py-20">
     <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
       <div>
-        <p class="eyebrow text-ti-300">{eyebrow}</p>
+        <p class="eyebrow text-solar-300">{eyebrow}</p>
         <h1 class="mt-3 max-w-2xl text-3xl text-white md:text-4xl">{title}</h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-300">{lead}</p>
 
@@ -35,7 +35,7 @@ const { eyebrow, title, lead, takeaway, media, metrics, secondary } = Astro.prop
         <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href="/rfq/"
-            class="shrink-0 whitespace-nowrap rounded-md bg-ti-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
+            class="shrink-0 whitespace-nowrap rounded-md bg-solar-500 px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
           >
             Upload Drawing
           </a>
@@ -43,7 +43,7 @@ const { eyebrow, title, lead, takeaway, media, metrics, secondary } = Astro.prop
             secondary && (
               <a
                 href={secondary.href}
-                class="shrink-0 whitespace-nowrap text-sm font-semibold text-ti-300 underline underline-offset-4 transition-colors hover:text-white"
+                class="shrink-0 whitespace-nowrap text-sm font-semibold text-solar-300 underline underline-offset-4 transition-colors hover:text-white"
               >
                 {secondary.label}
               </a>
@@ -60,8 +60,8 @@ const { eyebrow, title, lead, takeaway, media, metrics, secondary } = Astro.prop
     <dl class="mt-12 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
       {
         metrics.map((metric) => (
-          <div class="bg-ink-950 px-5 py-5">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-ti-300">{metric.label}</dt>
+          <div class="bg-deep-950 px-5 py-5">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-solar-300">{metric.label}</dt>
             <dd class="mt-2 text-sm leading-relaxed text-white">{metric.value}</dd>
             <dd class="mt-1 text-xs leading-relaxed text-ink-400">{metric.hint}</dd>
           </div>

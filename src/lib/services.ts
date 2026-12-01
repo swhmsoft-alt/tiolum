@@ -76,8 +76,8 @@ export const CAPABILITY_ROWS = [
     boundary: 'Only processes our manufacturing partners actually support are listed.',
   },
   {
-    item: 'Typical review envelope',
-    spec: `Milling: ${CAPABILITIES.maxPartSize.milling} · Turning: ${CAPABILITIES.maxPartSize.turning}`,
+    item: 'Typical machining envelope',
+    spec: `Milling ${CAPABILITIES.maxPartSize.millingValue} · Turning ${CAPABILITIES.maxPartSize.turningValue}`,
     boundary: CAPABILITIES.maxPartSize.note,
   },
   {
@@ -110,7 +110,7 @@ export const SERVICE_MODULES = [
     body: 'Before anything is quoted we check that the geometry, the tool reach and the fixturing actually work in that envelope. If a drawing needs simultaneous multi-axis control, we tell you at enquiry stage and route it to a multi-axis partner rather than quote it optimistically.',
     points: [
       `Process scope: ${CAPABILITIES.processes.join(', ')}`,
-      `Typical review envelope: ${CAPABILITIES.maxPartSize.milling}`,
+      `Typical machining envelope: ${CAPABILITIES.maxPartSize.millingValue}`,
       'Tool reach, datum scheme and feature access checked against your drawing',
     ],
     media: 'svc-dfm-feature-check',

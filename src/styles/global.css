@@ -21,6 +21,19 @@
   --color-ink-100: #eaf0f4;
   --color-ink-50: #f5f8fa;
 
+  /* 深底色阶（Hero / 深底 CTA）：近附件的深钢蓝，非纯黑。 */
+  --color-deep-950: #14283f;
+  --color-deep-900: #1a3450;
+  --color-deep-800: #214064;
+  --color-deep-700: #2b527c;
+
+  /* 深底强调色（太阳能橙）：仅用于深底区的 eyebrow / CTA / 指标标。 */
+  --color-solar-700: #b8580d;
+  --color-solar-600: #d26a12;
+  --color-solar-500: #f0821e;
+  --color-solar-400: #f39c4d;
+  --color-solar-300: #f5b780;
+
   --color-ti-700: #1d4f6b;
   --color-ti-600: #26688a;
   --color-ti-500: #3587ac;
@@ -113,8 +126,8 @@
   /* Hero 底纹：CAD 网格线（细、低对比），只在深底 Hero 上使用。 */
   .hero-grid {
     background-image:
-      linear-gradient(to right, rgba(143, 198, 220, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(143, 198, 220, 0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgba(214, 232, 248, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(214, 232, 248, 0.07) 1px, transparent 1px);
     background-size: 56px 56px;
     background-position: center top;
   }

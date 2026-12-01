@@ -25,7 +25,7 @@ const columns = steps.length >= 4 ? 'lg:grid-cols-4' : steps.length === 3 ? 'lg:
     steps.map((item, index) => (
       <li class="relative flex flex-col">
         <div class="flex items-center gap-3">
-          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-950 text-sm font-bold text-white">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-deep-950 text-sm font-bold text-white">
             {String(index + 1).padStart(2, '0')}
           </span>
           {index < steps.length - 1 && (

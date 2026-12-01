@@ -81,8 +81,8 @@ export const PART_HUB_CAPABILITY_ROWS = [
       'The document set is agreed before quotation, so you know what ships with the parts',
   },
   {
-    item: 'Typical review envelope',
-    spec: CAPABILITIES.maxPartSize.milling,
+    item: 'Typical machining envelope',
+    spec: CAPABILITIES.maxPartSize.millingValue,
     boundary: CAPABILITIES.maxPartSize.note,
   },
   {

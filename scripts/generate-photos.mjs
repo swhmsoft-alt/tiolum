@@ -610,6 +610,22 @@ const ASSETS = [
       'counterbored hole pattern, a small rectangular sensor housing with a milled cavity, and a short ' +
       'flange ring, machined edges catching the light, ' + COMMON + '.',
   },
+  {
+    file: 'ct-hero-enquiry.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'An engineering office desk in a metal parts supplier: an open laptop with a completely blank screen, a ' +
+      'rolled engineering drawing sheet showing only blank ruled lines, a machined titanium bracket standing ' +
+      'beside it, a steel caliper and a plain ceramic mug, cool daylight from a window, ' + COMMON + '.',
+  },
+  {
+    file: 'ct-detail-export.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An export packing bench in a metal parts workshop: an open wooden shipping crate with machined titanium ' +
+      'parts nested in white foam, a closed document folder and a blank clipboard resting on the lid, steel ' +
+      'strapping and a sealing strip, clean industrial lighting, ' + COMMON + '.',
+  },
 ];
 
 async function generate(asset) {

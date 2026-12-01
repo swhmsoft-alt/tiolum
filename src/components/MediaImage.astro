@@ -50,73 +50,79 @@ const webpSrc = src.replace(/\.jpg$/, '.webp');
 </figure>
 
 <style>
-  .media-figure {
-    margin: 0;
-    border: 1px solid var(--color-ink-200);
-    border-radius: 0.75rem;
-    overflow: hidden;
-    background-color: var(--color-ink-50);
-  }
+  /*
+   * 放在 components 层：Tailwind 工具类（如 text-ink-300）才能覆盖本组件的
+   * 默认图注配色 —— 深底场景下靠 captionClass 调整图注对比度。
+   */
+  @layer components {
+    .media-figure {
+      margin: 0;
+      border: 1px solid var(--color-ink-200);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background-color: var(--color-ink-50);
+    }
 
-  /* 分栏内的裸图：无外框，图片本身成为版面锚点。 */
-  .media-figure--plain {
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
-  }
+    /* 分栏内的裸图：无外框，图片本身成为版面锚点。 */
+    .media-figure--plain {
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+    }
 
-  .media-img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+    .media-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
 
-  /* card 变体：卡片顶部主图，固定高度裁切 + 带分隔线的图注。 */
-  .media-figure--card {
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
-  }
+    /* card 变体：卡片顶部主图，固定高度裁切 + 带分隔线的图注。 */
+    .media-figure--card {
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+    }
 
-  .media-figure--card .media-img {
-    height: 13rem;
-    object-fit: cover;
-  }
+    .media-figure--card .media-img {
+      height: 13rem;
+      object-fit: cover;
+    }
 
-  /* banner 变体：窄横幅图（行业卡等），高度更小，把版面主导权交回文本。 */
-  .media-figure--banner {
-    border: 0;
-    border-bottom: 1px solid var(--color-ink-200);
-    border-radius: 0;
-    background-color: transparent;
-  }
+    /* banner 变体：窄横幅图（行业卡等），高度更小，把版面主导权交回文本。 */
+    .media-figure--banner {
+      border: 0;
+      border-bottom: 1px solid var(--color-ink-200);
+      border-radius: 0;
+      background-color: transparent;
+    }
 
-  .media-figure--banner .media-img {
-    height: 9.5rem;
-    object-fit: cover;
-  }
+    .media-figure--banner .media-img {
+      height: 9.5rem;
+      object-fit: cover;
+    }
 
-  .media-figure--banner .media-caption {
-    padding: 0.625rem 1.5rem;
-  }
+    .media-figure--banner .media-caption {
+      padding: 0.625rem 1.5rem;
+    }
 
-  /* thumb 变体已移除：窄列缩略图改用 plain + 容器定宽，按登记画幅完整呈现不再裁切。 */
+    /* thumb 变体已移除：窄列缩略图改用 plain + 容器定宽，按登记画幅完整呈现不再裁切。 */
 
-  .media-figure--card .media-caption {
-    padding: 0.75rem 1.25rem;
-    border-top: 1px solid var(--color-ink-200);
-  }
+    .media-figure--card .media-caption {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid var(--color-ink-200);
+    }
 
-  .media-caption {
-    padding: 0.75rem 1rem;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--color-ink-600);
-    border-top: 1px solid var(--color-ink-200);
-  }
+    .media-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--color-ink-600);
+      border-top: 1px solid var(--color-ink-200);
+    }
 
-  .media-figure--plain .media-caption {
-    padding: 0.75rem 0 0;
-    border-top: 0;
+    .media-figure--plain .media-caption {
+      padding: 0.75rem 0 0;
+      border-top: 0;
+    }
   }
 </style>

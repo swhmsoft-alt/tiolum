@@ -20,7 +20,7 @@ interface Props {
 const { industry, title, summary, media, breadcrumbs, metaRows } = Astro.props;
 ---
 
-<section class="hero-grid bg-ink-950">
+<section class="hero-grid bg-deep-950">
   <div class="container-page py-14 md:py-20">
     <nav aria-label="Breadcrumb" class="text-sm text-ink-400">
       <ol class="flex flex-wrap items-center gap-2">
@@ -43,7 +43,7 @@ const { industry, title, summary, media, breadcrumbs, metaRows } = Astro.props;
 
     <div class="mt-8 grid items-start gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
       <div>
-        <p class="eyebrow text-ti-300">{industry} · Anonymised example</p>
+        <p class="eyebrow text-solar-300">{industry} · Anonymised example</p>
         <h1 class="mt-3 max-w-2xl text-3xl text-white md:text-4xl">{title}</h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-300">{summary}</p>
 
@@ -55,13 +55,13 @@ const { industry, title, summary, media, breadcrumbs, metaRows } = Astro.props;
         <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href="/rfq/"
-            class="shrink-0 whitespace-nowrap rounded-md bg-ti-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
+            class="shrink-0 whitespace-nowrap rounded-md bg-solar-500 px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
           >
             Upload a Similar Drawing
           </a>
           <a
             href="/case-studies/"
-            class="shrink-0 whitespace-nowrap text-sm font-semibold text-ti-300 underline underline-offset-4 transition-colors hover:text-white"
+            class="shrink-0 whitespace-nowrap text-sm font-semibold text-solar-300 underline underline-offset-4 transition-colors hover:text-white"
           >
             All Case Studies
           </a>

@@ -1,40 +1,89 @@
 ---
 /**
- * /contact/ — direct contact details and sourcing base.
+ * /contact/ — 询盘入口与实体信息。
  *
- * The page carries two hard facts: the sales mailbox and the sourcing base.
- * No phone number, no street address, no map — nothing that cannot be
- * verified. The drawing upload stays on /rfq/.
+ * 页面承担两件硬事实：销售邮箱与采购基地。
+ * 不写电话、门牌、地图 —— 任何无法核验的信息都不写。
+ * 图纸上传留在 /rfq/。
+ *
+ * 版面骨架（刻意避开「标题 + 说明 + 三张同质卡片」）：
+ * 深底 Hero（结论前置 + 事实条目行 + 专属图）
+ * → 事实条目行（邮箱 / 基地 / 服务范围）
+ * → 双栏对照（我们承接 / 走合作方路线）
+ * → 交付与服务范围（配图 + 事实条目）
+ * → 深底 CTA。
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BRAND } from '../lib/brand';
+import { CAPABILITIES } from '../lib/capabilities';
 import { breadcrumbSchema, organizationSchema } from '../lib/schema';
+import MediaImage from '../components/MediaImage.astro';
+import QualityCta from '../components/QualityCta.astro';
 
 const title = 'Contact Us';
 const description =
-  'Email the Titolum sales team directly, or upload a drawing for review. Titolum is a titanium components supplier based in the Baoji titanium industrial cluster, Shaanxi, China.';
+  'Contact Titolum in Baoji, China for a titanium machining quote. Drawings are reviewed within one business day, with FAI and material certificate 3.1.';
 
 const jsonLd = [
   organizationSchema(),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]),
 ];
 
-const details = [
+/** 事实条目 —— 可核验的事实行，不是卡片。 */
+const facts = [
   {
-    label: 'Email Us',
+    label: 'Email',
     value: BRAND.email,
-    note: 'Quotes, technical questions and repeat orders. We reply within one business day.',
+    note: 'Quotes, technical questions and repeat orders. Acknowledged within one business day.',
     href: `mailto:${BRAND.email}`,
   },
   {
-    label: 'Sourcing Base',
+    label: 'Sourcing base',
     value: 'Baoji, Shaanxi, China',
-    note: 'Sourcing base in the Baoji titanium industrial cluster, China — where our manufacturing partners are located.',
+    note: 'Production runs at manufacturing partners in the Baoji titanium cluster, selected for each project.',
   },
   {
-    label: 'Service Area',
+    label: 'Service area',
     value: BRAND.serviceArea,
-    note: 'Export documentation and delivery management for customers outside China.',
+    note: 'Export documentation, packing and delivery are managed as part of the same order.',
+  },
+] as const;
+
+/** 双栏对照 —— 左列直接承接，右列走合作方路线（各给出处置方式）。 */
+const scope = {
+  inScope: {
+    title: 'What we quote directly',
+    items: [
+      '3-axis and 4-axis CNC milling of titanium parts to your drawing',
+      'Material selection across Grade 2, Grade 5, Grade 7 and Grade 9',
+      'Tolerance review per feature, before the order is quoted',
+      'Inspection documentation agreed before production starts',
+    ],
+  },
+  outScope: {
+    title: 'How other part types are routed',
+    items: [
+      '5-axis complex surfaces — reviewed at enquiry stage and routed to a multi-axis partner',
+      'Welded assemblies — quoted as one combined route with a welding partner',
+      'Sintered filter elements and MMO-coated anodes — handled as a partner route, with the machining scope quoted alongside',
+      'Powder-metallurgy parts — reviewed against your drawing and quoted with a sintering partner',
+    ],
+  },
+} as const;
+
+/** 文件与保密 —— 三条可核验的处理口径。 */
+const handling = [
+  {
+    label: 'Reviewed in-house',
+    text: 'Your drawing is read and answered by our engineers before anything is quoted or shared.',
+  },
+  {
+    label: 'Partner visibility',
+    text: 'No manufacturing partner sees your files until we have confirmed the scope with you.',
+  },
+  {
+    label: 'Confidentiality',
+    text: 'A mutual NDA can be signed on request, before the drawing is shared with a partner.',
   },
 ] as const;
 
@@ -57,62 +106,162 @@ const channels = [
 ---
 
 <BaseLayout title={title} description={description} path="/contact/" jsonLd={jsonLd}>
-  <!-- Page header -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <p class="eyebrow">Contact</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
-        Send the drawing — a titanium engineer replies, not a form
+  <!-- Hero：深底，结论前置 -->
+  <section class="hero-grid bg-deep-950">
+    <div class="container-page py-14 md:py-20">
+      <p class="eyebrow text-solar-300">Contact</p>
+      <h1 class="mt-3 max-w-3xl text-3xl text-white md:text-4xl">
+        Send the drawing — an engineer answers, not a form
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        One sales mailbox, one sourcing base, one team accountable for the outcome.
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-300">
+        One sales mailbox, one sourcing base, one team accountable for the outcome. Drawings are read by an
+        engineer within one business day, and the quotation states the tolerance, the batch size and the documents
+        you receive.
+      </p>
+
+      <div class="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+        <dl class="flex flex-col gap-6">
+          {
+            facts.map((fact) => (
+              <div class="border-t border-white/15 pt-5">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-ink-400">{fact.label}</dt>
+                <dd class="mt-2 text-lg font-semibold text-white">
+                  {fact.href ? (
+                    <a href={fact.href} class="underline underline-offset-4">
+                      {fact.value}
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+                <p class="mt-2 text-sm leading-relaxed text-ink-300">{fact.note}</p>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="lg:justify-self-end lg:w-[88%]">
+          <MediaImage asset="ct-hero-enquiry" variant="plain" captionClass="text-ink-300" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文件与保密：事实条目行（浅底，与深底 Hero 形成节奏切换） -->
+  <section class="bg-ink-50">
+    <div class="container-page py-14">
+      <p class="eyebrow">Your files</p>
+      <h2 class="mt-3 max-w-2xl text-2xl text-ink-950 md:text-3xl">
+        Reviewed here first, and only then routed to a partner
+      </h2>
+      <dl class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        {
+          handling.map((item) => (
+            <div class="border-t border-ink-300 pt-4">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-ink-500">{item.label}</dt>
+              <dd class="mt-2 text-sm leading-relaxed text-ink-700">{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-10 max-w-3xl text-sm leading-relaxed text-ink-600">
+        Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji
+        selected for the requirements of each project, and we manage the engineering review, the quality
+        documentation and the export delivery as one accountable process.
       </p>
     </div>
   </section>
 
-  <!-- Contact details -->
-  <section class="container-page py-14">
-    <div class="grid gap-6 md:grid-cols-3">
-      {
-        details.map((item) => (
-          <div class="card flex flex-col gap-3 p-6">
-            <h2 class="text-[13px] font-bold uppercase tracking-wider text-ink-500">{item.label}</h2>
-            {item.href ? (
-              <a
-                href={item.href}
-                class="break-all text-lg font-semibold text-ti-700 underline underline-offset-4"
-              >
-                {item.value}
-              </a>
-            ) : (
-              <p class="text-lg font-semibold text-ink-950">{item.value}</p>
-            )}
-            <p class="text-sm leading-relaxed text-ink-600">{item.note}</p>
-          </div>
-        ))
-      }
-    </div>
+  <!-- 双栏对照：承接什么 / 走合作方路线 -->
+  <section class="border-t border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <p class="eyebrow">In scope</p>
+          <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">{scope.inScope.title}</h2>
+          <ul class="mt-6 border-t border-ink-200">
+            {
+              scope.inScope.items.map((item) => (
+                <li class="border-b border-ink-200 py-3.5 text-sm leading-relaxed text-ink-700">{item}</li>
+              ))
+            }
+          </ul>
+        </div>
 
-    <p class="mt-8 max-w-3xl text-sm leading-relaxed text-ink-500">
-      Titolum is a titanium components supplier: production is carried out by manufacturing partners in Baoji
-      selected for the requirements of each project. Drawings are reviewed internally first; no partner sees your
-      files before we confirm scope, and a mutual NDA can be signed on request.
-    </p>
+        <div>
+          <p class="eyebrow">Partner routes</p>
+          <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">{scope.outScope.title}</h2>
+          <ul class="mt-6 border-t border-ink-200">
+            {
+              scope.outScope.items.map((item) => (
+                <li class="border-b border-ink-200 py-3.5 text-sm leading-relaxed text-ink-700">{item}</li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- Ways to reach us -->
+
+  <!-- 交付与服务范围：配图 + 事实条目 -->
   <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">How To Reach Us</h2>
+    <div class="container-page py-16 md:py-20">
+      <div class="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <div>
+          <p class="eyebrow">Delivery</p>
+          <h2 class="mt-3 max-w-2xl text-2xl text-ink-950 md:text-3xl">
+            One order, one accountable process — from review to the crate
+          </h2>
+          <dl class="mt-8 border-t border-ink-200">
+            <div class="grid gap-1 border-b border-ink-200 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="text-sm font-semibold text-ink-950">Engineering review</dt>
+              <dd class="text-sm leading-relaxed text-ink-700">
+                {CAPABILITIES.responseTimes[1].time} — the features that drive tolerance are named before you
+                commit.
+              </dd>
+            </div>
+            <div class="grid gap-1 border-b border-ink-200 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="text-sm font-semibold text-ink-950">Documents</dt>
+              <dd class="text-sm leading-relaxed text-ink-700">
+                First article inspection (FAI) and the material certificate 3.1 ship with the batch; the document
+                set is agreed before quotation.
+              </dd>
+            </div>
+            <div class="grid gap-1 border-b border-ink-200 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="text-sm font-semibold text-ink-950">Batch sizes</dt>
+              <dd class="text-sm leading-relaxed text-ink-700">{CAPABILITIES.batchRange}.</dd>
+            </div>
+            <div class="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="text-sm font-semibold text-ink-950">Export</dt>
+              <dd class="text-sm leading-relaxed text-ink-700">
+                Packing, export documentation and delivery are handled by us — {BRAND.manufacturingCluster} carry
+                out the machining.
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:justify-self-end">
+          <MediaImage asset="ct-detail-export" variant="plain" captionClass="text-ink-500" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 两种启动方式 -->
+  <section class="border-t border-ink-200 bg-white">
+    <div class="container-page py-16 md:py-20">
+      <h2 class="text-2xl text-ink-950 md:text-3xl">Two ways to start</h2>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
         {
           channels.map((channel) => (
-            <div class="card flex flex-col p-6">
-              <h3 class="text-lg">{channel.title}</h3>
+            <div class="flex flex-col border-t border-ink-300 pt-5">
+              <h3 class="text-lg font-bold text-ink-950">{channel.title}</h3>
               <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-600">{channel.detail}</p>
               <a
                 href={channel.href}
-                class="mt-6 inline-block self-start rounded-md bg-ti-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
+                class="mt-6 inline-block self-start rounded-md bg-solar-500 px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
               >
                 {channel.cta}
               </a>
@@ -122,4 +271,19 @@ const channels = [
       </div>
     </div>
   </section>
+
+  <QualityCta
+    title="Send the drawing"
+    lead="Send the drawing and we will confirm the features that drive tolerance, the batch size that fits your schedule, and the inspection documents you receive."
+    primary={{ label: 'Upload Drawing', href: '/rfq/' }}
+    secondary={{ label: 'Review Capabilities', href: '/capabilities/' }}
+    media="prod-cta-drawing"
+    links={[
+      { label: 'How it works', href: '/how-it-works/' },
+      { label: 'Quality and inspection', href: '/quality/' },
+      { label: 'Titanium grades', href: '/materials/' },
+      { label: 'Case studies', href: '/case-studies/' },
+    ]}
+  />
 </BaseLayout>
+

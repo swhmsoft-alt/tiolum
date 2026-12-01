@@ -64,8 +64,8 @@ export const CAPABILITY_ROWS = [
     boundary: 'Evaluated by feature and drawing; not a blanket guarantee',
   },
   {
-    item: 'Typical review envelope',
-    spec: `${CAPABILITIES.maxPartSize.milling} · ${CAPABILITIES.maxPartSize.turning}`,
+    item: 'Typical machining envelope',
+    spec: `Milling ${CAPABILITIES.maxPartSize.millingValue} · Turning ${CAPABILITIES.maxPartSize.turningValue}`,
     boundary: CAPABILITIES.maxPartSize.note,
   },
   {

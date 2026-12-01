@@ -48,7 +48,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       q: 'How large a part can you review?',
-      a: `${CAPABILITIES.maxPartSize.milling} in the milling envelope. ${CAPABILITIES.maxPartSize.note}`,
+      a: `${CAPABILITIES.maxPartSize.milling}. ${CAPABILITIES.maxPartSize.note}`,
     },
     {
       q: 'Can you hold a tolerance tighter than the standard?',

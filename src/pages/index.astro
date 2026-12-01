@@ -108,11 +108,11 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} path="/" jsonLd={jsonLd}>
   <!-- 1. Hero -->
-  <section class="hero-grid relative overflow-hidden border-b border-ink-800 bg-ink-950">
+  <section class="hero-grid relative overflow-hidden border-b border-deep-800 bg-deep-950">
     <div class="container-page relative py-16 md:py-24">
       <div class="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
         <div>
-          <p class="eyebrow text-ti-300">Titanium CNC Machining</p>
+          <p class="eyebrow text-solar-300">Titanium CNC Machining</p>
           <h1 class="mt-5 max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-[3.4rem]">
             Custom Titanium CNC Machining Supplier for Precision Parts &amp; Low-Volume Runs
           </h1>
@@ -129,7 +129,7 @@ const jsonLd = [
                 { label: 'Milling routes', value: CAPABILITIES.processes.join(' / ') },
                 { label: 'Grades', value: CAPABILITIES.materials.join(' · ') },
               ].map((item) => (
-                <div class="bg-ink-950 px-4 py-4">
+                <div class="bg-deep-950 px-4 py-4">
                   <dt class="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-400">
                     {item.label}
                   </dt>
@@ -142,13 +142,13 @@ const jsonLd = [
           <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-nowrap">
             <a
               href="/rfq/"
-              class="shrink-0 rounded-md bg-ti-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
+              class="shrink-0 rounded-md bg-solar-500 px-7 py-3.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
             >
               Request Quote
             </a>
             <a
               href="/parts/"
-              class="shrink-0 whitespace-nowrap text-sm font-semibold text-white underline underline-offset-[6px] transition-colors hover:text-ti-300"
+              class="shrink-0 whitespace-nowrap text-sm font-semibold text-white underline underline-offset-[6px] transition-colors hover:text-solar-300"
             >
               Browse machined parts →
             </a>
@@ -162,7 +162,7 @@ const jsonLd = [
         </div>
 
         <figure class="relative">
-          <div class="overflow-hidden rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-2xl shadow-black/40">
+          <div class="overflow-hidden rounded-xl border border-deep-700 bg-deep-900 p-2 shadow-2xl shadow-black/40">
             <MediaImage asset="machining-floor" variant="plain" showCaption={false} />
           </div>
           <figcaption class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-400">
@@ -401,7 +401,7 @@ const jsonLd = [
         PROCESS_STEPS.map((item, index) => (
           <li class="relative">
             <div class="flex items-center gap-3">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-950 text-sm font-bold text-white">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-deep-950 text-sm font-bold text-white">
                 {index + 1}
               </span>
               {index < PROCESS_STEPS.length - 1 && (
@@ -516,7 +516,7 @@ const jsonLd = [
   </section>
 
   <!-- 8. RFQ banner -->
-  <section class="border-t border-ink-200 bg-ink-950">
+  <section class="border-t border-deep-800 bg-deep-950">
     <div class="container-page py-16 md:py-20">
       <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-14">
         <div>
@@ -529,13 +529,13 @@ const jsonLd = [
           <div class="mt-8 flex flex-wrap gap-3">
             <a
               href="/rfq/"
-              class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
+              class="rounded-md bg-solar-500 px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
             >
               Upload Drawing
             </a>
             <a
               href="/how-it-works/"
-              class="rounded-md border border-ink-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+              class="rounded-md border border-deep-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               See how the order runs
             </a>

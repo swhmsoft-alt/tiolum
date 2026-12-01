@@ -69,10 +69,14 @@ export const CAPABILITIES = {
    * 评估更适合的工艺方），而不是直接退回。
    */
   maxPartSize: {
-    milling: 'Typical review envelope 400 × 300 × 250 mm',
-    turning: 'Typical review envelope Ø300 mm',
+    /** 完整表述（含"machining envelope"语义），供单独引用时使用。 */
+    milling: 'Typical machining envelope 400 × 300 × 250 mm',
+    turning: 'Typical machining envelope Ø300 mm',
+    /** 裸数值 —— 供已经在表头/条目名里说明"包络"的表格使用，避免重复表述。 */
+    millingValue: '400 × 300 × 250 mm',
+    turningValue: 'Ø300 mm',
     note:
-      'The final envelope is confirmed per drawing during engineering review. Parts outside the typical envelope are assessed for a workable route rather than declined outright.',
+      'The final machining envelope is confirmed per drawing during engineering review. Parts outside the typical envelope are assessed for a workable route rather than declined outright.',
   },
 
   finishing: ['As machined', 'Passivation', 'Bead blasting', 'Anodizing (where the grade supports it)'] as const,

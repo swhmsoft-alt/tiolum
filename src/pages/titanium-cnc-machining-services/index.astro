@@ -79,11 +79,11 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
   <!-- 1. Hero —— 深底非对称分栏，指标带替代参数长句 -->
-  <section class="hero-grid bg-ink-950">
+  <section class="hero-grid bg-deep-950">
     <div class="container-page py-16 md:py-24">
       <div class="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
         <div>
-          <p class="eyebrow text-ti-300">Titanium CNC Machining Services</p>
+          <p class="eyebrow text-solar-300">Titanium CNC Machining Services</p>
           <h1 class="mt-4 text-4xl leading-[1.08] tracking-tight text-white md:text-5xl">
             3-Axis and 4-Axis Titanium Milling with the Scope Confirmed Before Quotation
           </h1>
@@ -97,7 +97,7 @@ const jsonLd = [
           <dl class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-ink-700 sm:grid-cols-4">
             {
               SERVICE_METRICS.map((metric) => (
-                <div class="bg-ink-950 px-4 py-4">
+                <div class="bg-deep-950 px-4 py-4">
                   <dt class="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink-400">
                     {metric.label}
                   </dt>
@@ -111,7 +111,7 @@ const jsonLd = [
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href="/rfq/"
-              class="shrink-0 whitespace-nowrap rounded-md bg-ti-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
+              class="shrink-0 whitespace-nowrap rounded-md bg-solar-500 px-7 py-3.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
             >
               Request Quote
             </a>
@@ -131,7 +131,7 @@ const jsonLd = [
         </div>
 
         <figure class="relative">
-          <div class="overflow-hidden rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-2xl shadow-black/40">
+          <div class="overflow-hidden rounded-xl border border-deep-700 bg-deep-900 p-2 shadow-2xl shadow-black/40">
             <MediaImage asset="svc-hero-mill-floor" variant="plain" showCaption={false} />
           </div>
           <figcaption class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-400">
@@ -318,11 +318,11 @@ const jsonLd = [
   />
 
   <!-- 9. 收口 CTA -->
-  <section class="bg-ink-950">
+  <section class="bg-deep-950">
     <div class="container-page py-16 md:py-20">
       <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
         <div>
-          <p class="eyebrow text-ti-300">Next step</p>
+          <p class="eyebrow text-solar-300">Next step</p>
           <h2 class="mt-3 text-2xl text-white md:text-3xl">Have a Drawing?</h2>
           <p class="mt-4 max-w-2xl leading-relaxed text-ink-300">
             Send the drawing and we will confirm whether it fits the 3/4-axis scope, what tolerance is realistic
@@ -332,13 +332,13 @@ const jsonLd = [
         <div class="flex flex-wrap gap-3 lg:justify-end">
           <a
             href="/rfq/"
-            class="rounded-md bg-white px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
+            class="rounded-md bg-solar-500 px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-solar-400"
           >
             Upload Drawing
           </a>
           <a
             href="/contact/"
-            class="rounded-md border border-ink-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+            class="rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
             Talk to an Engineer
           </a>
