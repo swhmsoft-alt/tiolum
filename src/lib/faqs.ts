@@ -83,6 +83,16 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
       a: 'Yes. The drawing record, the engineering review outcome and the inspection plan are archived, so a repeat order starts from a confirmed scope instead of a fresh review.',
     },
   ],
+  '/industries/': [
+    {
+      q: 'Does the machining route change between industries?',
+      a: `No. All of them run on ${CAPABILITIES.processes.join(' and ')} at ${CAPABILITIES.tolerance}, with a material certificate 3.1 (EN 10204) for the delivered batch. Parts outside the milling route are still reviewed, and we tell you which route each one takes before any quotation.`,
+    },
+    {
+      q: 'Is the grade on this page a prescription?',
+      a: 'No. It is a starting point per environment. The engineering review checks grade and geometry against your drawing and your stated medium before anything is quoted, and the grade named on your drawing prevails.',
+    },
+  ],
   '/materials/': [
     {
       q: 'Which grade should I choose?',

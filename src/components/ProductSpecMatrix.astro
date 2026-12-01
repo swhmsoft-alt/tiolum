@@ -1,0 +1,94 @@
+---
+/**
+ * ProductSpecMatrix.astro — 材料 / 公差 / 后处理 对照矩阵 + 牌号与行业关联
+ *
+ * 版面契约：上半部三行对照表（项目 | 规格 | 补充说明），
+ * 下半部两条关联带（可指定的牌号 / 常见服役行业），各带右侧行动链接。
+ * 取代原先「两列表格 + 两张同质卡片」的组合。
+ */
+interface Props {
+  /** 三行对照表。 */
+  rows: { item: string; value: string; note?: string }[];
+  /** 牌号关联带。 */
+  grades: { name: string; href: string }[];
+  /** 行业关联带。 */
+  industries: { name: string; href: string }[];
+}
+
+const { rows, grades, industries } = Astro.props;
+---
+
+<div class="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+  <div>
+    <div class="overflow-x-auto">
+      <table class="data-table min-w-[34rem]">
+        <caption class="sr-only">Material, tolerance and finishing for this part</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="w-40 whitespace-normal">Item</th>
+            <th scope="col" class="whitespace-normal">Specification</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row" class="align-top whitespace-normal">{row.item}</th>
+                <td class="align-top">
+                  <span class="text-ink-950">{row.value}</span>
+                  {row.note && <span class="mt-1 block text-sm text-ink-500">{row.note}</span>}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-8">
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-ink-950">Grades for this part</h3>
+      <ul class="mt-3 flex flex-col gap-2">
+        {
+          grades.map((grade) => (
+            <li>
+              <a
+                href={grade.href}
+                class="flex items-baseline justify-between gap-4 border-b border-ink-200 pb-2 text-sm text-ink-700 transition-colors hover:text-ti-700"
+              >
+                <span>{grade.name}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/materials/" class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4">
+        Compare all grades →
+      </a>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-ink-950">Industries for this part</h3>
+      <ul class="mt-3 flex flex-col gap-2">
+        {
+          industries.map((industry) => (
+            <li>
+              <a
+                href={industry.href}
+                class="flex items-baseline justify-between gap-4 border-b border-ink-200 pb-2 text-sm text-ink-700 transition-colors hover:text-ti-700"
+              >
+                <span>{industry.name}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/industries/" class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4">
+        All industry applications →
+      </a>
+    </div>
+  </div>
+</div>

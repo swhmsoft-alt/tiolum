@@ -280,6 +280,247 @@ const ASSETS = [
       'sheet with only ruled lines, industrial lighting, ' + COMMON + '.',
   },
   {
+    file: 'wf-hero-loop.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide bench view in a titanium machining workshop: a machined titanium bracket lying between an ' +
+      'unfolded engineering drawing sheet showing only blank ruled lines and an open document folder with ' +
+      'blank printed forms, a vernier caliper and a pen beside them, cool directional lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'wf-confidentiality.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A metal desk with a closed document folder containing a rolled drawing sheet, a sealed plain envelope ' +
+      'and a blank plastic badge card lying next to it, industrial office lighting, cool grey tones, ' + COMMON + '.',
+  },
+  {
+    file: 'wf-repeat-order.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A workshop wall shelf holding labelled plain metal document boxes, one box open with a paper folder ' +
+      'of blank printed sheets and a rolled drawing inside, plain unlabelled metal surfaces, industrial ' +
+      'lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'wf-cta-drawing.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering bench with a tablet lying flat showing a blank upload screen with no readable text, a ' +
+      'rolled drawing sheet showing only blank ruled lines, a machined titanium bracket and a steel caliper, ' +
+      'warm bench lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'ind-hero-environments.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide interior view of a titanium machining workshop bench holding four different machined titanium components arranged in a row: a flat brake tab with a machined boss, a round flange with a bolt circle, a long shaft with milled flats, and a block housing with ports, each on a separate steel tray with a blank routing card, cool neutral industrial lighting, ' +
+      COMMON +
+      '.',
+  },
+  {
+    file: 'ind-cta-selection.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering bench with four small titanium sample discs of different grades arranged beside a blank printed selection sheet showing only ruled lines and a steel caliper, warm bench lighting, ' +
+      COMMON +
+      '.',
+  },
+  {
+    file: 'cs-hero-examples.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide bench view in a titanium machining workshop with six different machined titanium components laid out in ' +
+      'two rows on steel trays: a round flange with a bolt circle, an L-shaped bracket, a block housing with a ' +
+      'machined cavity, a stepped shaft, a small wear sleeve and a thin cover plate, each with a blank routing ' +
+      'card, cool directional industrial lighting, ' +
+      COMMON +
+      '.',
+  },
+  {
+    file: 'cs-cta-drawing.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering desk with an open document folder of blank printed sheets showing only ruled lines, a machined ' +
+      'titanium flange with a bolt circle resting beside it, a vernier caliper and a pen, warm bench lighting, ' +
+      COMMON +
+      '.',
+  },
+  {
+    file: 'cs-detail-flange.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Close three quarter view of a machined titanium raised-face flange with a defined bolt circle, concentric ' +
+      'stepped bore and a bright machined sealing land, resting on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'cs-detail-bracket.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Close three quarter view of a machined titanium L-shaped support bracket with a relieved inside corner, a ' +
+      'slotted adjustment row and a countersunk mounting hole, on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'cs-detail-housing.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Close three quarter view of a machined titanium open-face sensor housing with a milled rectangular cavity, ' +
+      'port bosses and a sealing land, beside its flat cover plate, on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'cs-detail-shaft.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Close three quarter view of a machined titanium stepped shaft with turned journals and a separate wear sleeve ' +
+      'bush lying beside it, bright turned and milled surfaces, on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'cs-detail-sample.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A worn titanium component with a scuffed sealing face lying on a bench next to a newly machined replacement ' +
+      'part of the same shape and a paper sheet of blank ruled lines, industrial lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'cs-detail-oem.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium interface set of two matching plates with a shared bolt pattern lying on a steel bench next ' +
+      'to a blank printed revision sheet showing only ruled lines, industrial lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-mounting-brackets.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium L-shaped mounting bracket with a relieved inside corner, a row of adjustment slots ' +
+      'and two countersunk bolt holes, standing on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-adapter-plates.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A flat machined titanium adapter plate with two separate hole patterns at different spacings and a relieved ' +
+      'edge, lying on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-sensor-housings.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium sensor housing with a threaded port boss and a machined spigot face, standing beside its ' +
+      'flat cover plate on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-manifold-blocks.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium manifold block with cross-drilled intersecting ports on two faces and a milled mounting ' +
+      'slot, on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-interface-plates.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A flat machined titanium interface plate with countersunk holes on a stepped grid and a ground sealing edge, ' +
+      'on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-fixture-locating-blocks.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A stepped machined titanium fixture locating block with a central bore and a relieved shoulder, on a dark ' +
+      'grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-connector-housings.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium connector housing with a milled rectangular cavity, locking features and a mounting flange, ' +
+      'on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-blind-flanges.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A solid machined titanium blind flange disc with a raised sealing face and a bolt circle, on a dark grey ' +
+      'bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-mounting-flanges.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium mounting flange with a counterbored bolt circle and a chamfered outer rim, on a dark grey ' +
+      'bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-adapter-flanges.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium adapter flange with a stepped concentric bore and a machined sealing land, on a dark grey ' +
+      'bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-robot-mounting-bases.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A thick machined titanium robot mounting base plate with a recessed pocket and a heavy bolt pattern, standing ' +
+      'on edge on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-post-mount-160-brake-tab.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A machined titanium post mount 160 brake tab with a raised cylindrical post, an angled machined caliper face ' +
+      'and two mounting holes, on a dark grey bench, ' + COMMON + '.',
+  },
+  {
+    file: 'prod-cta-drawing.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering review bench with a rolled metal drawing sheet showing only blank ruled lines, a machined ' +
+      'titanium bracket, a steel caliper and a vernier gauge, warm bench lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'qual-hero-inspection.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide interior view of an inspection station in a titanium machining workshop: a granite surface ' +
+      'plate with a machined titanium bracket on it, a coordinate measuring machine bridge above, a steel ' +
+      'bench with a dial indicator and gauge blocks beside it, a printed sheet showing only blank ruled ' +
+      'lines, cool neutral lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'qual-document-review.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'An engineering desk with an open document folder holding blank printed forms showing only ruled ' +
+      'lines, a rolled drawing sheet with blank ruled lines, a machined titanium bracket, a vernier caliper ' +
+      'and a pen, warm bench lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'qual-weld-recheck.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A small welded titanium bracket clamped on a steel bench with a dial indicator contacting the welded ' +
+      'seam area, a caliper and a small torch beside it, visible TIG weld bead on brushed titanium, ' +
+      'industrial lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'qual-dual-review.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Two separate inspection benches side by side seen from above at an angle, each holding a titanium ' +
+      'sample part, a dial indicator and a blank printed checklist sheet on a metal tray, neutral desk ' +
+      'lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'qual-cta-report.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'A steel bench with an open document folder holding blank printed inspection forms showing only ruled ' +
+      'lines, beside a titanium machined part nested in white foam inside a small tray, soft directional ' +
+      'lighting, ' + COMMON + '.',
+  },
+  {
     file: 'mat-hero-grade-stock.jpg',
     aspect_ratio: '16:9',
     prompt:

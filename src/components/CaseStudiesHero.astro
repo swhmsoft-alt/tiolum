@@ -1,0 +1,108 @@
+---
+/**
+ * CaseStudiesHero.astro — /case-studies/ 首屏
+ *
+ * 版面契约：深底 hero-grid 非对称分栏（1.15fr / 1fr），左信息右视觉锚点；
+ * 左侧 eyebrow → 面包屑 → H1 → 导语 → 匿名声明条（不是普通段落）→
+ * 结论前置（深底 KeyTakeaway）→ 双 CTA；右侧通栏影像；底部 4 格指标带。
+ *
+ * 与 IndustriesHero 的区别：本页 Hero 额外承载面包屑与「匿名示例」声明，
+ * 声明条用 warn 底色与正文区隔，避免与导语混成一段。
+ */
+import MediaImage from './MediaImage.astro';
+import KeyTakeaway from './KeyTakeaway.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  notice: string;
+  takeaway: string;
+  media: string;
+  metrics: { label: string; value: string; hint: string }[];
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+  breadcrumbs: { label: string; href?: string }[];
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  notice,
+  takeaway,
+  media,
+  metrics,
+  primary,
+  secondary,
+  breadcrumbs,
+} = Astro.props;
+---
+
+<section class="hero-grid bg-ink-950">
+  <div class="container-page py-14 md:py-20">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        {
+          breadcrumbs.map((crumb, index) => (
+            <li class="flex items-center gap-2">
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {crumb.href ? (
+                <a href={crumb.href} class="transition-colors hover:text-white">
+                  {crumb.label}
+                </a>
+              ) : (
+                <span class="text-ink-200" aria-current="page">{crumb.label}</span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="mt-8 grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow text-ti-300">{eyebrow}</p>
+        <h1 class="mt-3 max-w-2xl text-3xl text-white md:text-4xl">{title}</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-300">{lead}</p>
+
+        <p class="mt-5 max-w-2xl rounded-md border border-warn-500/40 bg-warn-500/10 px-4 py-3 text-sm leading-relaxed text-warn-200">
+          {notice}
+        </p>
+
+        <KeyTakeaway body={takeaway} tone="dark" />
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={primary.href}
+            class="shrink-0 whitespace-nowrap rounded-md bg-ti-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ti-500"
+          >
+            {primary.label}
+          </a>
+          <a
+            href={secondary.href}
+            class="shrink-0 whitespace-nowrap text-sm font-semibold text-ti-300 underline underline-offset-4 transition-colors hover:text-white"
+          >
+            {secondary.label}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:justify-self-end">
+        <MediaImage asset={media} variant="plain" captionClass="text-ink-400" />
+      </div>
+    </div>
+
+    <dl class="mt-12 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        metrics.map((metric) => (
+          <div class="bg-ink-950 px-5 py-5">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-ti-300">{metric.label}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-white">{metric.value}</dd>
+            <dd class="mt-1 text-xs leading-relaxed text-ink-400">{metric.hint}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

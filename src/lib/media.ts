@@ -15,8 +15,8 @@
 export interface MediaModule {
   /** 绑定到的内容模块标识，与页面路由或数据 slug 对应。 */
   id: string;
-  /** 模块类型：零件族 / 材料牌号 / 行业 / 流程环节 / 能力板块。 */
-  kind: 'part' | 'material' | 'industry' | 'step' | 'capability';
+  /** 模块类型：零件族 / 材料牌号 / 行业 / 流程环节 / 能力板块 / 案例。 */
+  kind: 'part' | 'material' | 'industry' | 'step' | 'capability' | 'case';
   /** 该模块下这张图的用途说明（一句话）。 */
   use: string;
 }
@@ -342,6 +342,352 @@ export const MEDIA_ASSETS: MediaAsset[] = [
       'Send the drawing: the grade is confirmed against the service environment during engineering review, before the quotation.',
     modules: [
       { id: 'materials-hub-cta', kind: 'material', use: '材料页 CTA 视觉锚点' },
+    ],
+  },
+  {
+    id: 'wf-hero-loop',
+    file: 'wf-hero-loop.jpg',
+    aspect: '16:9',
+    subject: '订单闭环主视觉',
+    alt: 'A titanium machined bracket on a workbench between an engineering drawing sheet and a shipping document folder, with a caliper and a pen.',
+    caption:
+      'The loop closes on the record: the drawing, the material certificate and the inspection report become the input of the next order.',
+    modules: [
+      { id: 'workflow-hero', kind: 'capability', use: '流程页 Hero 主视觉' },
+    ],
+  },
+  {
+    id: 'wf-confidentiality',
+    file: 'wf-confidentiality.jpg',
+    aspect: '4:3',
+    subject: '图纸保密工位',
+    alt: 'A locked document folder with a drawing sheet inside on a metal desk, next to a sealed envelope and an ID badge.',
+    caption:
+      'The drawing is reviewed internally first; no partner sees the file before a mutual NDA is in place.',
+    modules: [
+      { id: 'workflow-confidentiality', kind: 'capability', use: '流程页保密段影像' },
+    ],
+  },
+  {
+    id: 'wf-repeat-order',
+    file: 'wf-repeat-order.jpg',
+    aspect: '4:3',
+    subject: '复购归档检索',
+    alt: 'An archive shelf of labelled metal document boxes on a workshop wall, with one open box holding a drawing folder and a material certificate.',
+    caption:
+      'The drawing revision, the material certificate and the inspection plan are archived, so a repeat order starts from a known-good specification.',
+    modules: [
+      { id: 'workflow-repeat', kind: 'capability', use: '流程页复购段影像' },
+    ],
+  },
+  {
+    id: 'wf-cta-drawing',
+    file: 'wf-cta-drawing.jpg',
+    aspect: '4:3',
+    subject: '图纸提交工位',
+    alt: 'An engineering bench with a tablet showing a blank drawing upload screen, a rolled drawing sheet, a machined titanium part and a caliper.',
+    caption:
+      'Send the drawing: feasibility and scope are confirmed before any quotation is issued.',
+    modules: [
+      { id: 'workflow-cta', kind: 'capability', use: '流程页 CTA 视觉锚点' },
+    ],
+  },
+  {
+    id: 'cs-hero-examples',
+    file: 'cs-hero-examples.jpg',
+    aspect: '16:9',
+    subject: '六个匿名案例代表零件',
+    alt: 'Six different machined titanium components laid out in two rows on steel trays on a workshop bench: a flange, an L-bracket, a housing, a stepped shaft, a sleeve and a cover plate.',
+    caption:
+      'Six anonymised examples, one per machined part family: a flange, a bracket, a housing, a shaft, a replacement part and an OEM component.',
+    modules: [
+      { id: 'case-studies-hero', kind: 'capability', use: '案例页 Hero 主视觉' },
+    ],
+  },
+  {
+    id: 'cs-cta-drawing',
+    file: 'cs-cta-drawing.jpg',
+    aspect: '4:3',
+    subject: '案例对照工位',
+    alt: 'An open document folder of blank printed sheets beside a machined titanium flange with a bolt circle, a vernier caliper and a pen.',
+    caption:
+      'Send a drawing similar to one of these: we confirm the family it belongs to, the features that drive tolerance, and the documents that ship with the order.',
+    modules: [
+      { id: 'case-studies-cta', kind: 'capability', use: '案例页 CTA 视觉锚点' },
+    ],
+  },
+  {
+    id: 'ind-hero-environments',
+    file: 'ind-hero-environments.jpg',
+    aspect: '16:9',
+    subject: '四类服役环境代表零件',
+    alt: 'Four different machined titanium components on separate steel trays on a workshop bench: a brake tab, a flanged ring, a milled shaft and a block housing.',
+    caption:
+      'The same machining route serves all four environments. What differs is the failure each part has to prevent — and that is what sets the grade, the geometry and the inspection plan.',
+    modules: [
+      { id: 'industries-hero', kind: 'industry', use: '行业页 Hero 主视觉' },
+    ],
+  },
+  {
+    id: 'ind-cta-selection',
+    file: 'ind-cta-selection.jpg',
+    aspect: '4:3',
+    subject: '选型评审工位',
+    alt: 'Four titanium sample discs of different sizes beside a blank selection sheet with ruled lines and a steel caliper on a workbench.',
+    caption:
+      'Send the drawing together with the medium and the failure you are preventing: grade and geometry are confirmed against both before the quotation.',
+    modules: [
+      { id: 'industries-cta', kind: 'industry', use: '行业页 CTA 视觉锚点' },
+    ],
+  },
+  {
+    id: 'cs-detail-flange',
+    file: 'cs-detail-flange.jpg',
+    aspect: '4:3',
+    subject: '化工法兰案例零件',
+    alt: 'A machined titanium raised-face flange with a bolt circle, a concentric stepped bore and a bright sealing land on a dark bench.',
+    caption:
+      'Sealing-face flanges and stepped fittings: the bolt-circle position and the face flatness decide whether the wetted joint holds.',
+    modules: [{ id: 'case-flanges', kind: 'case', use: '化工法兰案例主图' }],
+  },
+  {
+    id: 'cs-detail-bracket',
+    file: 'cs-detail-bracket.jpg',
+    aspect: '4:3',
+    subject: '电镀支架案例零件',
+    alt: 'A machined titanium L-shaped support bracket with a relieved inside corner, a slotted adjustment row and a countersunk hole.',
+    caption:
+      'Rack and carrier support brackets: hole-pattern position and mounting-face flatness are measured against the drawing datums.',
+    modules: [{ id: 'case-brackets', kind: 'case', use: '电镀支架案例主图' }],
+  },
+  {
+    id: 'cs-detail-housing',
+    file: 'cs-detail-housing.jpg',
+    aspect: '4:3',
+    subject: '化工壳体案例零件',
+    alt: 'A machined titanium open-face sensor housing with a milled rectangular cavity and port bosses, beside its flat cover plate.',
+    caption:
+      'An open-face housing and its cover: the machined cavity, the port bosses and the sealing lands are the features that matter.',
+    modules: [{ id: 'case-housings', kind: 'case', use: '化工壳体案例主图' }],
+  },
+  {
+    id: 'cs-detail-shaft',
+    file: 'cs-detail-shaft.jpg',
+    aspect: '4:3',
+    subject: '电镀轴类案例零件',
+    alt: 'A machined titanium stepped shaft with turned journals lying beside a separate wear sleeve bush.',
+    caption:
+      'Stepped shafts and wear sleeve bushes: diameter, roundness and runout are reported at the callout stations.',
+    modules: [{ id: 'case-shafts', kind: 'case', use: '电镀轴类案例主图' }],
+  },
+  {
+    id: 'cs-detail-sample',
+    file: 'cs-detail-sample.jpg',
+    aspect: '4:3',
+    subject: '备件复刻案例零件',
+    alt: 'A worn titanium component with a scuffed face lying next to a newly machined replacement part of the same shape.',
+    caption:
+      'An obsolete wetted component reproduced from a physical sample, with the reconstructed features and the deviations listed against the worn original.',
+    modules: [{ id: 'case-replacement', kind: 'case', use: '备件复刻案例主图' }],
+  },
+  {
+    id: 'cs-detail-oem',
+    file: 'cs-detail-oem.jpg',
+    aspect: '4:3',
+    subject: 'OEM 组件案例零件',
+    alt: 'A machined titanium interface set of two matching plates with a shared bolt pattern next to a blank revision sheet.',
+    caption:
+      'A revision-controlled OEM component and a two-part interface set, supplied against the released drawing revision the report is linked to.',
+    modules: [{ id: 'case-oem', kind: 'case', use: 'OEM 组件案例主图' }],
+  },
+  {
+    id: 'prod-mounting-brackets',
+    file: 'prod-mounting-brackets.jpg',
+    aspect: '4:3',
+    subject: '安装支架',
+    alt: 'A machined titanium L-shaped mounting bracket with a relieved inside corner, a row of adjustment slots and two countersunk bolt holes.',
+    caption:
+      'L-shaped mounting brackets: the slot positions and the flatness of the machined mounting face decide whether the part can be assembled without shimming.',
+    modules: [{ id: 'titanium-mounting-brackets', kind: 'part', use: '安装支架产品页主图' }],
+  },
+  {
+    id: 'prod-adapter-plates',
+    file: 'prod-adapter-plates.jpg',
+    aspect: '4:3',
+    subject: '转接板',
+    alt: 'A flat machined titanium adapter plate with two separate hole patterns at different spacings and a relieved edge.',
+    caption:
+      'Adapter plates carry two hole groups at different spacings. Both groups are measured against the drawing datums, not against each other.',
+    modules: [{ id: 'titanium-adapter-plates', kind: 'part', use: '转接板产品页主图' }],
+  },
+  {
+    id: 'prod-sensor-housings',
+    file: 'prod-sensor-housings.jpg',
+    aspect: '4:3',
+    subject: '传感器壳体',
+    alt: 'A machined titanium sensor housing with a threaded port boss and a machined spigot face, standing beside its flat cover plate.',
+    caption:
+      'Sensor housings are judged on the spigot face and the port thread: those two features are what the instrument actually seals against.',
+    modules: [{ id: 'titanium-sensor-housings', kind: 'part', use: '传感器壳体产品页主图' }],
+  },
+  {
+    id: 'prod-manifold-blocks',
+    file: 'prod-manifold-blocks.jpg',
+    aspect: '4:3',
+    subject: '歧管块',
+    alt: 'A machined titanium manifold block with cross-drilled intersecting ports on two faces and a milled mounting slot.',
+    caption:
+      'Manifold blocks: cross-drilled intersecting ports mean the drilling sequence and the chip clearance are decided before the first cut.',
+    modules: [{ id: 'titanium-manifold-blocks', kind: 'part', use: '歧管块产品页主图' }],
+  },
+  {
+    id: 'prod-interface-plates',
+    file: 'prod-interface-plates.jpg',
+    aspect: '4:3',
+    subject: '接口板',
+    alt: 'A flat machined titanium interface plate with countersunk holes on a stepped grid and a ground sealing edge.',
+    caption:
+      'Interface plates: the countersunk hole position and the ground sealing edge are what make the joint repeatable.',
+    modules: [{ id: 'titanium-interface-plates', kind: 'part', use: '接口板产品页主图' }],
+  },
+  {
+    id: 'prod-fixture-locating-blocks',
+    file: 'prod-fixture-locating-blocks.jpg',
+    aspect: '4:3',
+    subject: '夹具定位块',
+    alt: 'A stepped machined titanium fixture locating block with a central bore and a relieved shoulder.',
+    caption:
+      'Locating blocks repeat work: the bore and the relieved shoulder are the two features that decide whether a fixture can be swapped without re-setting.',
+    modules: [{ id: 'titanium-fixture-locating-blocks', kind: 'part', use: '夹具定位块产品页主图' }],
+  },
+  {
+    id: 'prod-connector-housings',
+    file: 'prod-connector-housings.jpg',
+    aspect: '4:3',
+    subject: '连接器壳体',
+    alt: 'A machined titanium connector housing with a milled rectangular cavity, locking features and a mounting flange.',
+    caption:
+      'Connector housings: the cavity dimensions and the locking features are machined, not moulded, so they are quoted from the drawing.',
+    modules: [{ id: 'titanium-connector-housings', kind: 'part', use: '连接器壳体产品页主图' }],
+  },
+  {
+    id: 'prod-blind-flanges',
+    file: 'prod-blind-flanges.jpg',
+    aspect: '4:3',
+    subject: '盲板法兰',
+    alt: 'A solid machined titanium blind flange disc with a raised sealing face and a bolt circle.',
+    caption:
+      'Blind flanges: the raised sealing face is the surface that carries the load and the seal, and it is machined as one piece.',
+    modules: [{ id: 'titanium-blind-flanges', kind: 'part', use: '盲板法兰产品页主图' }],
+  },
+  {
+    id: 'prod-mounting-flanges',
+    file: 'prod-mounting-flanges.jpg',
+    aspect: '4:3',
+    subject: '安装法兰',
+    alt: 'A machined titanium mounting flange with a counterbored bolt circle and a chamfered outer rim.',
+    caption:
+      'Mounting flanges: counterbore depth and bolt-circle position are the two callouts that come back on every inspection report.',
+    modules: [{ id: 'titanium-mounting-flanges', kind: 'part', use: '安装法兰产品页主图' }],
+  },
+  {
+    id: 'prod-adapter-flanges',
+    file: 'prod-adapter-flanges.jpg',
+    aspect: '4:3',
+    subject: '转接法兰',
+    alt: 'A machined titanium adapter flange with a stepped concentric bore and a machined sealing land.',
+    caption:
+      'Adapter flanges pair two bore sizes on one face; the concentricity between them is reported as a separate measurement.',
+    modules: [{ id: 'titanium-adapter-flanges', kind: 'part', use: '转接法兰产品页主图' }],
+  },
+  {
+    id: 'prod-robot-mounting-bases',
+    file: 'prod-robot-mounting-bases.jpg',
+    aspect: '4:3',
+    subject: '机械臂安装座',
+    alt: 'A thick machined titanium robot mounting base plate with a recessed pocket and a heavy bolt pattern.',
+    caption:
+      'Robot mounting bases: the flatness of the machined interface face and the depth of the pocket are what keep the arm repeatable between setups.',
+    modules: [{ id: 'titanium-robot-mounting-bases', kind: 'part', use: '机械臂安装座产品页主图' }],
+  },
+  {
+    id: 'prod-post-mount-160-brake-tab',
+    file: 'prod-post-mount-160-brake-tab.jpg',
+    aspect: '4:3',
+    subject: 'Post Mount 160 刹车安装片',
+    alt: 'A machined titanium post mount 160 brake tab with a raised cylindrical post, an angled machined caliper face and two mounting holes.',
+    caption:
+      'The Post Mount 160 brake tab: the post axis, the angled caliper face and the mounting hole spacing are the features the caliper depends on.',
+    modules: [{ id: 'titanium-post-mount-160-brake-tab', kind: 'part', use: '英雄单品刹车安装片产品页主图' }],
+  },
+  {
+    id: 'prod-cta-drawing',
+    file: 'prod-cta-drawing.jpg',
+    aspect: '4:3',
+    subject: '图纸评审台',
+    alt: 'An engineering review bench with a rolled metal drawing sheet showing only blank ruled lines, a machined titanium bracket, a steel caliper and a vernier gauge.',
+    caption:
+      'Every enquiry starts at the drawing: the features that drive tolerance and the batch size that fits your schedule are confirmed here.',
+    modules: [{ id: 'product-detail-cta', kind: 'part', use: '产品页 CTA 视觉锚点' }],
+  },
+  {
+    id: 'qual-hero-inspection',
+    file: 'qual-hero-inspection.jpg',
+    aspect: '16:9',
+    subject: '检测工位主视觉',
+    alt: 'A machined titanium bracket on a granite surface plate with a coordinate measuring machine bridge above it and a printed inspection sheet beside the plate.',
+    caption:
+      'Inspection starts before the batch runs: the drawing, the measured features and the report you will receive are fixed in the same plan.',
+    modules: [
+      { id: 'quality-hero', kind: 'capability', use: '质量页 Hero 主视觉' },
+    ],
+  },
+  {
+    id: 'qual-document-review',
+    file: 'qual-document-review.jpg',
+    aspect: '4:3',
+    subject: '检验报告与图纸对照',
+    alt: 'An engineering desk with an open inspection report folder, a drawing sheet showing only blank ruled lines, and a machined titanium part with a caliper.',
+    caption:
+      'Each document is issued against the drawing revision that was quoted, so the recorded values can be compared against your own drawing line by line.',
+    modules: [
+      { id: 'quality-documents', kind: 'capability', use: '质量页交付文件段影像' },
+    ],
+  },
+  {
+    id: 'qual-weld-recheck',
+    file: 'qual-weld-recheck.jpg',
+    aspect: '4:3',
+    subject: '焊后复检工位',
+    alt: 'A small welded titanium bracket clamped on a bench with a dial indicator against the welded seam and a caliper beside it.',
+    caption:
+      'Welded features are re-inspected dimensionally after the weld, and the distortion and corrective-machining route are agreed before production.',
+    modules: [
+      { id: 'quality-welding', kind: 'capability', use: '质量页焊接复检段影像' },
+    ],
+  },
+  {
+    id: 'qual-dual-review',
+    file: 'qual-dual-review.jpg',
+    aspect: '4:3',
+    subject: '双源检验能力比对',
+    alt: 'Two separate inspection benches side by side, each with a titanium sample part, a dial indicator and a blank inspection checklist.',
+    caption:
+      'The same drawing revision is quoted by two qualified suppliers independently, and the comparison covers inspection capability, not only commercial terms.',
+    modules: [
+      { id: 'quality-dual-source', kind: 'capability', use: '质量页双源检验保护段影像' },
+    ],
+  },
+  {
+    id: 'qual-cta-report',
+    file: 'qual-cta-report.jpg',
+    aspect: '4:3',
+    subject: '随货检验文件打包',
+    alt: 'A document folder holding an inspection report and a material certificate on a steel bench beside a packed titanium part in foam.',
+    caption:
+      'Send the drawing: the inspection plan, and the documents it commits to, are written down before the quotation is issued.',
+    modules: [
+      { id: 'quality-cta', kind: 'capability', use: '质量页 CTA 视觉锚点' },
     ],
   },
   {

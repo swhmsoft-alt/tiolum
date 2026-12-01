@@ -1,0 +1,93 @@
+---
+/**
+ * CaseArchiveGroups.astro — /case-studies/ 案例档案段
+ *
+ * 版面契约：**按服役环境分组**，每组一个行业标题 + 组内条目行。
+ * 条目行内部为「左：标题+摘要+零件族链接 / 右：四个字段的紧凑 dl」，
+ * 字段行用细分隔线对齐，不是卡片网格 —— 避免 6 张同质卡的模板腔。
+ */
+interface Props {
+  groups: {
+    industry: string;
+    rows: {
+      slug: string;
+      title: string;
+      summary: string;
+      familyName: string;
+      familySlug: string;
+      material: string;
+      batch: string;
+      finishing: string;
+      inspection: string;
+      leadTime: string;
+    }[];
+  }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<div class="flex flex-col gap-12">
+  {
+    groups.map((group) => (
+      <section>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-ink-300 pb-3">
+          <h3 class="text-lg text-ink-950">{group.industry}</h3>
+          <p class="text-xs uppercase tracking-wider text-ink-500">
+            {group.rows.length} {group.rows.length === 1 ? 'example' : 'examples'}
+          </p>
+        </div>
+
+        <div class="flex flex-col">
+          {group.rows.map((row) => (
+            <article class="grid gap-6 border-b border-ink-200 py-7 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+              <div>
+                <h4 class="text-base font-semibold text-ink-950">
+                  <a href={`/case-studies/${row.slug}/`} class="transition-colors hover:text-ti-700">
+                    {row.title}
+                  </a>
+                </h4>
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-600">{row.summary}</p>
+                <p class="mt-3 text-sm">
+                  <span class="text-ink-500">Part family: </span>
+                  <a href={`/parts/${row.familySlug}/`} class="font-semibold text-ti-700 underline underline-offset-2">
+                    {row.familyName}
+                  </a>
+                </p>
+                <a
+                  href={`/case-studies/${row.slug}/`}
+                  class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
+                >
+                  Read the example →
+                </a>
+              </div>
+
+              <dl class="flex flex-col gap-2.5 text-sm">
+                <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt class="font-semibold text-ink-500 sm:w-24 sm:shrink-0">Material</dt>
+                  <dd class="text-ink-800">{row.material}</dd>
+                </div>
+                <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt class="font-semibold text-ink-500 sm:w-24 sm:shrink-0">Batch</dt>
+                  <dd class="text-ink-800">{row.batch}</dd>
+                </div>
+                <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt class="font-semibold text-ink-500 sm:w-24 sm:shrink-0">Finishing</dt>
+                  <dd class="text-ink-800">{row.finishing}</dd>
+                </div>
+                <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt class="font-semibold text-ink-500 sm:w-24 sm:shrink-0">Inspection</dt>
+                  <dd class="text-ink-800">{row.inspection}</dd>
+                </div>
+                <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt class="font-semibold text-ink-500 sm:w-24 sm:shrink-0">Lead time</dt>
+                  <dd class="text-ink-800">{row.leadTime}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</div>

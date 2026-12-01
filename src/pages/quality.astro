@@ -1,16 +1,45 @@
 ---
 /**
- * /quality/ — the trust page the asset-light model depends on.
+ * /quality/ — 检验与信任页。
  *
- * All inspection documents and scope boundaries come from capabilities.ts.
+ * 版面契约（10 段骨架各异，底色节奏 深→白→灰→白→灰→白→灰→白→灰→深）：
+ * 1. 深底非对称 Hero + 4 格指标带（QualityHero）
+ * 2. 白底 交付文件矩阵（DocumentMatrix）+ 报告对照影像
+ * 3. 灰底 检验流程纵向推进（InspectionFlow）
+ * 4. 白底 检测边界两栏对照（BoundaryColumns）
+ * 5. 灰底 焊接后复检（竖线清单 + 专属影像）
+ * 6. 白底 双源检验保护（不对称分栏 + 专属影像）
+ * 7. 灰底 路线归属行（OtherRoutes）
+ * 8. 白底 相关入口（LinkCard）
+ * 9. 灰底 FAQ 两列折叠（FaqSection）
+ * 10. 深底 非对称 CTA + 影像（QualityCta）
+ *
+ * 所有能力数字与检验文件清单来自 src/lib/quality-hub.ts（引用 CAPABILITIES）。
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqSection from '../components/FaqSection.astro';
-import KeyTakeaway from '../components/KeyTakeaway.astro';
+import LinkCard from '../components/LinkCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import MediaImage from '../components/MediaImage.astro';
+import BoundaryColumns from '../components/BoundaryColumns.astro';
+import OtherRoutes from '../components/OtherRoutes.astro';
+import QualityHero from '../components/QualityHero.astro';
+import DocumentMatrix from '../components/DocumentMatrix.astro';
+import InspectionFlow from '../components/InspectionFlow.astro';
+import QualityCta from '../components/QualityCta.astro';
 import { CAPABILITIES } from '../lib/capabilities';
 import { PAGE_FAQS } from '../lib/faqs';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
-import MediaImage from '../components/MediaImage.astro';
+import {
+  QUALITY_METRICS,
+  QUALITY_DOCUMENTS,
+  QUALITY_FLOW,
+  QUALITY_MEASURE_SIDES,
+  QUALITY_MEASURE_NOTE,
+  QUALITY_WELD_OBLIGATIONS,
+  QUALITY_DUAL_SOURCE_POINTS,
+  QUALITY_ROUTES,
+} from '../lib/quality-hub';
 
 const title = 'Quality and Inspection';
 const description =
@@ -23,251 +52,187 @@ const jsonLd = [
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Quality', path: '/quality/' }]),
   faqSchema(faqs),
 ];
-
-const workflow = [
-  {
-    step: 'Drawing review',
-    detail: 'Critical dimensions and tolerance features identified before production.',
-  },
-  {
-    step: 'First article inspection (FAI)',
-    detail: 'First part measured against the drawing before the batch continues.',
-  },
-  {
-    step: 'Dimensional report',
-    detail: 'Key features recorded and shared before shipment.',
-  },
-  {
-    step: 'Finishing confirmation',
-    detail: 'Surface treatment checked against the specification.',
-  },
-  {
-    step: 'Pre-packing final check',
-    detail: 'Visual and dimensional spot check; packing photos taken.',
-  },
-] as const;
 ---
 
 <BaseLayout title={title} description={description} path="/quality/" jsonLd={jsonLd}>
-  <!-- Page header -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <p class="eyebrow">Quality</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">
-        Every titanium claim here is tied to a document that ships with the order
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        What we check, what documents you receive, and how dual sourcing protects quality.
-      </p>
-      <KeyTakeaway
-        body={`Every titanium order ships with ${CAPABILITIES.inspection.join(', ')}. The plan is agreed before quotation, so you know which documents you will hold before you commit. Each one is issued against the drawing revision that was quoted — check it against your own drawing, and a feature outside tolerance is a rework or credit case rather than an argument.`}
+  <!-- 1 · 深底 Hero -->
+  <QualityHero
+    eyebrow="Quality"
+    title="Every titanium claim here is tied to a document that ships with the order"
+    lead="What we check, what documents you receive, and how dual sourcing protects quality."
+    takeaway={`Every titanium order ships with ${CAPABILITIES.inspection.join(', ')}. The plan is agreed before quotation, so you know which documents you will hold before you commit. Each one is issued against the drawing revision that was quoted — check it against your own drawing, and a feature outside tolerance is a rework or credit case rather than an argument.`}
+    media="qual-hero-inspection"
+    metrics={QUALITY_METRICS}
+    secondary={{ label: 'Review machining scope', href: '/capabilities/' }}
+  />
+
+  <!-- 2 · 白底 交付文件矩阵 -->
+  <section class="bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Documents"
+        title="Five documents, and when each one arrives"
+        intro="A document list is only useful if you know when it lands and what it proves. The set below is the one committed before quotation, and it does not change with batch size."
+        action={{ label: 'See machining scope', href: '/capabilities/' }}
       />
-    </div>
-  </section>
-
-  <!-- 影像位 -->
-  <section class="container-page pt-14 grid gap-8 md:grid-cols-2">
-    <MediaImage
-      asset="cmm-inspection"
-      class="max-w-3xl"
-    />
-    <MediaImage
-      asset="material-certificate"
-      class="max-w-3xl"
-    />
-  </section>
-
-  <!-- Inspection workflow -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl">Inspection Workflow</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      The inspection plan is agreed before quotation, so the documents you receive are known before you order.
-    </p>
-    <ol class="mt-8 flex flex-col gap-4">
-      {
-        workflow.map((item, index) => (
-          <li class="flex gap-5">
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ti-50 text-sm font-bold text-ti-700">
-              {index + 1}
-            </span>
-            <div>
-              <h3 class="text-lg">{item.step}</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.detail}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <!-- Documents -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">Documents You Receive</h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-        {
-          CAPABILITIES.inspection.map((doc) => (
-            <li class="card flex items-start gap-3 p-5">
-              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                ✓
-              </span>
-              <span class="text-sm leading-relaxed text-ink-800">{doc}</span>
-            </li>
-          ))
-        }
-        <li class="card flex items-start gap-3 p-5">
-          <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-            ✓
-          </span>
-          <span class="text-sm leading-relaxed text-ink-800">Finishing record (where applicable)</span>
-        </li>
-        <li class="card flex items-start gap-3 p-5">
-          <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-            ✓
-          </span>
-          <span class="text-sm leading-relaxed text-ink-800">Packing photos</span>
-        </li>
-      </ul>
-      <p class="mt-6 text-sm leading-relaxed text-ink-600">
-        Document set is confirmed before quotation. If a plant cannot provide a required document, we say so
-        before you order.
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <DocumentMatrix rows={QUALITY_DOCUMENTS} />
+        <div class="lg:justify-self-end">
+          <MediaImage asset="qual-document-review" variant="plain" />
+        </div>
+      </div>
+      <p class="mt-8 max-w-3xl border-l-2 border-ti-500 pl-4 text-sm leading-relaxed text-ink-600">
+        The document set is confirmed before quotation. If a manufacturing partner cannot provide a required
+        document, we say so before you order rather than after the batch runs.
       </p>
     </div>
   </section>
 
-  <!-- Measurement boundary -->
+  <!-- 3 · 灰底 检验流程 -->
   <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">What We Measure Here, and What We Arrange Externally</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        Two-dimensional measurements, thread checks and hardness confirmation happen inside the machining route.
-        Three-dimensional geometric tolerances are a different measurement class and are arranged with an external
-        inspection partner. We tell you which applies to your drawing at enquiry stage, not after production.
-      </p>
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
-        <div class="card p-6">
-          <h3 class="text-lg text-ink-950">Measured within the route</h3>
-          <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Inspection workflow"
+        title="Five checks, in the order they happen"
+        intro="The inspection plan is agreed before quotation, so the documents you receive are known before you order — and each stage below ends in a file, not in a promise."
+      />
+      <div class="mt-12">
+        <InspectionFlow steps={QUALITY_FLOW} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · 白底 检测边界 -->
+  <section class="bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Measurement boundary"
+        title="What we measure here, and what we arrange externally"
+        intro="Two-dimensional measurements, thread checks and hardness confirmation happen inside the machining route. Three-dimensional geometric tolerances are a different measurement class."
+      />
+      <div class="mt-10">
+        <BoundaryColumns sides={QUALITY_MEASURE_SIDES} footnote={QUALITY_MEASURE_NOTE} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · 灰底 焊接后复检 -->
+  <section class="border-t border-ink-200 bg-ink-50">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div>
+          <SectionHead
+            eyebrow="Welded parts"
+            title="Welded features are re-inspected after the weld"
+            intro="Where a part is welded rather than machined, the welded features are re-inspected dimensionally, and the distortion and corrective-machining route are agreed with you before production."
+            size="compact"
+          />
+          <ul class="mt-8 flex flex-col gap-4">
             {
-              CAPABILITIES.inspectionBoundary.inHouse.map((item) => (
-                <li class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ti-50 text-[11px] font-bold text-ti-700">
-                    ✓
-                  </span>
-                  {item}
-                </li>
+              QUALITY_WELD_OBLIGATIONS.map((item) => (
+                <li class="border-l-2 border-ti-500 pl-4 text-sm leading-relaxed text-ink-700">{item}</li>
               ))
             }
           </ul>
         </div>
-        <div class="card p-6">
-          <h3 class="text-lg text-ink-950">Arranged with external inspection</h3>
-          <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
+        <div class="lg:justify-self-end">
+          <MediaImage asset="qual-weld-recheck" variant="plain" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · 白底 双源检验保护 -->
+  <section class="bg-white">
+    <div class="container-page py-16 md:py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+        <div class="lg:justify-self-end">
+          <MediaImage asset="qual-dual-review" variant="plain" />
+        </div>
+        <div>
+          <SectionHead
+            eyebrow="Dual sourcing"
+            title="Why dual-source quoting protects quality"
+            intro="The same drawing revision is quoted by two qualified manufacturing partners independently. This is a quality control mechanism, not a bargaining tactic."
+            size="compact"
+          />
+          <ul class="mt-8 flex flex-col gap-6">
             {
-              CAPABILITIES.inspectionBoundary.outsourced.map((item) => (
-                <li class="flex items-start gap-3">
-                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warn-50 text-[11px] font-bold text-warn-600">
-                    ✕
-                  </span>
-                  {item}
+              QUALITY_DUAL_SOURCE_POINTS.map((entry) => (
+                <li>
+                  <p class="text-base font-bold text-ink-950">{entry.point}</p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{entry.detail}</p>
                 </li>
               ))
             }
           </ul>
         </div>
       </div>
-      <p class="mt-6 text-sm leading-relaxed text-ink-600">{CAPABILITIES.inspectionBoundary.note}</p>
-
-      <h3 class="mt-10 text-lg">Welded parts and post-weld inspection</h3>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        Where a part is welded rather than machined, the welded features are re-inspected dimensionally after the
-        weld, and the distortion and corrective-machining route are agreed with you before production.
-      </p>
-      <ul class="mt-5 flex flex-col gap-2 text-sm leading-relaxed text-ink-700">
-        {
-          CAPABILITIES.weldingBoundary.obligations.map((item) => (
-            <li class="border-l-2 border-ink-200 pl-3">{item}</li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
-  <!-- Dual-source quality logic -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl">Why Dual-Source Quoting Protects You</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      The same drawing is quoted by two qualified manufacturing partners independently. We compare their process
-      plan, inspection capability and lead time — not only commercial terms. If one partner cannot meet the
-      inspection requirement, we do not simply switch to the other one. This is a quality control mechanism, not
-      a bargaining tactic.
-    </p>
-  </section>
-
-  <!-- Scope boundary -->
+  <!-- 7 · 灰底 路线归属 -->
   <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl">How Parts Outside the Milling Route Are Inspected</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        Parts are quoted within 3-axis / 4-axis scope at {CAPABILITIES.tolerance}. Everything outside that scope
-        still has a route, and the inspection plan is written for that route before any quotation — a referred
-        partner, a joint route inspected as one order, or a dedicated engineering review.
-      </p>
-      <ul class="mt-6 flex flex-col gap-3">
-        {
-          CAPABILITIES.notOffered.map((item) => (
-            <li class="flex flex-col gap-1 border-l-2 border-ti-500 bg-ti-50 px-4 py-3">
-              <span class="font-semibold text-ink-950">{item.item}</span>
-              <span class="text-sm text-ink-600">— {item.reason}.</span>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Outside the milling route"
+        title="How parts outside the milling route are inspected"
+        intro={`Parts are quoted within ${CAPABILITIES.processes.join(' / ')} scope at ${CAPABILITIES.tolerance}. Everything outside that scope still has a route, and the inspection plan is written for that route before any quotation.`}
+      />
+      <div class="mt-8">
+        <OtherRoutes routes={QUALITY_ROUTES} />
+      </div>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- 8 · 白底 相关入口 -->
+  <section class="bg-white">
+    <div class="container-page py-16 md:py-20">
+      <SectionHead
+        eyebrow="Continue"
+        title="Where the inspection plan comes from"
+        intro="The process scope, the material standards and the worked examples behind these documents."
+        size="compact"
+      />
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <LinkCard
+          title="Machining capabilities"
+          description="Process scope, review envelope, tolerance discipline and the inspection plan that belongs to each route."
+          href="/capabilities/"
+          meta="3/4-axis milling"
+          actionLabel="Review the scope →"
+        />
+        <LinkCard
+          title="Worked examples"
+          description="Anonymised examples showing which inspection documents shipped with a given part and why."
+          href="/case-studies/"
+          meta="Anonymised examples"
+          actionLabel="Read the examples →"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · 灰底 FAQ -->
   <FaqSection
     items={faqs}
     intro="What a buyer asks about inspection before placing the first order — and what we would actually put in writing."
+    variant="cards"
+    tone="gray"
   />
 
-  <!-- Closing CTA -->
-  <section class="border-t border-ink-200 bg-ink-950">
-    <div class="container-page py-14">
-      <h2 class="text-2xl text-white">Review the Inspection Plan With Your Drawing</h2>
-      <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
-        Send the drawing and we will confirm which inspection documents apply to it before quotation.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
-        >
-          Upload Drawing
-        </a>
-        <a
-          href="/capabilities/"
-          class="rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-        >
-          Review Machining Capabilities
-        </a>
-      </div>
-
-      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-        <a href="/materials/" class="font-semibold text-white underline underline-offset-4">
-          Titanium grades →
-        </a>
-        <a href="/industries/" class="font-semibold text-white underline underline-offset-4">
-          Industry applications →
-        </a>
-        <a href="/titanium-cnc-machining-services/" class="font-semibold text-white underline underline-offset-4">
-          Machining services →
-        </a>
-        <a href="/case-studies/" class="font-semibold text-white underline underline-offset-4">
-          Worked examples →
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- 10 · 深底 CTA -->
+  <QualityCta
+    title="Review the inspection plan with your drawing"
+    lead="Send the drawing and we will confirm which inspection documents apply to it before quotation."
+    primary={{ label: 'Upload Drawing', href: '/rfq/' }}
+    secondary={{ label: 'Review machining capabilities', href: '/capabilities/' }}
+    media="qual-cta-report"
+    links={[
+      { label: 'Titanium grades', href: '/materials/' },
+      { label: 'Industry applications', href: '/industries/' },
+      { label: 'Machining services', href: '/titanium-cnc-machining-services/' },
+      { label: 'Worked examples', href: '/case-studies/' },
+    ]}
+  />
 </BaseLayout>

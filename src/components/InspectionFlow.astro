@@ -1,0 +1,40 @@
+---
+/**
+ * InspectionFlow.astro — 检验流程推进骨架
+ *
+ * 版面契约：纵向推进的阶段序列（不是无序并列卡片）。
+ * 每阶段 = 序号牌 + 阶段名 + 这一步检查什么 + 这一步产出什么文件，
+ * 序号与阶段之间用竖向轨道线连接，明确先后关系。
+ *
+ * Props:
+ * - steps：阶段数组（stage / detail / output）
+ */
+interface Props {
+  steps: { stage: string; detail: string; output: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="relative flex flex-col">
+  {
+    steps.map((step, index) => (
+      <li class="relative grid gap-2 pb-8 pl-14 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 md:pl-16">
+        <span class="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-ink-950 text-sm font-bold text-white">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        {index < steps.length - 1 && (
+          <span class="absolute left-5 top-12 h-[calc(100%-3rem)] w-px bg-ink-200" aria-hidden="true" />
+        )}
+        <div>
+          <h3 class="text-lg font-bold text-ink-950">{step.stage}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">{step.detail}</p>
+        </div>
+        <div class="md:border-l md:border-ink-200 md:pl-6">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-ink-500">Document produced</p>
+          <p class="mt-1.5 text-sm font-semibold text-ti-700">{step.output}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

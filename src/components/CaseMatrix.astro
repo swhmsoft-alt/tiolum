@@ -1,0 +1,60 @@
+---
+/**
+ * CaseMatrix.astro — /case-studies/ 案例对照矩阵
+ *
+ * 版面契约：行 = 案例，列 = 关键要素（行业 / 零件族 / 检验 / 交期 / 复购来源）。
+ * 复购来源单独成列并整列左对齐加宽，因为它是案例页最常被引用的一段。
+ */
+interface Props {
+  rows: {
+    slug: string;
+    title: string;
+    industry: string;
+    familyName: string;
+    familySlug: string;
+    inspection: string;
+    leadTime: string;
+    repeatScenario: string;
+  }[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="data-table">
+    <caption class="sr-only">Comparison matrix of anonymised titanium machining examples</caption>
+    <thead>
+      <tr>
+        <th scope="col">Example</th>
+        <th scope="col">Industry</th>
+        <th scope="col">Part family</th>
+        <th scope="col">Inspection</th>
+        <th scope="col">Lead time</th>
+        <th scope="col">Where the repeat order comes from</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row" class="max-w-xs">
+              <a href={`/case-studies/${row.slug}/`} class="text-ti-700 underline underline-offset-2">
+                {row.title}
+              </a>
+            </th>
+            <td class="text-ink-700">{row.industry}</td>
+            <td class="text-ink-700">
+              <a href={`/parts/${row.familySlug}/`} class="text-ti-700 underline underline-offset-2">
+                {row.familyName}
+              </a>
+            </td>
+            <td class="text-ink-700">{row.inspection}</td>
+            <td class="text-ink-700">{row.leadTime}</td>
+            <td class="max-w-md text-ink-600">{row.repeatScenario}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

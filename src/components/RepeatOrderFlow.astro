@@ -1,0 +1,33 @@
+---
+/**
+ * RepeatOrderFlow.astro — 复购三步流程
+ *
+ * 版面契约：横向推进的编号节点 + 连接线 + 右侧说明，
+ * 明确表达「先给单号 → 我们取档 → 快速报价」的先后关系，
+ * 取代「3 张同质卡片网格」。
+ *
+ * Props:
+ * - steps：步骤数组（step / detail）
+ */
+interface Props {
+  steps: { step: string; detail: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="grid gap-8 lg:grid-cols-3 lg:gap-6">
+  {
+    steps.map((item, index) => (
+      <li class="relative border-t-2 border-ink-950 pt-5">
+        <div class="flex items-baseline gap-3">
+          <span class="text-xs font-bold tracking-widest text-ti-700">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3 class="text-base font-bold leading-snug text-ink-950">{item.step}</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-ink-600">{item.detail}</p>
+      </li>
+    ))
+  }
+</ol>

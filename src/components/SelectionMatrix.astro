@@ -1,0 +1,70 @@
+---
+/**
+ * SelectionMatrix.astro — /industries/ 选型矩阵
+ *
+ * 版面契约：**行 = 行业，列 = 选型维度**（优先牌号 / 适配零件族 / 失效模式数 / 检验项数），
+ * 用对齐网格代替「每行业一张卡的罗列」；单元格内用小型标签链而非长句，
+ * 行业名作为行首可点击入口。
+ */
+interface Props {
+  rows: {
+    slug: string;
+    name: string;
+    priorityGrades: string[];
+    familyNames: string[];
+    failureCount: number;
+    inspectionCount: number;
+  }[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="data-table">
+    <caption class="sr-only">Titanium grade and part family selection matrix by industry</caption>
+    <thead>
+      <tr>
+        <th scope="col">Industry</th>
+        <th scope="col">Priority grades</th>
+        <th scope="col">Part families</th>
+        <th scope="col" class="text-right">Failure modes</th>
+        <th scope="col" class="text-right">Inspection checks</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">
+              <a href={`/industries/${row.slug}/`} class="text-ti-700 underline underline-offset-2">
+                {row.name}
+              </a>
+            </th>
+            <td>
+              <span class="flex flex-wrap gap-1.5">
+                {row.priorityGrades.map((grade, index) => (
+                  <span class="inline-flex items-center gap-1.5">
+                    {index > 0 && <span class="text-ink-400" aria-hidden="true">→</span>}
+                    <span class="rounded border border-ink-200 bg-ink-50 px-2 py-0.5 text-xs text-ink-800">
+                      {grade}
+                    </span>
+                  </span>
+                ))}
+              </span>
+            </td>
+            <td>
+              <span class="flex flex-wrap gap-1.5">
+                {row.familyNames.map((family) => (
+                  <span class="rounded border border-ink-200 px-2 py-0.5 text-xs text-ink-700">{family}</span>
+                ))}
+              </span>
+            </td>
+            <td class="text-right tabular-nums text-ink-800">{row.failureCount}</td>
+            <td class="text-right tabular-nums text-ink-800">{row.inspectionCount}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

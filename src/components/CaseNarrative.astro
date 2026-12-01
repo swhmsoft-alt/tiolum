@@ -1,0 +1,28 @@
+---
+/**
+ * CaseNarrative.astro — 案例详情页正文五段
+ *
+ * 版面契约：**编号叙事流**（不是 prose 长文）——
+ * 左侧一条竖向轴线串起五段，每段为「编号 + 小标题 + 正文」，
+ * 段间用细分隔线断开。取代原先 h2 + 大段落的文档稿纸式排版。
+ */
+interface Props {
+  steps: { heading: string; body: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="border-t border-ink-200">
+  {
+    steps.map((step, index) => (
+      <li class="grid gap-3 border-b border-ink-200 py-7 md:grid-cols-[3.5rem_13rem_1fr] md:gap-8">
+        <span class="font-mono text-xs font-semibold tracking-widest text-ti-600 md:pt-1">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <h2 class="text-base font-semibold uppercase tracking-wide text-ink-950 md:pt-0.5">{step.heading}</h2>
+        <p class="text-sm leading-relaxed text-ink-700 md:max-w-3xl">{step.body}</p>
+      </li>
+    ))
+  }
+</ol>

@@ -1,0 +1,66 @@
+---
+/**
+ * StepDetail.astro — 步骤详情纵向推进
+ *
+ * 版面契约：每一步 = 序号牌 + 阶段名 + 目的，
+ * 右侧三栏（You provide / We do / You receive）左竖线对齐，
+ * 底部「Output」行用上边框单独隔出。
+ * 取代「8 张同质大卡内竖排段落」—— 步骤之间没有视觉节奏，读起来像清单。
+ *
+ * Props:
+ * - steps：步骤数组（n / stage / purpose / youProvide / weDo / youReceive / output）
+ */
+interface Props {
+  steps: {
+    n: number;
+    stage: string;
+    purpose: string;
+    youProvide: string[];
+    weDo: string[];
+    youReceive: string[];
+    output: string;
+  }[];
+}
+
+const { steps } = Astro.props;
+
+const columns = [
+  { key: 'youProvide', heading: 'You provide' },
+  { key: 'weDo', heading: 'We do' },
+  { key: 'youReceive', heading: 'You receive' },
+] as const;
+---
+
+<ol class="flex flex-col">
+  {
+    steps.map((step) => (
+      <li class="grid gap-6 border-t border-ink-200 py-9 first:border-t-0 first:pt-0 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-950 text-sm font-bold text-white">
+              {String(step.n).padStart(2, '0')}
+            </span>
+            <h3 class="text-xl font-bold text-ink-950">{step.stage}</h3>
+          </div>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-600">{step.purpose}</p>
+          <p class="mt-5 border-l-2 border-ti-500 pl-3 text-sm font-semibold text-ink-950">
+            {step.output}
+          </p>
+        </div>
+
+        <div class="grid gap-7 sm:grid-cols-3 lg:gap-8">
+          {columns.map((column) => (
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-ink-500">{column.heading}</p>
+              <ul class="mt-3 flex flex-col gap-2.5">
+                {step[column.key].map((item) => (
+                  <li class="border-l-2 border-ink-200 pl-3 text-sm leading-relaxed text-ink-700">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </li>
+    ))
+  }
+</ol>

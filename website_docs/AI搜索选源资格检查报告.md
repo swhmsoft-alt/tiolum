@@ -1,6 +1,6 @@
 # AI 搜索选源资格检查报告
 
-- 生成时间：2026-11-30T19:10:13.038Z
+- 生成时间：2026-12-01T03:32:59.805Z
 - 检查范围：dist/ 共 44 个可索引页面
 - 404 页（noindex，不计分）：/404.html
 - 提交成功页（noindex，不计分）：/thank-you/
@@ -27,6 +27,7 @@
 |---:|---|---:|
 | 1 | description 字符数超出上限 | 2 |
 | 2 | 出现 price 措辞（需确认不含金额） | 1 |
+| 3 | 出现 prices 措辞（需确认不含金额） | 1 |
 
 ## 最低分页面 Top 10
 
@@ -37,7 +38,7 @@
 | /titanium-cnc-machining-services/ | service | 98 | 0 |
 | / | home | 100 | 0 |
 | /capabilities/ | service | 100 | 0 |
-| /case-studies/ | case-hub | 100 | 0 |
+| /case-studies/ | case-hub | 100 | 1 |
 | /case-studies/titanium-brackets-electroplating/ | case | 100 | 0 |
 | /case-studies/titanium-flanges-chemical-processing/ | case | 100 | 0 |
 | /case-studies/titanium-housings-chemical-processing/ | case | 100 | 0 |
@@ -98,6 +99,10 @@
 
 - description 183 字符，超出 155
 - 出现 price 措辞（需确认不含金额）
+
+### /case-studies/（100 分）
+
+- 出现 prices 措辞（需确认不含金额）
 
 ### /contact/（95 分）
 
