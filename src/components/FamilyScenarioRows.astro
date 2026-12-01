@@ -1,0 +1,66 @@
+---
+/**
+ * FamilyScenarioRows.astro — 服役场景与复购场景（灰底）
+ *
+ * 版面契约：左右两栏场景对照 —— 左「服役场景」逐条列出使用场合，
+ * 右「复购场景」逐条列出复购路径与对应的记录基础。
+ * 取代原先两段各自为政的单列 ✓ 清单。
+ */
+interface Props {
+  scenarios: readonly string[];
+  repeats: readonly string[];
+}
+
+const { scenarios, repeats } = Astro.props;
+---
+
+<section class="border-t border-ink-200 bg-ink-50">
+  <div class="container-page py-14 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="eyebrow">Service environment</p>
+        <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">Where these parts are used</h2>
+
+        <ul class="mt-7 flex flex-col">
+          {
+            scenarios.map((scenario, index) => (
+              <li class="flex gap-4 border-t border-ink-200 py-4">
+                <span class="w-6 shrink-0 font-mono text-sm font-bold text-ti-700">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="text-sm leading-relaxed text-ink-700">{scenario}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-5 text-sm leading-relaxed text-ink-500">
+          Application notes describe typical use. Suitability for your equipment is confirmed from the drawing and the
+          service conditions.
+        </p>
+      </div>
+
+      <div>
+        <p class="eyebrow">Repeat ordering</p>
+        <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">How a repeat order runs</h2>
+        <p class="mt-3 leading-relaxed text-ink-600">
+          Most orders in this family are not one-off. Once the drawing is approved and the inspection report is on
+          file, re-ordering becomes a matter of referencing an archived record.
+        </p>
+
+        <ul class="mt-7 flex flex-col">
+          {
+            repeats.map((scenario, index) => (
+              <li class="flex gap-4 border-t border-ink-200 py-4">
+                <span class="w-6 shrink-0 font-mono text-sm font-bold text-ink-400">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="text-sm leading-relaxed text-ink-700">{scenario}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

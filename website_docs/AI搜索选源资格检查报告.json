@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T03:32:59.805Z",
+  "generatedAt": "2026-12-01T07:50:23.492Z",
   "site": "https://titaniumcncmachining.com",
   "pagesChecked": 44,
   "nonIndexPages": [
@@ -18,7 +18,7 @@
   "hardFailByGate": {},
   "dimensionAverages": {
     "index": 20,
-    "relevance": 19.7,
+    "relevance": 19.8,
     "facts": 20,
     "completeness": 15,
     "trust": 15,
@@ -26,25 +26,15 @@
   },
   "issueTypeCounts": [
     {
-      "type": "description 字符数超出上限",
-      "count": 2
-    },
-    {
-      "type": "出现 price 措辞（需确认不含金额）",
+      "type": "出现 prices 措辞（需确认不含金额）",
       "count": 1
     },
     {
-      "type": "出现 prices 措辞（需确认不含金额）",
+      "type": "description 字符数超出上限",
       "count": 1
     }
   ],
   "lowestScoringPages": [
-    {
-      "url": "/about/",
-      "role": "trust",
-      "score": 95,
-      "issues": 2
-    },
     {
       "url": "/contact/",
       "role": "trust",
@@ -60,6 +50,12 @@
     {
       "url": "/",
       "role": "home",
+      "score": 100,
+      "issues": 0
+    },
+    {
+      "url": "/about/",
+      "role": "trust",
       "score": 100,
       "issues": 0
     },
@@ -108,7 +104,7 @@
       "role": "trust",
       "title": "About Titolum: Titanium Components Supplier in Baoji, China",
       "titleLen": 59,
-      "descLen": 183,
+      "descLen": 147,
       "canonical": "https://titaniumcncmachining.com/about/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -119,8 +115,8 @@
         "ProfessionalService",
         "BreadcrumbList"
       ],
-      "rfqLinks": 4,
-      "words": 1735,
+      "rfqLinks": 5,
+      "words": 1923,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -136,26 +132,21 @@
         "scopeBoundary": false
       },
       "forbiddenHits": [],
-      "forbiddenSoft": [
-        "出现 price 措辞（需确认不含金额）"
-      ],
+      "forbiddenSoft": [],
       "missingFacts": [],
       "entityConflicts": [],
       "evidenceChainGaps": [],
       "hardFailures": [],
       "scores": {
         "index": 20,
-        "relevance": 15,
+        "relevance": 20,
         "facts": 20,
         "completeness": 15,
         "trust": 15,
         "conversion": 10
       },
-      "score": 95,
-      "issues": [
-        "description 183 字符，超出 155",
-        "出现 price 措辞（需确认不含金额）"
-      ]
+      "score": 100,
+      "issues": []
     },
     {
       "url": "/capabilities/",
@@ -1237,7 +1228,7 @@
       "role": "family",
       "title": "Blocks, Housings & Manifolds — Machined | Titolum",
       "titleLen": 49,
-      "descLen": 143,
+      "descLen": 131,
       "canonical": "https://titaniumcncmachining.com/parts/blocks-housings-manifolds/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1247,8 +1238,8 @@
         "BreadcrumbList",
         "Service"
       ],
-      "rfqLinks": 3,
-      "words": 1240,
+      "rfqLinks": 4,
+      "words": 1464,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1385,7 +1376,7 @@
       "role": "family",
       "title": "Brake & Frame Parts — Machined to Drawing | Titolum",
       "titleLen": 51,
-      "descLen": 134,
+      "descLen": 122,
       "canonical": "https://titaniumcncmachining.com/parts/brake-frame-parts/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1396,7 +1387,7 @@
         "Service"
       ],
       "rfqLinks": 4,
-      "words": 1607,
+      "words": 1856,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1484,7 +1475,7 @@
       "role": "family",
       "title": "Custom & OEM Mechanical Components — Machined | Titolum",
       "titleLen": 55,
-      "descLen": 149,
+      "descLen": 141,
       "canonical": "https://titaniumcncmachining.com/parts/custom-mechanical-components/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1494,8 +1485,8 @@
         "BreadcrumbList",
         "Service"
       ],
-      "rfqLinks": 3,
-      "words": 1239,
+      "rfqLinks": 4,
+      "words": 1474,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1583,7 +1574,7 @@
       "role": "family",
       "title": "Flanges, Plates & Interfaces — Machined | Titolum",
       "titleLen": 49,
-      "descLen": 143,
+      "descLen": 135,
       "canonical": "https://titaniumcncmachining.com/parts/flanges-plates-interfaces/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1593,8 +1584,8 @@
         "BreadcrumbList",
         "Service"
       ],
-      "rfqLinks": 3,
-      "words": 1244,
+      "rfqLinks": 4,
+      "words": 1483,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -1878,7 +1869,7 @@
       "role": "family",
       "title": "Mounting & Structural Components — Machined | Titolum",
       "titleLen": 53,
-      "descLen": 147,
+      "descLen": 139,
       "canonical": "https://titaniumcncmachining.com/parts/mounting-structural-components/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -1888,8 +1879,8 @@
         "BreadcrumbList",
         "Service"
       ],
-      "rfqLinks": 3,
-      "words": 1262,
+      "rfqLinks": 4,
+      "words": 1515,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -2026,7 +2017,7 @@
       "role": "family",
       "title": "Tooling, Fixtures & End Effectors — Machined | Titolum",
       "titleLen": 54,
-      "descLen": 148,
+      "descLen": 136,
       "canonical": "https://titaniumcncmachining.com/parts/tooling-fixtures-end-effectors/",
       "canonicalOk": true,
       "inSitemap": true,
@@ -2036,8 +2027,8 @@
         "BreadcrumbList",
         "Service"
       ],
-      "rfqLinks": 3,
-      "words": 1210,
+      "rfqLinks": 4,
+      "words": 1428,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -2186,7 +2177,7 @@
         "FAQPage"
       ],
       "rfqLinks": 4,
-      "words": 1553,
+      "words": 1608,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {
@@ -2237,7 +2228,7 @@
         "FAQPage"
       ],
       "rfqLinks": 2,
-      "words": 725,
+      "words": 554,
       "ogImage": "https://titaniumcncmachining.com/og-default.png",
       "ogImageExists": true,
       "facts": {

@@ -1,0 +1,37 @@
+---
+/**
+ * AboutReviewStages.astro — /about/ 评审阶段段
+ *
+ * 版面契约：纵向阶段流（灰底）。每个阶段一整行：
+ * 左侧序号 + 阶段名（固定宽度栏），右侧「触发条件」+ 判定要点左竖线列表。
+ * 表达的是顺序关系，不是并列的四张卡。
+ */
+interface Props {
+  stages: { step: string; when: string; points: string[] }[];
+}
+
+const { stages } = Astro.props;
+---
+
+<ol class="flex flex-col">
+  {
+    stages.map((stage, index) => (
+      <li class="grid gap-4 border-b border-ink-200 py-7 last:border-b-0 lg:grid-cols-[16rem_1fr] lg:gap-10">
+        <div class="flex items-start gap-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-950 text-sm font-bold text-white">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <p class="text-base font-bold leading-snug text-ink-950">{stage.step}</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-500">{stage.when}</p>
+          </div>
+        </div>
+        <ul class="flex flex-col gap-2 lg:border-l lg:border-ink-200 lg:pl-6">
+          {stage.points.map((point) => (
+            <li class="text-sm leading-relaxed text-ink-700">{point}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ol>

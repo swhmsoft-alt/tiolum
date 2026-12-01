@@ -38,6 +38,12 @@ export const QUALITY_METRICS = [
 
 /* ------------------------------------------------------------------ *
  * 交付文件矩阵 —— 文件 / 交付时机 / 它证明什么
+ *
+ * 口径（批次 34）：本页是全站检验文件与检验方法的唯一权威页。
+ * - CAPABILITIES.inspection 是「随货核心三项」的简写口径，
+ *   本表是「完整文件集」，两者是包含关系，不是两套并列清单；
+ * - CMM 报告不是常规随货文件，而是按图纸要求另行出具的独立报告，
+ *   与本页检测边界段、FAQ 的口径一致。
  * ------------------------------------------------------------------ */
 export const QUALITY_DOCUMENTS = [
   {
@@ -68,6 +74,12 @@ export const QUALITY_DOCUMENTS = [
     document: 'Packing photos',
     timing: 'Before loading',
     proves: 'The condition and count of the parts as they were packed, before they leave the workshop.',
+  },
+  {
+    document: 'CMM report for form and position tolerances',
+    timing: 'As a separate document, where the drawing requires it',
+    proves:
+      'Three-dimensional geometric tolerances measured rather than estimated, with the measuring laboratory named on the report.',
   },
 ] as const;
 

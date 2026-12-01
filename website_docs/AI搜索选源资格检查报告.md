@@ -1,6 +1,6 @@
 # AI 搜索选源资格检查报告
 
-- 生成时间：2026-12-01T03:32:59.805Z
+- 生成时间：2026-12-01T07:50:23.492Z
 - 检查范围：dist/ 共 44 个可索引页面
 - 404 页（noindex，不计分）：/404.html
 - 提交成功页（noindex，不计分）：/thank-you/
@@ -15,7 +15,7 @@
 | 维度 | 满分 | 全站均分 |
 |---|---:|---:|
 | 1-indexability | 20 | 20 |
-| 2-query-relevance | 20 | 19.7 |
+| 2-query-relevance | 20 | 19.8 |
 | 3-facts-evidence | 20 | 20 |
 | 4-completeness | 15 | 15 |
 | 5-source-trust | 15 | 15 |
@@ -25,18 +25,17 @@
 
 | 排名 | 问题类型 | 出现页数 |
 |---:|---|---:|
-| 1 | description 字符数超出上限 | 2 |
-| 2 | 出现 price 措辞（需确认不含金额） | 1 |
-| 3 | 出现 prices 措辞（需确认不含金额） | 1 |
+| 1 | 出现 prices 措辞（需确认不含金额） | 1 |
+| 2 | description 字符数超出上限 | 1 |
 
 ## 最低分页面 Top 10
 
 | 页面 URL | 角色 | 总分 | 问题数 |
 |---|---|---:|---:|
-| /about/ | trust | 95 | 2 |
 | /contact/ | trust | 95 | 1 |
 | /titanium-cnc-machining-services/ | service | 98 | 0 |
 | / | home | 100 | 0 |
+| /about/ | trust | 100 | 0 |
 | /capabilities/ | service | 100 | 0 |
 | /case-studies/ | case-hub | 100 | 1 |
 | /case-studies/titanium-brackets-electroplating/ | case | 100 | 0 |
@@ -48,7 +47,7 @@
 
 | 页面 URL | 角色 | 1 | 2 | 3 | 4 | 5 | 6 | 总分 | 硬门槛 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| /about/ | trust | 20 | 15 | 20 | 15 | 15 | 10 | 95 | 通过 |
+| /about/ | trust | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
 | /capabilities/ | service | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
 | /case-studies/ | case-hub | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
 | /case-studies/titanium-brackets-electroplating/ | case | 20 | 20 | 20 | 15 | 15 | 10 | 100 | 通过 |
@@ -94,11 +93,6 @@
 | /titanium-cnc-machining-services/ | service | 20 | 18 | 20 | 15 | 15 | 10 | 98 | 通过 |
 
 ## 问题明细
-
-### /about/（95 分）
-
-- description 183 字符，超出 155
-- 出现 price 措辞（需确认不含金额）
 
 ### /case-studies/（100 分）
 

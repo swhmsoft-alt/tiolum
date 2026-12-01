@@ -15,8 +15,8 @@
 export interface MediaModule {
   /** 绑定到的内容模块标识，与页面路由或数据 slug 对应。 */
   id: string;
-  /** 模块类型：零件族 / 材料牌号 / 行业 / 流程环节 / 能力板块 / 案例。 */
-  kind: 'part' | 'material' | 'industry' | 'step' | 'capability' | 'case';
+  /** 模块类型：零件族 / 材料牌号 / 行业 / 流程环节 / 能力板块 / 案例 / 关于页。 */
+  kind: 'part' | 'material' | 'industry' | 'step' | 'capability' | 'case' | 'about';
   /** 该模块下这张图的用途说明（一句话）。 */
   use: string;
 }
@@ -631,6 +631,66 @@ export const MEDIA_ASSETS: MediaAsset[] = [
     modules: [{ id: 'product-detail-cta', kind: 'part', use: '产品页 CTA 视觉锚点' }],
   },
   {
+    id: 'fam-brake-parts',
+    file: 'fam-brake-parts.jpg',
+    aspect: '4:3',
+    subject: '刹车与车架零件族成品',
+    alt: 'Three machined titanium bicycle frame components on a bench: a brake tab with a raised post, a caliper adapter plate with two hole groups, and a dropout plate with an adjustment slot.',
+    caption:
+      'Brake tabs, caliper adapters and dropouts: plate and prismatic geometry where the hole pattern and the mating face decide the part.',
+    modules: [{ id: 'brake-frame-parts', kind: 'part', use: '刹车与车架零件族主图' }],
+  },
+  {
+    id: 'fam-mounting-structural',
+    file: 'fam-mounting-structural.jpg',
+    aspect: '4:3',
+    subject: '安装与结构件族成品',
+    alt: 'Four machined titanium mounting components on a bench: an L-bracket with a relieved corner, a slotted mounting plate, a two-hole-group adapter plate and a stepped standoff.',
+    caption:
+      'Brackets, plates, adapter plates and mounting blocks: flat and prismatic structures where the hole pattern and the machined mounting face decide the part.',
+    modules: [{ id: 'mounting-structural-components', kind: 'part', use: '安装与结构件族主图' }],
+  },
+  {
+    id: 'fam-blocks-housings',
+    file: 'fam-blocks-housings.jpg',
+    aspect: '4:3',
+    subject: '块体与壳体族成品',
+    alt: 'Three machined titanium block and housing components on a bench: a cross-drilled manifold block, an open-face enclosure with a milled cavity, and a sensor housing with a port boss.',
+    caption:
+      'Manifold blocks, sensor housings and instrument enclosures: prismatic bodies where the port position, the cavity depth and the sealing land decide the part.',
+    modules: [{ id: 'blocks-housings-manifolds', kind: 'part', use: '块体与壳体族主图' }],
+  },
+  {
+    id: 'fam-flanges-interfaces',
+    file: 'fam-flanges-interfaces.jpg',
+    aspect: '4:3',
+    subject: '法兰与接口族成品',
+    alt: 'Three machined titanium flange and interface components on a bench: a raised-face flange with a bolt circle, a flat sealing disc and a countersunk interface plate.',
+    caption:
+      'Blind flanges, mounting flanges and interface plates: discs and plates where the bolt circle, the sealing face and the customer hole pattern decide the part.',
+    modules: [{ id: 'flanges-plates-interfaces', kind: 'part', use: '法兰与接口族主图' }],
+  },
+  {
+    id: 'fam-tooling-fixtures',
+    file: 'fam-tooling-fixtures.jpg',
+    aspect: '4:3',
+    subject: '工装与末端执行器族成品',
+    alt: 'Three machined titanium tooling components on a bench: an elongated gripper finger, a locating block with a milled pocket and a robot mounting base plate.',
+    caption:
+      'Gripper fingers, locating blocks and robot mounting bases: geometrically simple blocks and plates designed around a single repeatable interface.',
+    modules: [{ id: 'tooling-fixtures-end-effectors', kind: 'part', use: '工装与夹具族主图' }],
+  },
+  {
+    id: 'fam-custom-components',
+    file: 'fam-custom-components.jpg',
+    aspect: '4:3',
+    subject: '定制机械零件族成品',
+    alt: 'Three machined titanium custom components on a bench: a connector housing with a milled cavity, a block with mounting lugs and a pin hole, and a pair of matching interface plates.',
+    caption:
+      'Connector housings, mechanical adapters and linkage components: blocks, lugs and pin features defined entirely by the customer drawing.',
+    modules: [{ id: 'custom-mechanical-components', kind: 'part', use: '定制机械零件族主图' }],
+  },
+  {
     id: 'qual-hero-inspection',
     file: 'qual-hero-inspection.jpg',
     aspect: '16:9',
@@ -810,6 +870,30 @@ export const MEDIA_ASSETS: MediaAsset[] = [
       'Scheduling runs on the manufacturing partner side; the response times quoted to you are our own commitments.',
     modules: [
       { id: 'services-response', kind: 'service', use: '服务页响应时间流程段' },
+    ],
+  },
+  {
+    id: 'ab-hero-review-floor',
+    file: 'ab-hero-review-floor.jpg',
+    aspect: '16:9',
+    subject: '工程评审工位',
+    alt: 'An engineering review desk with rolled drawing sheets, a machined titanium flange, a caliper and a vernier gauge.',
+    caption:
+      'The review happens at the desk, not at the machine: drawing, feature and route are settled before production is scheduled.',
+    modules: [
+      { id: 'about', kind: 'about', use: '关于页 Hero 主视觉' },
+    ],
+  },
+  {
+    id: 'ab-cta-parts',
+    file: 'ab-cta-parts.jpg',
+    aspect: '4:3',
+    subject: '钛件成品',
+    alt: 'Three machined titanium components on a dark metal bench: an adapter plate, a sensor housing and a flange ring.',
+    caption:
+      'Standard and drawing-based parts reach the same inspection standard and the same document set.',
+    modules: [
+      { id: 'about', kind: 'about', use: '关于页 CTA 视觉锚点' },
     ],
   },
 ];

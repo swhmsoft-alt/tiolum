@@ -1,0 +1,82 @@
+---
+/**
+ * FamilyPosition.astro — 族几何定位段（白底）
+ *
+ * 版面契约：左图右文的非对称分栏 —— 左侧 `PartSchematic` 蓝图示意，
+ * 右侧典型特征改为「编号条目」（无 ✓ 圆标），下方参考结构改为
+ * 「对齐条目行」（左：结构名 / 右：形状说明），取代纯文本堆叠。
+ */
+import PartSchematic from './PartSchematic.astro';
+
+interface Props {
+  /** 族 slug，用于取对应蓝图示意。 */
+  slug: string;
+  /** 族名（小写形式用于图注）。 */
+  familyName: string;
+  /** 段标题。 */
+  title: string;
+  /** 导语。 */
+  lead: string;
+  /** 典型特征（编号条目）。 */
+  features: string[];
+  /** 参考结构（对齐条目行）。 */
+  structures: string[];
+}
+
+const { slug, familyName, title, lead, features, structures } = Astro.props;
+---
+
+<section class="container-page py-14 md:py-20">
+  <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-14">
+    <div>
+      <PartSchematic
+        slug={slug}
+        label={`Schematic of typical ${familyName.toLowerCase()} geometry`}
+      />
+    </div>
+
+    <div>
+      <h2 class="text-2xl text-ink-950 md:text-3xl">{title}</h2>
+      <p class="mt-3 max-w-2xl leading-relaxed text-ink-600">{lead}</p>
+
+      <ol class="mt-7 flex flex-col">
+        {
+          features.map((feature, index) => (
+            <li class="flex gap-5 border-t border-ink-200 py-4">
+              <span class="w-6 shrink-0 font-mono text-sm font-bold text-ti-700">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="text-sm leading-relaxed text-ink-700">{feature}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <div class="mt-12 border-t border-ink-200 pt-8">
+    <p class="eyebrow">Reference structures</p>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
+      Typical geometry in this family. These describe the shape, not a stocked part — dimensions, tolerances and
+      quantities follow your drawing.
+    </p>
+
+    <dl class="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
+      {
+        structures.map((structure) => {
+          const cut = structure.indexOf(' with ');
+          return (
+            <div class="border-l-2 border-ti-400 pl-4">
+              <dt class="text-sm font-semibold text-ink-950">
+                {cut > 0 ? structure.slice(0, cut) : structure}
+              </dt>
+              <dd class="mt-1 text-sm leading-relaxed text-ink-600">
+                {cut > 0 ? structure.slice(cut + 6) : 'Typical geometry in this family'}
+              </dd>
+            </div>
+          );
+        })
+      }
+    </dl>
+  </div>
+</section>

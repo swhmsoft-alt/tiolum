@@ -1,0 +1,64 @@
+---
+/**
+ * FamilyProductTable.astro — 族内产品条目表
+ *
+ * 版面契约：左「名称 + 中文名」/ 右「几何特征 + 买家 + 采购路径」，
+ * 已建页产品带链接与状态标记，未建页产品仅行内说明。
+ * 取代原先「已建页 3 列卡网格 + 未建页药丸列表」两段式同质布局。
+ */
+interface ProductRow {
+  nameEn: string;
+  nameZh: string;
+  geometry: string;
+  buyers: string;
+  purchasePath: string;
+  href?: string;
+  status: 'review_required' | 'qualified';
+}
+
+interface Props {
+  rows: ProductRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="mt-8 overflow-x-auto">
+  <table class="data-table min-w-[52rem]">
+    <caption class="sr-only">Product types machined inside this family</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="w-64 whitespace-normal">Product type</th>
+        <th scope="col" class="w-72 whitespace-normal">Geometry</th>
+        <th scope="col" class="whitespace-normal">Typical buyer</th>
+        <th scope="col" class="w-44 whitespace-normal">Purchase path</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row" class="align-top whitespace-normal">
+              {row.href ? (
+                <a href={row.href} class="font-bold text-ink-950 transition-colors hover:text-ti-700">
+                  {row.nameEn} →
+                </a>
+              ) : (
+                <span class="font-bold text-ink-950">{row.nameEn}</span>
+              )}
+              <span class="mt-1 block text-sm font-normal text-ink-500">{row.nameZh}</span>
+            </th>
+            <td class="align-top text-ink-700">{row.geometry}</td>
+            <td class="align-top text-ink-600">{row.buyers}</td>
+            <td class="align-top text-ink-600">{row.purchasePath}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<p class="mt-4 text-sm leading-relaxed text-ink-500">
+  Every row is produced against your drawing. Rows with a link have their own page describing the geometry in detail;
+  the rest are covered by this family page and reviewed from the drawing you send.
+</p>

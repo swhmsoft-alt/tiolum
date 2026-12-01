@@ -90,16 +90,25 @@ export const ENTITY_ROLE = {
  * The fourth column is the point: a claim without a verification route is
  * not evidence, it is marketing. Documents named here are the same ones
  * listed in CAPABILITIES.inspection.
+ *
+ * `scope` 标记该行归属哪一页承载（批次 34）：
+ * - 'entity'    —— 主体与承诺类证据（评审说明 / 双源报价记录 / NDA / 订单确认），
+ *                  由 /about/ 呈现；
+ * - 'inspection' —— 检验类证据（尺寸报告 / 材料证书 / CMM），
+ *                  唯一归属 /quality/，/about/ 不再重复渲染，只给出指引。
+ * 本表仍是全站总表（与 public/llms.txt 的 Evidence Chain 段对齐）。
  */
 export const EVIDENCE_CHAIN = [
   {
+    scope: 'inspection' as const,
     claim: `Machined to ${CAPABILITIES.tolerance}`,
     evidence: 'Dimensional inspection report and first article inspection (FAI)',
     when: 'Shipped with the order, against the drawing revision that was quoted',
     verify:
-      'Compare each reported dimension with your drawing; a feature outside tolerance is a rework or credit case, not an argument.',
+      'Compare each reported dimension with the drawing revision that was quoted; a feature outside tolerance is a rework or credit case, not an argument.',
   },
   {
+    scope: 'inspection' as const,
     claim: 'The material is the grade you ordered',
     evidence: 'Material certificate 3.1 (EN 10204)',
     when: 'Shipped with the order',
@@ -107,6 +116,7 @@ export const EVIDENCE_CHAIN = [
       'Check the grade designation and the standard on the certificate against the grade you specified (ASTM B348, AMS 4928 where applicable).',
   },
   {
+    scope: 'entity' as const,
     claim: 'The quotation comes from more than one manufacturing partner',
     evidence: 'Dual-source quotation record per enquiry',
     when: 'Issued with the quotation, before you commit',
@@ -114,6 +124,7 @@ export const EVIDENCE_CHAIN = [
       'Ask for the quotation to be re-confirmed from a second manufacturing partner.',
   },
   {
+    scope: 'entity' as const,
     claim: 'Your drawing and your part stay confidential',
     evidence: 'Mutual NDA, signed before the drawing is released to production',
     when: 'Before any drawing reaches a manufacturing partner',
@@ -121,6 +132,7 @@ export const EVIDENCE_CHAIN = [
       'Ask for the NDA in advance; it is signed before the drawing is shared, and the drawing is shared only as far as the agreed production scope requires.',
   },
   {
+    scope: 'inspection' as const,
     claim: 'Three-dimensional form-and-position tolerances are measured, not estimated',
     evidence: 'Separate CMM report, arranged where the drawing or inspection plan requires it',
     when: 'Issued as a separate document when such tolerances are on the drawing',
@@ -128,6 +140,7 @@ export const EVIDENCE_CHAIN = [
       'The report is a separate document with the measuring laboratory named — it is not folded into the shop-floor dimensional report.',
   },
   {
+    scope: 'entity' as const,
     claim: 'Batch size and delivery date are real',
     evidence: 'Order acknowledgement naming the batch and the confirmed lead time',
     when: 'On order placement, matching the quotation',
@@ -135,6 +148,7 @@ export const EVIDENCE_CHAIN = [
       'The lead time quoted at order stage is the manufacturing partner\'s production time; our own review and quotation time is stated separately.',
   },
   {
+    scope: 'entity' as const,
     claim: 'The scope of every order is settled in writing before quotation',
     evidence:
       'Engineering review note — scope, tolerance feasibility and finishing route',
@@ -155,6 +169,11 @@ export const EVIDENCE_CHAIN = [
  * - 不出现草图入口、标品入口以外的自造服务；标件按客户给的标准尺寸或件号加工。
  * - 不出现"把整条链组织起来"这类结构自曝表述。
  * - 数值一律引用 capabilities.ts / brand.ts，不在本文件硬编码。
+ *
+ * 结构说明（批次 33 起）：本对象只保留页首三件套（eyebrow / h1 / intro）。
+ * 原有的正文段落数组（body）已在批次 33 拆解归位到 src/lib/about-hub.ts
+ * 的结构化单元（钛材行为对照 / 评审四阶段 / 两条入口路线 / 随货文件 / 保密），
+ * 不再以整段散文渲染，故此处不再保留冗余副本。
  */
 export const ABOUT_COPY = {
   eyebrow: 'About',
@@ -163,16 +182,6 @@ export const ABOUT_COPY = {
   /** 身份定位：类型 / 位置 / 服务对象 / 做什么。 */
   intro:
     'Titolum is a titanium components supplier based in Baoji, China. We supply standard and drawing-based titanium components to overseas equipment builders, automation integrators and industrial operators. Production is carried out by manufacturing partners in Baoji selected for the requirements of each project. Titolum manages engineering review, production coordination, quality documentation and delivery through a single point of contact, from the first drawing review to the finished part. Our role is to make titanium component sourcing predictable — identifying manufacturing risk before quotation, routing each part to the right production route, and keeping inspection requirements aligned with the drawing and the agreed specifications.',
-  /** 正文段落。顺序即叙事顺序。 */
-  body: [
-    'Whether a titanium part comes out well is rarely decided by the machine. It is decided by how the process steps were arranged before anyone cut metal.',
-    'Titanium’s low thermal conductivity concentrates heat near the cutting zone, increasing the thermal load on the cutting edge and making tool selection and cutting conditions critical. Carbide tooling is generally preferred for CNC milling titanium, while tool geometry, cutting conditions and workholding must be selected for the material and feature being machined. Titanium’s low elastic modulus means a workpiece without adequate rigidity can change shape under clamping. How much stock to leave, where to establish the datums, and how to sequence roughing and finishing to manage distortion — these are process-planning decisions that must be addressed before machining begins, and we settle them before we quote.',
-    'Every enquiry starts with a preliminary feasibility assessment against the drawing and the production requirements you provide: whether the geometry fits 3-axis and 4-axis milling, whether the grade is available, and which features need clarification before detailed work begins. Where the part is workable, a formal engineering review follows, feature by feature — which dimensions need the process order changed to keep their stock, which features fall where the part is too thin to hold stiffness and need a different tool path, how the route is sequenced so distortion is managed before finishing rather than after. You get that assessment in writing, together with what we accepted, what we queried and how each open point is handled — including the features that may require clarification or adjustment before production, and the route for any part that sits outside the milling envelope. The scope of the review, and any engineering work chargeable beyond it, is agreed at enquiry stage.',
-    'Standard and drawing-based titanium components, machined in Grade 2 commercially pure titanium, Grade 5 (Ti-6Al-4V), Grade 7 and Grade 9, in 3-axis and 4-axis CNC milling. Standard parts are machined to the dimensions or part number you name; drawing parts to the geometry and tolerances you supply. Both routes end in the same engineering review and the same inspection standard. From prototype quantities through to production batches, confirmed per enquiry against your drawing and the capacity available for that order.',
-    'Quality documentation is managed by Titolum and travels with the parts. First article inspection records the first-off dimensions, the dimensional report is issued against the drawing revision that was quoted, and the material certificate 3.1 (EN 10204) matches the grade supplied. Where required by the drawing or the agreed inspection plan, coordinate measuring machine (CMM) inspection can be arranged and documented separately. Our review time and the plant’s manufacturing time are quoted separately and never merged into one convenient figure.',
-    'A mutual NDA is signed before the drawing is released to production. Your drawings are handled by Titolum as confidential project information and shared with manufacturing partners only as required for the agreed production scope.',
-    'Corrosion-resistant parts for chemical and electroplating lines, structural components for automation cells, brake interfaces for custom frame builders, replacement parts reproduced from an old drawing in a plant — where the part ends up settles the grade, the stock and the workholding. The approach is settled first; the price follows it.',
-  ],
 } as const;
 
 /**

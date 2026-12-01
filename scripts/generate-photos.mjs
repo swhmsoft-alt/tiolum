@@ -480,6 +480,56 @@ const ASSETS = [
       'titanium bracket, a steel caliper and a vernier gauge, warm bench lighting, ' + COMMON + '.',
   },
   {
+    file: 'fam-brake-parts.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three machined titanium bicycle frame components arranged on a dark grey bench: a brake tab with a ' +
+      'raised cylindrical post and an angled machined face, a flat caliper adapter plate with two separate hole ' +
+      'groups at different spacings, and a thin dropout plate with a machined axle boss and an elongated ' +
+      'adjustment slot, bright turned and milled surfaces, ' + COMMON + '.',
+  },
+  {
+    file: 'fam-mounting-structural.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Four machined titanium mounting and structural components arranged on a dark grey bench: an L-shaped ' +
+      'bracket with a relieved inside corner, a slotted mounting plate, an adapter plate carrying two hole ' +
+      'groups at different spacings, and a stepped standoff with a counterbored hole, bright turned and milled ' +
+      'surfaces, ' + COMMON + '.',
+  },
+  {
+    file: 'fam-blocks-housings.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three machined titanium block and housing components on a dark grey bench: a manifold block with ' +
+      'cross-drilled ports on two faces, an open-face enclosure with a machined internal cavity and a bolt ' +
+      'flange rim, and a sensor housing with a threaded port boss beside its flat cover plate, ' + COMMON + '.',
+  },
+  {
+    file: 'fam-flanges-interfaces.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three machined titanium flange and interface components on a dark grey bench: a raised-face flange disc ' +
+      'with a full bolt circle, a flat-face sealing disc for thin-wall vessels, and a flat interface plate with ' +
+      'countersunk holes and a ground sealing edge, ' + COMMON + '.',
+  },
+  {
+    file: 'fam-tooling-fixtures.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three machined titanium tooling components on a dark grey bench: an elongated gripper finger with a ' +
+      'stepped gripping face, a locating block with a machined pocket and parallel datum faces, and a thick ' +
+      'robot mounting base plate with a recessed pocket and a heavy bolt pattern, ' + COMMON + '.',
+  },
+  {
+    file: 'fam-custom-components.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three machined titanium custom mechanical components on a dark grey bench: a connector housing with a ' +
+      'milled rectangular cavity and locking features, a mechanical adapter with mounting lugs and a pin hole, ' +
+      'and a small machined sub-assembly of two matching interface plates with a shared bolt pattern, ' + COMMON + '.',
+  },
+  {
     file: 'qual-hero-inspection.jpg',
     aspect_ratio: '16:9',
     prompt:
@@ -542,6 +592,23 @@ const ASSETS = [
     prompt:
       'An engineering review bench with a rolled metal drawing sheet showing only blank ruled lines, a ' +
       'machined titanium bracket, a steel caliper and a vernier gauge, warm bench lighting, ' + COMMON + '.',
+  },
+  {
+    file: 'ab-hero-review-floor.jpg',
+    aspect_ratio: '16:9',
+    prompt:
+      'Wide view of an engineering review corner inside a titanium machining workshop: a long steel desk with ' +
+      'rolled drawing sheets showing only blank ruled lines, a machined titanium flange and a titanium ' +
+      'mounting bracket placed on the desk, a steel caliper and a vernier gauge, a dark drawing board ' +
+      'standing behind, cool overhead light with soft shadows, ' + COMMON + '.',
+  },
+  {
+    file: 'ab-cta-parts.jpg',
+    aspect_ratio: '4:3',
+    prompt:
+      'Three machined titanium components arranged on a dark grey metal bench: a thick adapter plate with a ' +
+      'counterbored hole pattern, a small rectangular sensor housing with a milled cavity, and a short ' +
+      'flange ring, machined edges catching the light, ' + COMMON + '.',
   },
 ];
 

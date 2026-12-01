@@ -1,0 +1,84 @@
+---
+/**
+ * FamilySiblings.astro — 其它零件族与相关案例（白底）
+ *
+ * 版面契约：左「其它零件族」紧凑条目行（族名 + 产品类型数 + 一句话），
+ * 右「相关案例」单条记录（行业 + 匿名声明 + 摘要）。
+ * 取代原先「Related Example 徽章卡 + Other Part Families 3 列同质卡网格」。
+ */
+interface SiblingRow {
+  name: string;
+  href: string;
+  description: string;
+  count: number;
+}
+
+interface Props {
+  siblings: SiblingRow[];
+  relatedCase?: {
+    slug: string;
+    title: string;
+    summary: string;
+    industry: string;
+  };
+}
+
+const { siblings, relatedCase } = Astro.props;
+---
+
+<section class="container-page py-14 md:py-20">
+  <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+    <div>
+      <p class="eyebrow">Other part families</p>
+      <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">Where this family sits</h2>
+
+      <ul class="mt-7 flex flex-col">
+        {
+          siblings.map((sibling) => (
+            <li class="border-t border-ink-200 py-4">
+              <a
+                href={sibling.href}
+                class="flex flex-wrap items-baseline gap-x-4 gap-y-1 transition-colors hover:text-ti-700"
+              >
+                <span class="font-bold text-ink-950">{sibling.name}</span>
+                <span class="font-mono text-xs text-ink-400">{sibling.count} product types</span>
+              </a>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{sibling.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      relatedCase && (
+        <div>
+          <p class="eyebrow">Related example</p>
+          <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">A recorded case in this family</h2>
+
+          <article class="mt-7 border-t-2 border-ti-500 pt-5">
+            <p class="text-sm font-semibold text-ink-800">{relatedCase.industry}</p>
+            <h3 class="mt-2 text-lg font-bold text-ink-950">
+              <a
+                href={`/case-studies/${relatedCase.slug}/`}
+                class="transition-colors hover:text-ti-700"
+              >
+                {relatedCase.title}
+              </a>
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-600">{relatedCase.summary}</p>
+            <p class="mt-3 text-sm text-ink-500">
+              Anonymised example — client identities are never disclosed.
+            </p>
+            <a
+              href={`/case-studies/${relatedCase.slug}/`}
+              class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
+            >
+              Read the example →
+            </a>
+          </article>
+        </div>
+      )
+    }
+  </div>
+</section>

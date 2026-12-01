@@ -86,6 +86,14 @@ const MAX_WIDTH = {
   'prod-robot-mounting-bases.jpg': 1600,
   'prod-post-mount-160-brake-tab.jpg': 1600,
   'prod-cta-drawing.jpg': 1600,
+  'fam-brake-parts.jpg': 1600,
+  'fam-mounting-structural.jpg': 1600,
+  'fam-blocks-housings.jpg': 1600,
+  'fam-flanges-interfaces.jpg': 1600,
+  'fam-tooling-fixtures.jpg': 1600,
+  'fam-custom-components.jpg': 1600,
+  'ab-hero-review-floor.jpg': 1920,
+  'ab-cta-parts.jpg': 1600,
 };
 
 // 只处理指定文件（--only a.jpg,b.jpg），避免重压已优化的历史素材。

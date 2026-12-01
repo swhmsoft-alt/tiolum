@@ -1,0 +1,58 @@
+---
+/**
+ * AboutIdentity.astro — /about/ 实体识别 + 钛材行为对照段
+ *
+ * 版面契约：非对称双栏（1fr / 1fr，左文右图），白底。
+ * - 左：6 行实体识别条目行（行间细分隔线，无卡片外壳、无边框徽章）；
+ * - 右：钛材行为对照块（4 组「材料行为 → 工艺后果」）+ 通栏影像。
+ *
+ * 取代原来的「6 张同质 dl 卡网格」（3 列导致第二行空洞）与一整段钛物理散文。
+ */
+import MediaImage from './MediaImage.astro';
+
+interface Props {
+  /** 实体识别条目。 */
+  facts: { label: string; value: string; note: string }[];
+  /** 钛材行为对照组。 */
+  behaviour: { behaviour: string; consequence: string }[];
+  /** 视觉锚点资产 id。 */
+  media: string;
+}
+
+const { facts, behaviour, media } = Astro.props;
+---
+
+<div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+  <div>
+    <dl class="flex flex-col">
+      {
+        facts.map((fact) => (
+          <div class="border-b border-ink-200 py-4 first:pt-0 last:border-b-0 last:pb-0">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-ink-500">{fact.label}</dt>
+            <dd class="mt-1.5 text-base font-semibold leading-snug text-ink-950">{fact.value}</dd>
+            <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{fact.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div>
+    <p class="eyebrow">Material behaviour</p>
+    <h3 class="mt-2 text-xl font-bold text-ink-950 md:text-2xl">Why titanium decides the process</h3>
+    <ul class="mt-6 flex flex-col gap-5">
+      {
+        behaviour.map((item) => (
+          <li class="border-l-2 border-ti-500 pl-4">
+            <p class="text-sm font-bold text-ink-950">{item.behaviour}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.consequence}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <figure class="mt-8">
+      <MediaImage asset={media} variant="plain" />
+    </figure>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+---
+/**
+ * AboutControls.astro — /about/ 我们负责什么段
+ *
+ * 版面契约：横向条目行（白底），取代原来的「4 张编号卡网格」。
+ * 每行一条责任：左侧序号 + 责任名，右侧一句说明，行间细分隔线。
+ */
+interface Props {
+  controls: { title: string; detail: string }[];
+}
+
+const { controls } = Astro.props;
+---
+
+<ol class="flex flex-col">
+  {
+    controls.map((item, index) => (
+      <li class="grid gap-2 border-b border-ink-200 py-6 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-8">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-sm font-bold text-ti-700">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3 class="text-lg font-bold leading-snug text-ink-950">{item.title}</h3>
+        </div>
+        <p class="text-sm leading-relaxed text-ink-600 md:max-w-2xl">{item.detail}</p>
+      </li>
+    ))
+  }
+</ol>

@@ -35,9 +35,6 @@ const jsonLd = [
 
 const FORMSPREE_ACTION = 'https://formspree.io/f/mqpqwypo';
 
-const materialOptions = [...CAPABILITIES.materials, 'Not sure'];
-const finishingOptions = [...CAPABILITIES.finishing, 'Not specified'];
-
 const inputClass =
   'mt-2 block w-full rounded-md border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-ti-600 focus:outline-none focus:ring-2 focus:ring-ti-100';
 const labelClass = 'block text-sm font-semibold text-ink-950';
@@ -86,167 +83,81 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
 
           <div class="grid gap-6 sm:grid-cols-2">
             <div>
-              <label class={labelClass} for="name">Name <span class="text-warn-600">*</span></label>
-              <input class={inputClass} id="name" name="name" type="text" required autocomplete="name" />
+              <label class={labelClass} for="email">
+                Work Email <span class="text-warn-600">*</span>
+              </label>
+              <input
+                class={inputClass}
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="name@company.com"
+              />
             </div>
             <div>
-              <label class={labelClass} for="company">Company <span class="text-warn-600">*</span></label>
-              <input class={inputClass} id="company" name="company" type="text" required autocomplete="organization" />
-            </div>
-            <div>
-              <label class={labelClass} for="email">Email <span class="text-warn-600">*</span></label>
-              <input class={inputClass} id="email" name="email" type="email" required autocomplete="email" />
-            </div>
-            <div>
-              <label class={labelClass} for="country">Country <span class="text-warn-600">*</span></label>
-              <input class={inputClass} id="country" name="country" type="text" required autocomplete="country-name" />
+              <label class={labelClass} for="company">
+                Company Name <span class="text-warn-600">*</span>
+              </label>
+              <input
+                class={inputClass}
+                id="company"
+                name="company"
+                type="text"
+                required
+                autocomplete="organization"
+                placeholder="Company legal name"
+              />
             </div>
           </div>
 
           <div>
-            <label class={labelClass} for="drawing">Upload drawing (optional at this stage)</label>
-            <input
-              class={inputClass}
-              id="drawing"
-              name="drawing"
-              type="file"
-              accept=".pdf,.step,.stp,.stl,.dwg,.dxf,.iges,.igs"
-            />
-            <p class={hintClass}>Accepted formats: PDF, STEP, DWG, IGES.</p>
+            <label class={labelClass} for="specs">Standard No. / Project Specs</label>
+            <textarea
+              class={`${inputClass} min-h-24`}
+              id="specs"
+              name="specs"
+              rows="3"
+              placeholder="e.g. DIN 912, M6 x 20, Grade 5"
+            ></textarea>
             <p class={hintClass}>
-              If the drawing exceeds the upload limit, submit the form without the file and we will reply with a
-              secure upload link.
+              Standard number, part number, grade, quantity and finishing — whatever you already have. Anything the
+              drawing does not tell us, we ask for in one reply instead of assuming.
             </p>
           </div>
 
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label class={labelClass} for="material">Material grade</label>
-              <select class={inputClass} id="material" name="material">
-                {materialOptions.map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </div>
-            <div>
-              <label class={labelClass} for="quantity">Quantity <span class="text-warn-600">*</span></label>
-              <input class={inputClass} id="quantity" name="quantity" type="number" min="1" step="1" required />
-            </div>
-            <div>
-              <label class={labelClass} for="tolerance">Tolerance requirement</label>
-              <input
-                class={inputClass}
-                id="tolerance"
-                name="tolerance"
-                type="text"
-                placeholder={`e.g. ${CAPABILITIES.tolerance}`}
-              />
-            </div>
-            <div>
-              <label class={labelClass} for="finishing">Surface finishing</label>
-              <select class={inputClass} id="finishing" name="finishing">
-                {finishingOptions.map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </div>
-            <div>
-              <label class={labelClass} for="application">Application / industry</label>
-              <input class={inputClass} id="application" name="application" type="text" />
-            </div>
-            <div>
-              <label class={labelClass} for="delivery">Target delivery date</label>
-              <input class={inputClass} id="delivery" name="delivery" type="date" />
-            </div>
-          </div>
-
-          <!-- 技术分流字段 —— 帮助工程评审在收到图纸前就定位技术要点 -->
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label class={labelClass} for="drawingRevision">Drawing revision</label>
-              <input
-                class={inputClass}
-                id="drawingRevision"
-                name="drawingRevision"
-                type="text"
-                placeholder="e.g. Rev C, or the drawing number"
-              />
-              <p class={hintClass}>State the revision you want quoted against.</p>
-            </div>
-            <div>
-              <label class={labelClass} for="criticalFeatures">Critical features</label>
-              <input
-                class={inputClass}
-                id="criticalFeatures"
-                name="criticalFeatures"
-                type="text"
-                placeholder="e.g. mounting face flatness, hole pattern position"
-              />
-              <p class={hintClass}>
-                The features that must not drift — we focus the engineering review on these.
-              </p>
-            </div>
-            <div>
-              <label class={labelClass} for="toleranceClass">Tolerance class</label>
-              <select class={inputClass} id="toleranceClass" name="toleranceClass">
-                <option>General machining tolerance ({CAPABILITIES.tolerance})</option>
-                <option>Tight tolerance — to be confirmed per feature</option>
-                <option>Not sure — please advise</option>
-              </select>
-              <p class={hintClass}>
-                Tight tolerances are evaluated feature by feature, and some need external measurement.
-              </p>
-            </div>
-            <div>
-              <label class={labelClass} for="heatTreatment">Heat treatment</label>
-              <select class={inputClass} id="heatTreatment" name="heatTreatment">
-                <option>Not required</option>
-                <option>Stress relief — review required</option>
-                <option>Solution treatment and ageing — review required</option>
-                <option>Not sure — please advise</option>
-              </select>
-              <p class={hintClass}>
-                Heat treatment changes the machining route and the distortion risk, so it is confirmed before quotation.
-              </p>
-            </div>
-            <div>
-              <label class={labelClass} for="inspectionReport">Inspection report required</label>
-              <select class={inputClass} id="inspectionReport" name="inspectionReport">
-                <option>Standard set — FAI and dimensional report</option>
-                <option>Material certificate 3.1 only</option>
-                <option>Full dimensional report on every feature callout</option>
-                <option>Three-dimensional geometric tolerance report — external inspection</option>
-                <option>Not sure — please advise</option>
-              </select>
-              <p class={hintClass}>
-                Three-dimensional geometric tolerances are arranged with an external inspection partner.
-              </p>
-            </div>
-            <div>
-              <label class={labelClass} for="tradeTerms">Trade terms</label>
-              <select class={inputClass} id="tradeTerms" name="tradeTerms">
-                <option>Not decided — please advise</option>
-                <option>EXW</option>
-                <option>FOB</option>
-                <option>CIF</option>
-                <option>DDP</option>
-              </select>
-              <p class={hintClass}>Incoterms affect the quotation structure; we confirm it in writing.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <input
-              class="mt-0.5 h-4 w-4 rounded border-ink-300 text-ti-700 focus:ring-ti-500"
-              id="nda"
-              name="nda"
-              type="checkbox"
-              value="Yes"
-            />
-            <label class="text-sm leading-relaxed text-ink-700" for="nda">
-              Send me a mutual NDA before any plant sees the drawing
-            </label>
-          </div>
-
           <div>
-            <label class={labelClass} for="message">Message</label>
-            <textarea class={`${inputClass} min-h-32`} id="message" name="message" rows="5"></textarea>
+            <span class={labelClass} id="upload-label">Upload BOM / Drawing</span>
+            <div
+              class="mt-2 rounded-lg border-2 border-dashed border-ink-300 bg-ink-50 transition-colors hover:border-ti-500 focus-within:border-ti-600"
+              data-dropzone
+            >
+              <input
+                class="sr-only"
+                id="drawing"
+                name="drawing"
+                type="file"
+                accept=".pdf,.step,.stp,.stl,.dwg,.dxf,.iges,.igs,.xlsx,.csv"
+                aria-labelledby="upload-label"
+                data-file-input
+              />
+              <label
+                class="flex cursor-pointer flex-col items-center gap-2 px-6 py-10 text-center"
+                for="drawing"
+                data-drop-label
+              >
+                <span class="text-sm text-ink-700">
+                  Drag your file here, or <span class="font-semibold text-ti-700 underline underline-offset-2"
+                    >browse from your computer</span
+                  >
+                </span>
+                <span class="text-xs text-ink-500">.pdf, .step, .dwg, .iges, .xlsx, .csv</span>
+              </label>
+            </div>
+            <p class={hintClass}>
+              If the file is too large to send here, submit the form and we reply with a secure upload link.
+            </p>
           </div>
 
           <div>
@@ -254,10 +165,11 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
               type="submit"
               class="rounded-md bg-ti-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ti-600"
             >
-              Submit Drawing for Review
+              Send inquiry
             </button>
             <p class={hintClass}>
-              Required fields are marked *. We reply within one business day.
+              NDA on request · Acknowledged {CAPABILITIES.responseTimes[0].time} · Material certificate 3.1 (EN 10204)
+              with the batch
             </p>
           </div>
         </form>
@@ -306,4 +218,48 @@ const hintClass = 'mt-1.5 text-xs leading-relaxed text-ink-500';
     items={faqs}
     intro="What we need from you, and how fast you will hear back."
   />
+
+  <script>
+    // 拖拽上传：把文件放进虚线框即写入原生 file input，表单仍以 multipart 提交。
+    const zone = document.querySelector('[data-dropzone]');
+    const input = document.querySelector('[data-file-input]');
+    const label = document.querySelector('[data-drop-label]');
+
+    if (zone && input && label) {
+      const defaultHtml = label.innerHTML;
+
+      const showName = (fileName?: string) => {
+        label.innerHTML = fileName
+          ? `<span class="text-sm font-semibold text-ink-950">${fileName}</span>
+             <span class="text-xs text-ink-500">Ready to send with your inquiry</span>`
+          : defaultHtml;
+      };
+
+      ['dragenter', 'dragover'].forEach((type) =>
+        zone.addEventListener(type, (event) => {
+          event.preventDefault();
+          zone.classList.add('border-ti-600', 'bg-ti-50');
+        })
+      );
+
+      ['dragleave', 'drop'].forEach((type) =>
+        zone.addEventListener(type, () => {
+          zone.classList.remove('border-ti-600', 'bg-ti-50');
+        })
+      );
+
+      zone.addEventListener('drop', (event) => {
+        const file = event.dataTransfer?.files?.[0];
+        if (!file) return;
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+        showName(file.name);
+      });
+
+      input.addEventListener('change', () => {
+        showName(input.files?.[0]?.name);
+      });
+    }
+  </script>
 </BaseLayout>

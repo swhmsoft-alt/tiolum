@@ -1,0 +1,63 @@
+---
+/**
+ * AboutEvidenceRows.astro — /about/ 证据链段
+ *
+ * 版面契约：行式证据条目（白底）。每行一整条主张：
+ * 上行「主张 + 文件」，下行「何时到达」与「如何核验」两栏。
+ * 取代原来的 720px 宽 4 列表格（需横向滚动）与段落式导语。
+ */
+interface Props {
+  rows: { claim: string; evidence: string; when: string; verify: string }[];
+  /**
+   * 指向型窄条 —— 把检验类证据的出口交给 /quality/。
+   * 可选；不传则只渲染证据行。
+   */
+  pointer?: { label: string; body: string; href: string; hrefLabel: string };
+}
+
+const { rows, pointer } = Astro.props;
+---
+
+<div class="flex flex-col">
+  {
+    rows.map((row) => (
+      <article class="border-b border-ink-200 py-6 first:pt-0 last:border-b-0 last:pb-0">
+        <div class="grid gap-3 md:grid-cols-[1fr_1fr] md:gap-8">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ti-700">Claim</p>
+            <p class="mt-1.5 text-base font-semibold leading-snug text-ink-950">{row.claim}</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ink-500">Document</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-700">{row.evidence}</p>
+          </div>
+        </div>
+        <div class="mt-4 grid gap-4 border-t border-ink-100 pt-4 md:grid-cols-[1fr_1fr] md:gap-8">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ink-500">When you get it</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{row.when}</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ink-500">How you verify it</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{row.verify}</p>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+{
+  pointer && (
+    <aside class="mt-10 border-l-2 border-ti-600 bg-ink-50 px-6 py-6">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-ti-700">{pointer.label}</p>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-700">{pointer.body}</p>
+      <a
+        href={pointer.href}
+        class="mt-4 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4 transition-colors hover:text-ti-600"
+      >
+        {pointer.hrefLabel} →
+      </a>
+    </aside>
+  )
+}

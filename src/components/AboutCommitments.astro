@@ -1,0 +1,22 @@
+---
+/**
+ * AboutCommitments.astro — /about/ 承诺边界段
+ *
+ * 版面契约：三条左竖线条目（灰底），非卡片、非徽章。
+ * 这三条此前只存在于 entities.ts 的 boundaries 与 llms.txt，页面从未渲染；
+ * 本组件把数据层与页面重新接上。
+ */
+interface Props {
+  commitments: string[];
+}
+
+const { commitments } = Astro.props;
+---
+
+<ul class="flex flex-col gap-5">
+  {
+    commitments.map((item) => (
+      <li class="border-l-2 border-ti-600 pl-5 text-base leading-relaxed text-ink-800">{item}</li>
+    ))
+  }
+</ul>

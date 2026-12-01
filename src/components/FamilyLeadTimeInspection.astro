@@ -1,0 +1,107 @@
+---
+/**
+ * FamilyLeadTimeInspection.astro — 交期与检验段（白底）
+ *
+ * 版面契约：上半「双时钟对照」——我们的评审/报价时钟与生产时钟并置，
+ * 由版面表达两个时钟不合并；下半「族级检验重点」条目行。
+ *
+ * 取代原先三段并列（Batch 表 / Response times 列表 / Quality Documents ✓ 墙）：
+ * 现在只有一处交期叙述与一处检验叙述，避免与 /capabilities/、/quality/ 逐字重复。
+ */
+import DualClock from './DualClock.astro';
+
+interface Props {
+  /** 批量口径。 */
+  batchRange: string;
+  /** 我们的响应时钟行。 */
+  responseRows: { label: string; value: string }[];
+  /** 生产时钟行。 */
+  productionRows: { label: string; value: string; note?: string }[];
+  /** 后处理附加时间。 */
+  finishingAddOn: string;
+  /** 族级检验重点。 */
+  inspectionFocus: readonly string[];
+  /** 随货文件。 */
+  documents: readonly string[];
+}
+
+const {
+  batchRange,
+  responseRows,
+  productionRows,
+  finishingAddOn,
+  inspectionFocus,
+  documents,
+} = Astro.props;
+---
+
+<section class="container-page py-14 md:py-20">
+  <p class="eyebrow">Ordering terms</p>
+  <h2 class="mt-3 max-w-3xl text-2xl text-ink-950 md:text-3xl">
+    Two clocks run in parallel — ours and the plant's
+  </h2>
+  <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
+    {batchRange}. The two timelines below are quoted separately and are never merged into one promise.
+  </p>
+
+  <div class="mt-10">
+    <DualClock
+      response={{
+        title: 'Our review and quotation',
+        lead: 'Measured from the moment your drawing reaches us, not from the moment the order is confirmed.',
+        rows: responseRows,
+      }}
+      production={{
+        title: 'Manufacturing time at the plant',
+        lead: 'The time the machine actually needs once the order is confirmed and the drawing revision is released.',
+        rows: productionRows,
+        addOn: finishingAddOn,
+      }}
+    />
+  </div>
+
+  <div class="mt-14 grid gap-10 border-t border-ink-200 pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+    <div>
+      <p class="eyebrow">Inspection focus</p>
+      <h3 class="mt-3 text-xl font-bold text-ink-950 md:text-2xl">
+        What we measure on this family
+      </h3>
+      <ul class="mt-6 flex flex-col">
+        {
+          inspectionFocus.map((item, index) => (
+            <li class="flex gap-4 border-t border-ink-200 py-3.5">
+              <span class="w-6 shrink-0 font-mono text-sm font-bold text-ti-700">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="text-sm leading-relaxed text-ink-700">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow">Documents with the order</p>
+      <h3 class="mt-3 text-xl font-bold text-ink-950 md:text-2xl">
+        What ships with the batch
+      </h3>
+      <p class="mt-3 text-sm leading-relaxed text-ink-600">
+        The inspection plan is agreed before quotation, not after production. Each document below is issued against
+        the drawing revision that was quoted.
+      </p>
+      <ul class="mt-6 flex flex-col">
+        {
+          documents.map((doc) => (
+            <li class="border-t border-ink-200 py-3.5 text-sm leading-relaxed text-ink-700">{doc}</li>
+          ))
+        }
+      </ul>
+      <a
+        href="/quality/"
+        class="mt-6 inline-block text-sm font-semibold text-ti-700 underline underline-offset-4"
+      >
+        How inspection is carried out →
+      </a>
+    </div>
+  </div>
+</section>

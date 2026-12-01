@@ -2,9 +2,9 @@
 /**
  * /about/ — entity-first positioning page.
  *
- * Structure: positioning copy (ABOUT_COPY) → entity identification card →
- * what we run → evidence chain (claim → document → when → how you verify) →
- * topic clusters → CTA. No invented credentials, no client names.
+ * Structure: dark hero (identity + 4 metrics) → entity fields + titanium
+ * behaviour → review stages → what we run → two ways in → evidence rows →
+ * shipping documents → commitments → topic clusters → CTA.
  *
  * Identity: titanium components supplier. Production sits with manufacturing
  * partners; Titolum owns the review, the quality documentation and the delivery.
@@ -14,145 +14,155 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopicCluster from '../components/TopicCluster.astro';
+import AboutHero from '../components/AboutHero.astro';
+import AboutIdentity from '../components/AboutIdentity.astro';
+import AboutReviewStages from '../components/AboutReviewStages.astro';
+import AboutControls from '../components/AboutControls.astro';
+import AboutRoutes from '../components/AboutRoutes.astro';
+import AboutEvidenceRows from '../components/AboutEvidenceRows.astro';
+import AboutCommitments from '../components/AboutCommitments.astro';
+import QualityCta from '../components/QualityCta.astro';
+import SectionHead from '../components/SectionHead.astro';
 import { CAPABILITIES } from '../lib/capabilities';
-import { ABOUT_COPY, EVIDENCE_CHAIN, ENTITY_FACTS, ENTITY_ROLE } from '../lib/entities';
+import { ABOUT_COPY } from '../lib/entities';
+import {
+  ABOUT_COMMITMENTS,
+  ABOUT_CONTROLS,
+  ABOUT_EVIDENCE,
+  ABOUT_EVIDENCE_POINTER,
+  ABOUT_FACTS,
+  ABOUT_HEADINGS,
+  ABOUT_LEAD,
+  ABOUT_METRICS,
+  ABOUT_REVIEW_STAGES,
+  ABOUT_ROUTES,
+  ABOUT_ROUTE_FACTS,
+  ABOUT_TAKEAWAY,
+  ABOUT_TITANIUM_BEHAVIOUR,
+} from '../lib/about-hub';
 import { breadcrumbSchema, organizationSchema } from '../lib/schema';
 
 const title = 'About Titolum: Titanium Components Supplier in Baoji, China';
 const description =
-  'Titolum is a titanium components supplier in Baoji, China — standard and drawing-based titanium parts, engineering review before quotation, and the documents that ship with the order.';
+  'Titolum is a titanium components supplier in Baoji — drawing-based parts, engineering review before quotation, and the document behind every claim.';
 
 const jsonLd = [
   organizationSchema(),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]),
 ];
-
-const { controls } = ENTITY_ROLE;
 ---
 
 <BaseLayout title={title} description={description} path="/about/" jsonLd={jsonLd}>
-  <!-- Page header -->
-  <section class="border-b border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <p class="eyebrow">{ABOUT_COPY.eyebrow}</p>
-      <h1 class="mt-3 max-w-3xl text-3xl md:text-4xl">{ABOUT_COPY.h1}</h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
-        {ABOUT_COPY.intro}
-      </p>
-    </div>
-  </section>
-
-  <!-- Body -->
-  <section class="container-page py-14">
-    <div class="flex flex-col gap-6">
-      {ABOUT_COPY.body.map((paragraph) => <p class="max-w-3xl leading-relaxed text-ink-700">{paragraph}</p>)}
-    </div>
-  </section>
-
-  <!-- Entity identification card -->
-  <section class="border-t border-ink-200 bg-ink-50">
-    <div class="container-page py-14">
-      <h2 class="text-2xl md:text-3xl">Who We Are</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-        Six fields identify us. Nothing here is a marketing line — each one is drawn from our operating
-        scope and can be checked against the documents we issue.
-      </p>
-      <dl class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {
-          ENTITY_FACTS.map((fact) => (
-            <div class="card p-6">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-ink-500">{fact.label}</dt>
-              <dd class="mt-2 text-base font-semibold leading-snug text-ink-950">{fact.value}</dd>
-              <dd class="mt-2 text-sm leading-relaxed text-ink-600">{fact.note}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <!-- What we run -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl md:text-3xl">What We Run</h2>
-    <ol class="mt-8 grid gap-5 md:grid-cols-2">
-      {
-        controls.map((item, index) => (
-          <li class="card p-6">
-            <span class="grid h-8 w-8 place-items-center rounded-full bg-ti-50 text-sm font-bold text-ti-700">
-              {index + 1}
-            </span>
-            <h3 class="mt-4 text-lg">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-600">{item.detail}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <!-- Evidence chain -->
-  <section class="container-page py-14">
-    <h2 class="text-2xl md:text-3xl">The Document Behind Every Claim</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-ink-600">
-      Each claim we make is paired with the document that proves it, the moment that document reaches you,
-      and the way you check it. A claim without a verification route is marketing, not evidence. Inspection
-      method and the full document list are on the{' '}
-      <a href="/quality/" class="font-medium text-ti-700 underline underline-offset-2">quality page</a>.
-    </p>
-    <div class="mt-8 overflow-x-auto">
-      <table class="w-full min-w-[720px] border-collapse text-left text-sm">
-        <thead>
-          <tr class="border-b border-ink-200 text-[11px] uppercase tracking-wider text-ink-500">
-            <th scope="col" class="py-3 pr-4 font-bold">Claim</th>
-            <th scope="col" class="py-3 pr-4 font-bold">Evidence</th>
-            <th scope="col" class="py-3 pr-4 font-bold">When you get it</th>
-            <th scope="col" class="py-3 font-bold">How you verify it</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            EVIDENCE_CHAIN.map((row) => (
-              <tr class="border-b border-ink-200 align-top">
-                <td class="py-4 pr-4 font-semibold text-ink-950">{row.claim}</td>
-                <td class="py-4 pr-4 text-ink-700">{row.evidence}</td>
-                <td class="py-4 pr-4 text-ink-700">{row.when}</td>
-                <td class="py-4 text-ink-700">{row.verify}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Topic clusters -->
-  <TopicCluster
-    heading="Five Questions This Site Answers"
-    intro="Each cluster answers one buyer question and opens into the pages that carry the detail — capability data, part families, grade selection, service environments and the evidence behind them."
+  <!-- 1 · Hero —— 深底非对称 -->
+  <AboutHero
+    eyebrow={ABOUT_COPY.eyebrow}
+    title={ABOUT_COPY.h1}
+    lead={ABOUT_LEAD}
+    takeaway={ABOUT_TAKEAWAY}
+    media="ab-hero-review-floor"
+    metrics={ABOUT_METRICS}
+    secondary={{ label: 'Read the evidence chain', href: '#evidence' }}
   />
 
-  <!-- Closing CTA -->
-  <section class="border-t border-ink-200 bg-ink-950">
-    <div class="container-page py-14">
-      <h2 class="text-2xl text-white md:text-3xl">Start With a Drawing</h2>
-      <p class="mt-3 max-w-2xl leading-relaxed text-ink-300">
-        Tell us what you need machined. We will confirm scope, then quote from two manufacturing partners.
-        Machining scope is {CAPABILITIES.processes.join(' and ')}; parts outside that scope are answered in writing
-        with the route each one takes.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="/rfq/"
-          class="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ink-100"
-        >
-          Upload Drawing
-        </a>
-        <a
-          href="/capabilities/"
-          class="rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-        >
-          Review Machining Capabilities
-        </a>
+  <!-- 2 · 实体识别 + 钛材行为 —— 白底非对称双栏 -->
+  <section class="container-page py-16 md:py-20" id="identity">
+    <SectionHead
+      eyebrow="Entity"
+      title={ABOUT_HEADINGS.facts}
+      intro={ABOUT_HEADINGS.factsIntro}
+    />
+    <div class="mt-10">
+      <AboutIdentity
+        facts={ABOUT_FACTS}
+        behaviour={ABOUT_TITANIUM_BEHAVIOUR}
+        media="clamped-workpiece"
+      />
+    </div>
+  </section>
+
+  <!-- 3 · 评审阶段 —— 灰底纵向阶段流 -->
+  <section class="bg-ink-50">
+    <div class="container-page py-16 md:py-20" id="review">
+      <SectionHead
+        eyebrow="Engineering review"
+        title={ABOUT_HEADINGS.review}
+        intro={ABOUT_HEADINGS.reviewIntro}
+        action={{ label: 'See machining capabilities', href: '/capabilities/' }}
+      />
+      <div class="mt-10">
+        <AboutReviewStages stages={ABOUT_REVIEW_STAGES} />
       </div>
     </div>
   </section>
+
+  <!-- 4 · 我们负责什么 —— 白底横向条目行 -->
+  <section class="container-page py-16 md:py-20" id="what-we-run">
+    <SectionHead
+      eyebrow="Responsibility"
+      title={ABOUT_HEADINGS.controls}
+      intro={ABOUT_HEADINGS.controlsIntro}
+    />
+    <div class="mt-10">
+      <AboutControls controls={ABOUT_CONTROLS} />
+    </div>
+  </section>
+
+  <!-- 5 · 两条入口路线 —— 灰底两栏对照 -->
+  <section class="bg-ink-50">
+    <div class="container-page py-16 md:py-20" id="routes">
+      <SectionHead
+        eyebrow="Order entry"
+        title={ABOUT_HEADINGS.routes}
+        intro={ABOUT_HEADINGS.routesIntro}
+      />
+      <div class="mt-10">
+        <AboutRoutes routes={ABOUT_ROUTES} facts={ABOUT_ROUTE_FACTS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · 证据链 —— 白底行式条目 + 指向型窄条 -->
+  <section class="container-page py-16 md:py-20" id="evidence">
+    <SectionHead
+      eyebrow="Evidence"
+      title="The Document Behind Every Claim"
+      intro="Each claim is paired with the document that proves it, the moment that document reaches you, and the way you check it. Inspection method and the full document list are on the quality page."
+      action={{ label: 'Quality & inspection', href: '/quality/' }}
+    />
+    <div class="mt-10">
+      <AboutEvidenceRows rows={ABOUT_EVIDENCE} pointer={ABOUT_EVIDENCE_POINTER} />
+    </div>
+  </section>
+
+  <!-- 7 · 承诺边界 —— 灰底三条竖线条目 -->
+  <section class="bg-ink-50">
+    <div class="container-page py-16 md:py-20" id="commitments">
+      <SectionHead
+        eyebrow="Boundaries"
+        title={ABOUT_HEADINGS.commitments}
+        intro={ABOUT_HEADINGS.commitmentsIntro}
+      />
+      <div class="mt-10">
+        <AboutCommitments commitments={ABOUT_COMMITMENTS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · 主题集群 —— 白底分组条目行 -->
+  <div>
+    <TopicCluster
+      variant="rows"
+      heading="Five Questions This Site Answers"
+      intro="Each cluster answers one buyer question and opens into the pages that carry the detail — capability data, part families, grade selection, service environments and the evidence behind them."
+    />
+  </div>
+
+  <!-- 9 · CTA —— 深底非对称 -->
+  <QualityCta
+    title="Start With a Drawing"
+    lead={`Tell us what you need machined. We will confirm scope, then quote from two manufacturing partners. Machining scope is ${CAPABILITIES.processes.join(' and ')}; parts outside that scope are answered in writing with the route each one takes.`}
+    primary={{ label: 'Upload Drawing', href: '/rfq/' }}
+    secondary={{ label: 'Quality & inspection', href: '/quality/' }}
+    media="ab-cta-parts"
+  />
 </BaseLayout>

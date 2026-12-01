@@ -1,0 +1,115 @@
+---
+/**
+ * FamilyMaterials.astro — 族级材料与行业对照段（灰底）
+ *
+ * 版面契约：左右非对称双栏 —— 左「牌号」为条目行（牌号 / 耐蚀画像 / 加工性格），
+ * 右「行业」为条目行（行业 / 该族上的首要失效模式）。
+ * 取代原先两列同质卡 + 药丸标签墙：牌号不再是不可点的灰标签，
+ * 行业条目直接说明「这个族在什么服役环境下防什么失效」。
+ */
+interface GradeRow {
+  name: string;
+  href: string;
+  profile: string;
+  character: string;
+}
+
+interface IndustryRow {
+  name: string;
+  href: string;
+  failure: string;
+}
+
+interface Props {
+  grades: GradeRow[];
+  industries: IndustryRow[];
+  /** 本族公差口径。 */
+  toleranceNote: string;
+  /** 本族后处理口径。 */
+  finishingNote: string;
+  /** 本族默认材料清单。 */
+  materials: readonly string[];
+  /** 交期口径（承上：本族制造的额外时间）。 */
+  finishingAddOn: string;
+}
+
+const { grades, industries, toleranceNote, finishingNote, materials, finishingAddOn } = Astro.props;
+---
+
+<section class="border-t border-ink-200 bg-ink-50">
+  <div class="container-page py-14 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">Grades specified for this family</p>
+        <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+          Grade selection follows the service environment, not the order size
+        </h2>
+        <p class="mt-3 max-w-2xl leading-relaxed text-ink-600">
+          {materials.join(', ')} — the grade is quoted against the standard you write on the drawing.
+        </p>
+
+        <dl class="mt-8 flex flex-col">
+          {
+            grades.map((grade) => (
+              <div class="border-t border-ink-200 py-5">
+                <dt>
+                  <a
+                    href={grade.href}
+                    class="text-base font-bold text-ink-950 transition-colors hover:text-ti-700"
+                  >
+                    {grade.name} →
+                  </a>
+                </dt>
+                <dd class="mt-2 text-sm leading-relaxed text-ink-700">{grade.profile}</dd>
+                <dd class="mt-1 text-sm leading-relaxed text-ink-500">{grade.character}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div>
+        <p class="eyebrow">Service environments</p>
+        <h2 class="mt-3 text-2xl text-ink-950 md:text-3xl">
+          Where this family fails first
+        </h2>
+        <p class="mt-3 leading-relaxed text-ink-600">
+          Each environment below fails at a different feature. The row states which one decides the machining.
+        </p>
+
+        <dl class="mt-8 flex flex-col">
+          {
+            industries.map((industry) => (
+              <div class="border-t border-ink-200 py-5">
+                <dt>
+                  <a
+                    href={industry.href}
+                    class="text-base font-bold text-ink-950 transition-colors hover:text-ti-700"
+                  >
+                    {industry.name} →
+                  </a>
+                </dt>
+                <dd class="mt-2 text-sm leading-relaxed text-ink-700">{industry.failure}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <dl class="mt-2 flex flex-col border-t-2 border-ink-300">
+          <div class="border-b border-ink-200 py-4">
+            <dt class="text-sm font-bold uppercase tracking-wider text-ink-500">Tolerance in this family</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-700">{toleranceNote}</dd>
+          </div>
+          <div class="border-b border-ink-200 py-4">
+            <dt class="text-sm font-bold uppercase tracking-wider text-ink-500">Finishing in this family</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-700">{finishingNote}</dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-sm font-bold uppercase tracking-wider text-ink-500">Finishing lead time</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-700">{finishingAddOn}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

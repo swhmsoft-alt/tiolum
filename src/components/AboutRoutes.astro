@@ -1,0 +1,49 @@
+---
+/**
+ * AboutRoutes.astro — /about/ 两条入口路线段
+ *
+ * 版面契约：两栏结构化对照（灰底）。左 Route A 标准件 / 右 Route B 图纸件，
+ * 两栏各自「标题 + 说明 + 左竖线要点」，下方通栏 dl 收口三条共用事实。
+ * 取代原来一段混排牌号、批量与交期的散文。
+ */
+interface Props {
+  routes: { label: string; title: string; detail: string; points: string[] }[];
+  /** 两条路线共用的收口事实。 */
+  facts: { label: string; value: string }[];
+}
+
+const { routes, facts } = Astro.props;
+---
+
+<div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+  {
+    routes.map((route) => (
+      <div>
+        <p class="eyebrow">{route.label}</p>
+        <h3 class="mt-2 text-xl font-bold text-ink-950 md:text-2xl">{route.title}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-600">{route.detail}</p>
+        <ul class="mt-5 flex flex-col gap-3">
+          {route.points.map((point) => (
+            <li class="border-l-2 border-ti-500 pl-4 text-sm leading-relaxed text-ink-700">{point}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<dl class="mt-12 grid gap-px overflow-hidden rounded-lg bg-ink-200 md:grid-cols-2 lg:grid-cols-4">
+  {
+    facts.map((fact) => (
+      <div class="bg-white px-5 py-5">
+        <dt class="text-xs font-semibold uppercase tracking-wider text-ink-500">{fact.label}</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-ink-800">{fact.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<p class="mt-8 max-w-3xl border-l-2 border-ti-500 pl-5 text-base leading-relaxed text-ink-700">
+  Where the part ends up settles the grade, the stock and the workholding. The approach is settled first;
+  the commercial terms follow it.
+</p>
